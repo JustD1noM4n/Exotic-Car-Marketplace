@@ -1,0 +1,677 @@
+Brand,Model,Year,Value,Class,Type
+Abarth,Fiat 131,1980,"$35,000.00",E,Sports Car
+Abarth,500 esseesse,2010,"$20,000.00",D,Economy
+Acura,#15 Lowe's Fernandez ARX-01b,2008,"$2,000,000.00",R1,Prototype 2
+Acura,#26 Andretti-Green Racing ARX-01b,2008,"$2,000,000.00",R1,Prototype 2
+Acura,#66 de Ferran Motorsports ARX-01b,2008,"$2,000,000.00",R1,Prototype 2
+Acura,#66 de Ferran Motorsports ARX-02a,2009,"$2,500,000.00",R1,Prototype 1
+Acura,#66 de Ferran Motorsports Jim Hall Tribute ARX-02a,2009,"$2,500,000.00",R1,Prototype 1
+Acura,Integra Type-R,2001,"$12,000.00",C,Sports Car
+Acura,NSX,1997,"$38,000.00",B,Sports Car
+Acura,NSX,2005,"$64,000.00",B,Sports Car
+Acura,RSX Type-S,2002,"$10,000.00",D,Sports Car
+Acura,TSX V6,2010,"$21,000.00",C,Sedan
+Alfa Romeo,8C Competizione,2007,"$280,000.00",A,Sports Car
+Alfa Romeo,33 Stradale,1968,"$3,000,000.00",A,Sports Car
+Alfa Romeo,155 Q4,1992,"$7,000.00",D,Sedan
+Alfa Romeo,Brera Italia Independent,2009,"$32,000.00",D,Hatchback
+Alfa Romeo,Giulia Sprint GTA Stradale,1965,"$60,000.00",E,Sports Car
+Alfa Romeo,Giulietta Quadrifoglio Verde,2011,"$36,000.00",C,Hatchback
+Alfa Romeo,GTV-6,1986,"$9,000.00",F,Hatchback
+Alfa Romeo,MiTo,2008,"$20,000.00",D,Hatchback
+Alfa Romeo,Montreal,1970,"$27,000.00",E,Sports Car
+Alfa Romeo,Spider Quadrifoglio Verde,1986,"$5,000.00",F,Roadster
+AMC,Gremlin X,1973,"$5,000.00",F,Hatchback
+AMC,Javelin-AMX,1971,"$20,000.00",C,Sports Car
+AMC,Pacer X,1977,"$5,000.00",F,Hatchback
+Ascari,KZ1R,2012,"$350,000.00",S,Supercar
+Aston Martin,#6 Muscle Milk Aston Martin Lola,2011,"$2,500,000.00",R1,Prototype 1
+Aston Martin,#007 Aston Martin Lola,2009,"$2,500,000.00",R1,Prototype 1
+Aston Martin,#007 Aston Martin Racing DBR9,2006,"$1,100,000.00",R2,GT1
+Aston Martin,#009 Aston Martin Racing AMR One,2011,"$2,500,000.00",R1,Prototype 1
+Aston Martin,#009 Aston Martin Racing DBR9,2008,"$1,100,000.00",R2,GT1
+Aston Martin,Cygnet,2011,"$45,000.00",F,City Car
+Aston Martin,DB4 GT Zagato,1960,"$2,500,000.00",C,Sports Car
+Aston Martin,DB5 Vantage,1964,"$450,000.00",D,Sports Car
+Aston Martin,DB7 Zagato,2003,"$250,000.00",A,Sports Car
+Aston Martin,DB9 Coupe,2005,"$130,000.00",A,Sports Car
+Aston Martin,DBR1,1958,"$6,000,000.00",C,Roadster
+Aston Martin,DBS,2008,"$250,000.00",A,Sports Car
+Aston Martin,One-77,2010,"$1,800,000.00",S,Supercar
+Aston Martin,Rapide,2010,"$200,000.00",A,Sedan
+Aston Martin,V8 Vantage,1977,"$35,000.00",C,Sports Car
+Aston Martin,V8 Vantage V600,1998,"$180,000.00",A,Sports Car
+Aston Martin,V12 Vanquish,2001,"$90,000.00",A,Sports Car
+Aston Martin,V12 Vantage,2010,"$270,000.00",A,Sports Car
+Aston Martin,V12 Zagato (Villa d'Este),2011,"$520,000.00",S,Supercar
+Aston Martin,Virage,2012,"$200,000.00",A,Sports Car
+Audi,#02 Audi A4 Touring Car,2011,"$1,200,000.00",R2,German Touring Car
+Audi,#2 Audi Sport North America R8,2006,"$2,200,000.00",R1,Prototype 1
+Audi,#2 Audi Sport North America R10 TDI,2008,"$2,500,000.00",R1,Prototype 1
+Audi,#2 Audi Sport quattro S1,1986,"$900,000.00",R3,Sports Car
+Audi,#2 Audi Sport Team Joest R15 TDI,2009,"$2,500,000.00",R1,Prototype 1
+Audi,#2 Audi Sport Team Joest R15++ TDI,2011,"$2,500,000.00",R1,Prototype 1
+Audi,#2 Audi Sport North America R18 TDI,2011,"$2,500,000.00",R1,Prototype 1
+Audi,#03 Audi A4 Touring Car,2011,"$1,200,000.00",R2,German Touring Car
+Audi,#04 Audi A4 Touring Car,2011,"$1,200,000.00",R2,German Touring Car
+Audi,#4 Forza Motorsport R10 TDI,2011,"$2,500,000.00",R1,Prototype 1
+Audi,#05 Audi A4 Touring Car,2011,"$1,200,000.00",R2,German Touring Car
+Audi,#06 Audi A4 Touring Car,2011,"$1,200,000.00",R2,German Touring Car
+Audi,#8 ABT TT-R,2004,"$1,200,000.00",R2,German Touring Car
+Audi,Q7 V12 TDI,2009,"$100,000.00",C,SUV
+Audi,R8,2008,"$120,000.00",A,Sports Car
+Audi,R8 Coupé 5.2 FSI quattro,2010,"$150,000.00",S,Supercar
+Audi,R8 LMS,2009,"$900,000.00",R3,GT3
+Audi,RS2 Avant,1995,"$24,000.00",B,Wagon
+Audi,RS3 Sportback,2011,"$60,000.00",B,Wagon
+Audi,RS 4,2006,"$42,000.00",A,Sedan
+Audi,RS 5 Coupé,2011,"$105,000.00",A,Sports Car
+Audi,RS 6,2003,"$28,000.00",B,Sedan
+Audi,RS 6,2009,"$140,000.00",A,Sedan
+Audi,S4,2000,"$12,000.00",C,Sedan
+Audi,S4,2004,"$18,000.00",B,Sedan
+Audi,S4,2010,"$46,000.00",A,Sedan
+Audi,S5,2007,"$42,000.00",A,Sedan
+Audi,Sport quattro,1983,"$120,000.00",B,Sports Car
+Audi,TT Coupé 3.2 quattro,2004,"$16,000.00",C,Sports Car
+Audi,TT Coupé S-Line,2007,"$32,000.00",B,Sports Car
+Audi,TT RS Coupé,2010,"$48,000.00",A,Sports Car
+Austin-Healey,3000 MkIII,1965,"$50,000.00",F,Roadster
+Austin-Healey,Sprite MkI,1958,"$18,000.00",F,Roadster
+Bentley,#7 Team Bentley Speed 8,2003,"$2,200,000.00",R1,Prototype 1
+Bentley,Continental GT,2004,"$190,000.00",A,Sports Car
+Bentley,Continental Supersports,2010,"$250,000.00",A,Sports Car
+Bentley,Platinum Motorsports Continental GT,2011,"$550,000.00",A,Sports Car
+Bertone,Mantide,2010,"$1,000,000.00",S,Supercar
+BMW,#2 BMW M3 GTR,2005,"$900,000.00",R3,GT2
+BMW,#6 Prototype Technology Group M3 GTR,2001,"$900,000.00",R3,GT2
+BMW,#15 BMW V12 LMR,1999,"$2,200,000.00",R1,Prototype 1
+BMW,#79 Jeff Koons BMW M3 GT2 Art Car,2010,"$1,000,000.00",R3,GT2
+BMW,#92 Rahal Letterman Racing M3 GT2,2009,"$1,000,000.00",R3,GT2
+BMW,1 Series M Coupe,2011,"$43,000.00",B,Sports Car
+BMW,135i Coupé,2009,"$36,000.00",B,Sports Car
+BMW,2002 Turbo,1973,"$28,000.00",E,Sports Car
+BMW,3.0 CSL,1971,"$120,000.00",E,Sports Car
+BMW,507,1959,"$415,000.00",F,Roadster
+BMW,850CSi,1995,"$35,000.00",C,Sports Car
+BMW,M1,1981,"$150,000.00",B,Sports Car
+BMW,M1 Design Challenge,1981,"$150,000.00",B,Sports Car
+BMW,M3,1991,"$16,000.00",C,Sports Car
+BMW,M3,1997,"$10,000.00",B,Sports Car
+BMW,M3,2005,"$30,000.00",B,Sports Car
+BMW,M3,2008,"$52,000.00",A,Sports Car
+BMW,M3 Design Challenge,2008,"$52,000.00",A,Sports Car
+BMW,M3-GTR,2002,"$120,000.00",A,Sports Car
+BMW,M5,1988,"$19,000.00",C,Sedan
+BMW,M5,1995,"$14,000.00",C,Sedan
+BMW,M5,2003,"$26,000.00",B,Sedan
+BMW,M5,2009,"$84,000.00",A,Sedan
+BMW,M5,2012,"$90,000.00",A,Sedan
+BMW,M5 Design Challenge,2012,"$90,000.00",A,Sedan
+BMW,M6 Coupe,2010,"$95,000.00",A,Sports Car
+BMW,M6 Coupe Design Challenge,2010,"$95,000.00",A,Sports Car
+BMW,M635 CSi,1986,"$21,000.00",C,Sports Car
+BMW,X5 M,2011,"$82,000.00",A,SUV
+BMW,X6 M,2010,"$85,000.00",A,SUV
+BMW,Z3 M Coupe,2002,"$15,000.00",B,Sports Car
+BMW,Z4 GT3,2010,"$900,000.00",R3,GT3
+BMW,Z4 M Coupé,2008,"$46,000.00",B,Sports Car
+BMW,Z4 M Coupe Design Challenge,2008,"$46,000.00",B,Sports Car
+BMW,Z4 sDrive35is,2011,"$52,000.00",B,Roadster
+BMW,Z8,2000,"$125,000.00",B,Roadster
+Bugatti,EB110 Super Sport,1992,"$300,000.00",S,Supercar
+Bugatti,Veyron 16.4,2009,"$1,400,000.00",R3,Supercar
+Bugatti,Veyron Super Sport,2011,"$2,200,000.00",R2,Supercar
+Buick,GSX,1970,"$77,000.00",D,Sports Car
+Buick,Regal GNX,1987,"$60,000.00",C,Sports Car
+Cadillac,#6 Team Cadillac Northstar LMP-02,2002,"$2,200,000.00",R1,Prototype 1
+Cadillac,CTS-V,2004,"$32,000.00",B,Sedan
+Cadillac,CTS-V,2009,"$58,000.00",A,Sedan
+Cadillac,CTS-V Coupe,2011,"$58,000.00",A,Sports Car
+Cadillac,Eldorado Biarritz Convertible,1959,"$180,000.00",F,Sports Car
+Chevrolet,#3 Corvette Racing C5.R,2004,"$1,100,000.00",R2,GT1
+Chevrolet,#04 Chevrolet Racing Monte Carlo SS Stock Car,2011,"$900,000.00",R3,American Stock Car
+Chevrolet,#4 Corvette Racing C6.R,2006,"$1,100,000.00",R2,GT1
+Chevrolet,#4 Corvette Racing ZR1,2011,"$1,000,000.00",R3,GT2
+Chevrolet,#55 Level 5 Motorsports Oreca FLM09,2010,"$2,000,000.00",R1,Prototype 2
+Chevrolet,#89 Intersport Racing Oreca FLM09,2010,"$2,000,000.00",R1,Prototype 2
+Chevrolet,#99 Green Earth Team Gunnar Oreca FLM09,2010,"$2,000,000.00",R1,Prototype 2
+Chevrolet,Bel Air,1957,"$60,000.00",E,Sports Car
+Chevrolet,Camaro 35th Anniversary Super Sport,2002,"$22,000.00",C,Sports Car
+Chevrolet,Camaro IROC-Z,1990,"$9,000.00",D,Sports Car
+Chevrolet,Camaro SS,2010,"$36,000.00",B,Sports Car
+Chevrolet,Camaro Super Sport Coupe,1969,"$47,000.00",D,Sports Car
+Chevrolet,Camaro Z28,1969,"$45,000.00",D,Sports Car
+Chevrolet,Camaro Z28,1970,"$38,000.00",D,Sports Car
+Chevrolet,Camaro Z28,1979,"$12,000.00",E,Sports Car
+Chevrolet,Camaro ZL1,2012,"$45,000.00",A,Sports Car
+Chevrolet,Chevelle Super Sport 396,1967,"$60,000.00",D,Sports Car
+Chevrolet,Chevelle Super Sport 454,1970,"$48,000.00",D,Sports Car
+Chevrolet,Cobalt SS Turbocharged,2010,"$18,000.00",B,Sports Car
+Chevrolet,Corvair Monza,1969,"$12,000.00",F,Sports Car
+Chevrolet,Corvette,1953,"$210,000.00",F,Roadster
+Chevrolet,Corvette,1960,"$80,000.00",D,Roadster
+Chevrolet,Corvette Grand Sport,1996,"$30,000.00",B,Sports Car
+Chevrolet,Corvette Grand Sport,2010,"$55,000.00",A,Sports Car
+Chevrolet,Corvette Stingray 427,1967,"$90,000.00",C,Sports Car
+Chevrolet,Corvette Z06,2002,"$31,000.00",A,Sports Car
+Chevrolet,Corvette Z06,2006,"$48,000.00",A,Sports Car
+Chevrolet,Corvette ZR-1,1970,"$85,000.00",C,Sports Car
+Chevrolet,Corvette ZR1,2009,"$100,000.00",C,Supercar
+Chevrolet,El Camino Super Sport 454,1970,"$26,000.00",D,SUV
+Chevrolet,Impala Super Sport,1996,"$9,000.00",D,Sedan
+Chevrolet,Impala Super Sport 409,1964,"$35,000.00",D,Sports Car
+Chevrolet,Nova Super Sport,1966,"$78,000.00",D,Sports Car
+Chevrolet,Nova Super Sport 396,1969,"$55,000.00",D,Sports Car
+Chevrolet,Spark,2011,"$10,000.00",F,City Car
+Chevrolet,Volt,2011,"$33,000.00",F,Sedan
+Chrysler,300 SRT8,2012,"$28,000.00",B,Sedan
+Chrysler,300C SRT-8,2008,"$25,000.00",B,Sedan
+Chrysler,Crossfire SRT6,2006,"$15,000.00",B,Sports Car
+Chrysler,PT Cruiser GT,2004,"$8,000.00",E,Hatchback
+Citroën,C1,2011,"$10,000.00",F,City Car
+Citroën,C4 VTS,2009,"$22,000.00",E,Economy
+Citroën,DS3,2011,"$24,000.00",D,Hatchback
+Citroën,DS4,2011,"$38,000.00",D,Hatchback
+De Tomaso,Pantera,1971,"$45,000.00",C,Sports Car
+DeLorean,DMC-12,1982,"$14,000.00",F,Sports Car
+Devon,GTX,2010,"$300,000.00",S,Supercar
+Dodge,#2 Mopar Dodge Viper Competition Coupe,2008,"$900,000.00",R3,GT3
+Dodge,#11 Primetime Racing Group Viper Competition Coupe,2008,"$900,000.00",R3,GT3
+Dodge,#91 Team Oreca Dodge Viper GTS-R,2000,"$1,100,000.00",R2,GT2
+Dodge,#126 Team Zakspeed Viper GTS-R,2003,"$1,100,000.00",R2,GT2
+Dodge,Challenger R/T,1970,"$120,000.00",C,Sports Car
+Dodge,Challenger SRT8,2009,"$38,000.00",B,Sports Car
+Dodge,Challenger SRT8 392,2012,"$40,000.00",B,Sports Car
+Dodge,Charger Daytona HEMI,1969,"$350,000.00",C,Sports Car
+Dodge,Charger R/T,1969,"$64,000.00",D,Sports Car
+Dodge,Charger SRT8,2006,"$24,000.00",B,Sedan
+Dodge,Charger SRT8,2012,"$38,000.00",B,Sedan
+Dodge,Coronet Super Bee,1970,"$250,000.00",C,Sports Car
+Dodge,Coronet W023,1967,"$180,000.00",C,Sports Car
+Dodge,Dart HEMI Super Stock,1968,"$350,000.00",C,Sports Car
+Dodge,"Quinton ""Rampage"" Jackson Challenger SRT8",2010,"$95,000.00",B,Sports Car
+Dodge,Ram SRT-10,2006,"$24,000.00",C,SUV
+Dodge,Shelby Omni GLHS,1986,"$5,000.00",D,Hatchback
+Dodge,SRT-4 ACR,2005,"$9,000.00",B,Sports Car
+Dodge,Stealth R/T Turbo,1996,"$8,000.00",B,Sports Car
+Dodge,Viper Competition Coupe,2003,"$900,000.00",R3,Supercar
+Dodge,Viper GTS ACR,1999,"$44,000.00",A,Sports Car
+Dodge,Viper SRT10,2003,"$42,000.00",A,Sports Car
+Dodge,Viper SRT-10 ACR,2008,"$100,000.00",S,Supercar
+Eagle,Talon TSi Turbo,1998,"$6,000.00",C,Sports Car
+Ferrari,#2 Ferrari Automobili 312 P,1971,"$1,600,000.00",R3,Prototype 1
+Ferrari,#12 Risi Competizione F333 SP,1998,"$2,200,000.00",R1,Prototype 1
+Ferrari,#62 Risi Competizione F458 Italia,2011,"$1,000,000.00",R3,GT2
+Ferrari,#62 Risi Competizione F430GT,2006,"$1,000,000.00",R3,GT2
+Ferrari,#83 Risi Competizione F430GT,2010,"$1,000,000.00",R3,GT2
+Ferrari,#89 Hankook Team Farnbacher F430GT,2010,"$1,000,000.00",R3,GT2
+Ferrari,#90 Farnbacher Racing F430GT,2008,"$1,000,000.00",R3,GT2
+Ferrari,250 California,1957,"$3,000,000.00",D,Roadster
+Ferrari,250 GTO,1964,"$10,000,000.00",B,Sports Car
+Ferrari,250 Testa Rossa,1957,"$8,000,000.00",C,Roadster
+Ferrari,#24 Ferrari Spa 330 P4,1967,"$9,000,000.00",A,Supercar
+Ferrari,360 Modena,1999,"$90,000.00",A,Sports Car
+Ferrari,365 GTB/4,1968,"$270,000.00",C,Sports Car
+Ferrari,430 Scuderia,2007,"$270,000.00",S,Supercar
+Ferrari,458 Challenge,2011,"$357,000.00",R3,Supercar
+Ferrari,458 Italia,2009,"$240,000.00",S,Supercar
+Ferrari,512 TR,1992,"$75,000.00",B,Sports Car
+Ferrari,575M Maranello,2002,"$120,000.00",A,Sports Car
+Ferrari,599 GTB Fiorano,2006,"$310,000.00",S,Sports Car
+Ferrari,599 GTO,2011,"$370,000.00",S,Supercar
+Ferrari,599XX,2010,"$1,500,000.00",R3,Supercar
+Ferrari,612 Scaglietti,2004,"$130,000.00",A,Sports Car
+Ferrari,California,2009,"$220,000.00",A,Sports Car
+Ferrari,360 Challenge Stradale,2003,"$160,000.00",A,Sports Car
+Ferrari,Dino 246 GT,1969,"$55,000.00",D,Sports Car
+Ferrari,Enzo Ferrari,2002,"$1,300,000.00",S,Supercar
+Ferrari,F355 Berlinetta,1994,"$58,000.00",A,Sports Car
+Ferrari,F355 Challenge,1995,"$75,000.00",A,Sports Car
+Ferrari,F40,1987,"$380,000.00",S,Supercar
+Ferrari,F40 Competizione,1989,"$1,500,000.00",R2,Supercar
+Ferrari,F430,2004,"$150,000.00",A,Sports Car
+Ferrari,F50,1995,"$400,000.00",S,Supercar
+Ferrari,F50 GT,1996,"$1,200,000.00",R2,Supercar
+Ferrari,FF 2011,2011,"$280,000.00",S,Supercar
+Ferrari,FXX,2005,"$2,500,000.00",R3,Supercar
+Ferrari,GTO,1984,"$320,000.00",A,Sports Car
+FIAT,Coupe 2.0 20V Turbo,2000,"$7,000.00",C,Sports Car
+FIAT,Punto EVO Sport,2010,"$20,000.00",E,Hatchback
+Ford,#05 Ford Racing Fusion Stock Car,2011,"$900,000.00",R3,American Stock Car
+Ford,#4 IRWIN Racing FG Falcon,2011,"$900,000.00",R3,V8 Supercars Australia
+Ford,#5 Ford Performance Racing FG Falcon,2011,"$900,000.00",R3,V8 Supercars Australia
+Ford,#9 SP Tools Racing FG Falcon,2011,"$900,000.00",R3,V8 Supercars Australia
+Ford,#17 Dick Johnson Racing Team FG Falcon,2011,"$900,000.00",R3,V8 Supercars Australia
+Ford,#19 Mother Energy Racing Team FG Falcon,2011,"$900,000.00",R3,V8 Supercars Australia
+Ford,#40 Robertson Racing Ford GT Mk7,2009,"$1,000,000.00",R3,GT2
+Ford,Country Squire,1966,"$12,000.00",E,Wagon
+Ford,De Luxe Coupe,1940,"$36,000.00",F,Sports Car
+Ford,Escort RS Cosworth,1992,"$24,000.00",C,Sports Car
+Ford,Escort RS1800,1977,"$35,000.00",E,Sports Car
+Ford,F-150 SVT Raptor,2011,"$42,000.00",D,SUV
+Ford,Fairlane Thunderbolt,1964,"$200,000.00",B,Sports Car
+Ford,Fiesta Zetec S,2009,"$19,000.00",E,Economy
+Ford,Focus RS,2009,"$38,000.00",B,Hatchback
+Ford,Focus ST,2006,"$14,000.00",C,Hatchback
+Ford,Focus ST,2013,"$32,000.00",B,Hatchback
+Ford,Fusion Sport,2010,"$28,000.00",C,Sedan
+Ford,GT,2005,"$150,000.00",A,Supercar
+Ford,#2 GT40 Mk II,1966,"$1,500,000.00",A,Supercar
+Ford,Ka,2011,"$10,000.00",F,City Car
+Ford,Mustang Boss 302,2013,"$42,000.00",A,Sports Car
+Ford,Mustang Boss 429,1970,"$120,000.00",D,Sports Car
+Ford,Mustang SVT Cobra R,1995,"$27,000.00",C,Sports Car
+Ford,Mustang Cobra R,2000,"$40,000.00",B,Sports Car
+Ford,Mustang GT Coupe,1965,"$26,000.00",D,Sports Car
+Ford,Mustang GT,2005,"$18,000.00",C,Sports Car
+Ford,Mustang II King Cobra,1978,"$5,000.00",F,Sports Car
+Ford,Mustang Mach 1,1971,"$40,000.00",D,Sports Car
+Ford,Pinto,1973,"$5,000.00",F,Hatchback
+Ford,RS200 Evolution,1985,"$120,000.00",S,Supercar
+Ford,Mustang SVT Cobra R,1993,"$12,000.00",D,Sports Car
+Ford,Focus SVT,2003,"$7,000.00",D,Hatchback
+Ford,Shelby GT500,2007,"$45,000.00",B,Sports Car
+Ford,Shelby GT500,2010,"$48,000.00",B,Sports Car
+Ford,Sierra Cosworth RS500,1987,"$52,000.00",C,Sports Car
+Ford,Taurus SHO,2010,"$36,000.00",B,Sedan
+Ford,Thunderbird,1957,"$60,000.00",D,Roadster
+Ford,Transit SuperSportVan,2011,"$28,000.00",F,SUV
+Ford,XB Falcon GT,1973,"$50,000.00",D,Sports Car
+GMC,Syclone,1991,"$12,000.00",C,SUV
+GMC,Typhoon,1992,"$12,000.00",C,SUV
+GMC,Vandura G-1500,1983,"$5,000.00",F,Wagon
+Gumpert,Apollo S,2010,"$320,000.00",R3,Supercar
+Hennessey,Venom GT,2012,"$900,000.00",R3,Supercar
+Holden,#1 Toll Racing Team Commodore VE,2011,"$900,000.00",R3,V8 Supercars Australia
+Holden,#8 Team BOC Commodore VE,2011,"$900,000.00",R3,V8 Supercars Australia
+Holden,#11 Pepsi Max Crew Commodore VE,2011,"$900,000.00",R3,V8 Supercars Australia
+Holden,#33 Fujitsu Racing GRM Commodore VE,2011,"$900,000.00",R3,V8 Supercars Australia
+Holden,#88 Team Vodafone Commodore VE,2011,"$900,000.00",R3,V8 Supercars Australia
+Holden,HSV GTS,2011,"$65,000.00",B,Sedan
+Holden,HSV W427,2009,"$110,000.00",A,Sedan
+Honda,#18 TAKATA DOME NSX,2005,"$1,500,000.00",R2,Super GT500
+Honda,#33 Level 5 Motorsports Lola,2011,"$2,000,000.00",R1,Prototype 2
+Honda,Civic 1.5 VTi,1994,"$5,000.00",E,Hatchback
+Honda,Civic Si Coupe,1999,"$7,000.00",D,Sports Car
+Honda,Civic Si Coupe,2006,"$16,000.00",C,Hatchback
+Honda,Civic Si Coupe,2012,"$20,000.00",C,Sports Car
+Honda,Civic Type R,1997,"$9,000.00",C,Hatchback
+Honda,Civic Type R,2004,"$12,000.00",C,Hatchback
+Honda,Civic Type R,2007,"$18,000.00",C,Hatchback
+Honda,CR-X del Sol SiR,1995,"$5,000.00",D,Economy
+Honda,CR-X SiR,1991,"$5,000.00",D,Economy
+Honda,CR-Z EX,2011,"$21,000.00",F,Hatchback
+Honda,Fit Sport,2009,"$12,000.00",E,Economy
+Honda,Integra Type-R,2000,"$8,000.00",C,Sports Car
+Honda,Integra Type-R,2002,"$12,000.00",C,Sports Car
+Honda,Mugen Civic Type-R,2004,"$14,000.00",C,Hatchback
+Honda,Mugen Civic Type-R 3D,2010,"$55,000.00",B,Hatchback
+Honda,Mugen Integra Type-R,2002,"$14,000.00",B,Sports Car
+Honda,NSX-R,1992,"$90,000.00",B,Sports Car
+Honda,NSX-R,2005,"$120,000.00",A,Sports Car
+Honda,NSX-R GT,2005,"$900,000.00",A,Sports Car
+Honda,Prelude SiR,2000,"$6,000.00",D,Economy
+Honda,S2000,2003,"$14,000.00",B,Roadster
+Hudson,Hornet,1952,"$66,000.00",F,Sports Car
+Hummer,H1 Alpha,2006,"$120,000.00",F,SUV
+Hyundai,#67 Rhys Millen Racing Veloster,2011,"$350,000.00",S,Hatchback
+Hyundai,Forza Motorsport Genesis Coupe,2010,"$1,500,000.00",R2,Super GT500
+Hyundai,Genesis Coupe,2010,"$26,000.00",C,Sports Car
+Hyundai,Genesis Coupe 3.8 Track,2013,"$32,000.00",B,Sports Car
+Hyundai,Rhys Millen Racing Genesis Coupe,2010,"$240,000.00",S,Supercar
+Hyundai,Tuscani Elisa,2003,"$8,000.00",D,Sports Car
+Hyundai,Veloster Turbo,2013,"$22,000.00",C,Hatchback
+Hyundai,ix20,2011,"$10,000.00",F,City Car
+Infiniti,G35 Coupe,2003,"$16,000.00",C,Sports Car
+Infiniti,G37 Coupe Sport,2008,"$32,000.00",B,Sports Car
+Jaguar,#33 RSR XKR GT,2010,"$1,000,000.00",R3,GT2
+Jaguar,D-Type,1956,"$3,000,000.00",C,Roadster
+Jaguar,E-type,1961,"$75,000.00",D,Sports Car
+Jaguar,XFR,2010,"$80,000.00",A,Sedan
+Jaguar,XJ220,1993,"$180,000.00",S,Supercar
+Jaguar,XK 120 SE,1954,"$140,000.00",E,Roadster
+Jaguar,XKR-S,2009,"$100,000.00",A,Sports Car
+Jaguar,XKR-S,2012,"$120,000.00",A,Sports Car
+Jeep,Grand Cherokee SRT8,2009,"$36,000.00",C,SUV
+Jeep,Wrangler Rubicon,2012,"$29,000.00",E,SUV
+Joss,JT1,2010,"$400,000.00",R3,Supercar
+Kia,cee'd,2011,"$14,000.00",F,Hatchback
+Kia,Forte Koup SX,2010,"$18,000.00",D,Sports Car
+Koenigsegg,Agera,2011,"$1,400,000.00",R3,Supercar
+Koenigsegg,CC8S,2002,"$320,000.00",S,Supercar
+Koenigsegg,CCGT,2008,"$1,500,000.00",R2,Supercar
+Koenigsegg,CCX,2006,"$550,000.00",R3,Supercar
+Lamborghini,#08 West Yokohama Gallardo LP560-4,2011,"$1,000,000.00",R3,GT2
+Lamborghini,Aventador LP700-4,2012,"$400,000.00",R3,Supercar
+Lamborghini,Countach LP5000 QV,1988,"$150,000.00",A,Sports Car
+Lamborghini,Diablo GTR,1999,"$200,000.00",S,Supercar
+Lamborghini,Diablo SV,1997,"$100,000.00",A,Supercar
+Lamborghini,Gallardo,2005,"$110,000.00",S,Supercar
+Lamborghini,Gallardo Superleggera,2007,"$210,000.00",S,Supercar
+Lamborghini,Gallardo LP 570-4 Superleggera,2011,"$275,000.00",R3,Supercar
+Lamborghini,Miura Concept,2006,"$420,000.00",S,Supercar
+Lamborghini,Miura P400,1967,"$400,000.00",C,Sports Car
+Lamborghini,Murciélago,2005,"$180,000.00",S,Supercar
+Lamborghini,Murciélago LP640,2007,"$300,000.00",S,Supercar
+Lamborghini,Murciélago LP 670-4 SV,2010,"$450,000.00",R3,Supercar
+Lamborghini,Reventón,2008,"$2,100,000.00",S,Supercar
+Lamborghini,Sesto Elemento,2011,"$2,500,000.00",R3,Supercar
+Lancia,037 Stradale,1982,"$240,000.00",C,Sports Car
+Lancia,Delta HF Integrale EVO,1992,"$22,000.00",C,Hatchback
+Lancia,Stratos HF Stradale,1974,"$50,000.00",D,Sports Car
+Land Rover,Range Rover Supercharged,2008,"$68,000.00",C,SUV
+Lexus,#1 PETRONAS TOM'S SC430,2010,"$1,500,000.00",R2,Super GT500
+Lexus,#6 ENEOS SC430,2008,"$1,500,000.00",R2,Super GT500
+Lexus,#25 ECLIPSE ADVAN SC430,2008,"$1,500,000.00",R2,Super GT500
+Lexus,CT200h,2011,"$25,000.00",F,Sedan
+Lexus,GS350 F Sport,2013,"$58,000.00",B,Sedan
+Lexus,IS F,2009,"$51,000.00",A,Sedan
+Lexus,IS300,2003,"$12,000.00",D,Sedan
+Lexus,IS350,2006,"$22,000.00",C,Sedan
+Lexus,LFA,2010,"$350,000.00",S,Supercar
+Lexus,SC300,1997,"$9,000.00",D,Sports Car
+Lexus,SC430,2002,"$18,000.00",C,Sports Car
+Lincoln,Continental,1962,"$55,000.00",E,Sedan
+Lotus,Elise Series 1 Sport 190,1999,"$28,000.00",B,Superlight
+Lotus,2-Eleven,2009,"$70,000.00",A,Superlight
+Lotus,Carlton,1990,"$19,000.00",B,Sedan
+Ford,Lotus Cortina,1966,"$32,000.00",F,Sports Car
+Lotus,Elan Sprint,1971,"$30,000.00",E,Superlight
+Lotus,Eleven,1956,"$140,000.00",E,Superlight
+Lotus,Elise 111S,2005,"$21,000.00",B,Superlight
+Lotus,Esprit Turbo,1980,"$46,000.00",D,Sports Car
+Lotus,Esprit V8,2002,"$44,000.00",A,Sports Car
+Lotus,Evora,2009,"$90,000.00",B,Sports Car
+Lotus,Evora Type 124 Endurance Race Car,2009,"$350,000.00",S,Supercar
+Lotus,Exige Cup 240,2006,"$32,000.00",A,Superlight
+Maserati,#15 JMB Racing MC12,2005,"$1,100,000.00",R2,GT1
+Maserati,300 S,1957,"$1,000,000.00",C,Roadster
+Maserati,Ghibli Cup,1997,"$21,000.00",B,Sports Car
+Maserati,GranSport,2006,"$50,000.00",B,Sports Car
+Maserati,GranTurismo MC GT4,2010,"$220,000.00",S,Supercar
+Maserati,GranTurismo S,2010,"$120,000.00",B,Sports Car
+Maserati,MC12,2004,"$1,000,000.00",S,Supercar
+Maserati,Quattroporte Sport GT S,2011,"$130,000.00",B,Sedan
+Mazda,#16 Dyson Racing B09/86,2009,"$2,000,000.00",R1,Prototype 2
+Mazda,#16 Mazda Racing B09/86,2010,"$2,000,000.00",R1,Prototype 2
+Mazda,#55 Mazda 787B,1991,"$2,200,000.00",R1,Prototype 1
+Mazda,2,2011,"$14,000.00",E,City Car
+Mazda,Axela Sport 23S,2005,"$12,000.00",E,Wagon
+Mazda,Furai,2008,"$1,000,000.00",R2,Supercar
+Mazda,Mazdaspeed 3,2009,"$17,000.00",C,Wagon
+Mazda,Mazdaspeed 3,2010,"$22,000.00",C,Wagon
+Mazda,Mazdaspeed Familia,2001,"$6,000.00",D,Sedan
+Mazda,Mazdaspeed Roadster,2001,"$13,000.00",D,Roadster
+Mazda,MX-5 Miata,1994,"$7,000.00",E,Roadster
+Mazda,MX-5 Roadster Coupe,2007,"$15,000.00",D,Roadster
+Mazda,MX-5 Superlight,2010,"$28,000.00",D,Roadster
+Mazda,RX-7,1997,"$18,000.00",B,Sports Car
+Mazda,RX-7 GSL-SE,1985,"$6,000.00",E,Sports Car
+Mazda,RX-7 Spirit R Type-A,2002,"$26,000.00",B,Sports Car
+Mazda,RX-8 Mazdaspeed,2004,"$20,000.00",C,Sports Car
+Mazda,RX-8 R3,2011,"$27,000.00",C,Sports Car
+Mazda,Savanna RX-7,1990,"$7,000.00",C,Sports Car
+McLaren,#41 Gulf Team Davidoff McLaren F1 GTR,1998,"$1,500,000.00",R2,GTS
+McLaren,#43 Team BMW McLaren F1 GTR,1997,"$1,500,000.00",R2,GTS
+McLaren,#59 GT MP4-12C GT3,2011,"$1,000,000.00",R3,GT3
+McLaren,F1,1993,"$3,000,000.00",S,Supercar
+McLaren,F1 GT,1997,"$4,000,000.00",R3,Supercar
+McLaren,12C Coupé,2011,"$220,000.00",S,Supercar
+Mercedes-Benz,#35 Black Falcon SLS AMG GT3,2011,"$1,000,000.00",R3,GT3
+Mercedes-Benz,#63 Sauber-Mercedes C 9,1989,"$2,200,000.00",R1,Prototype 1
+Mercedes-Benz,190E 2.5-16 Evolution II,1990,"$26,000.00",C,Sedan
+Mercedes-Benz,300 SEL 6.3,1972,"$32,000.00",D,Sedan
+Mercedes-Benz,300 SL Coupé,1954,"$380,000.00",E,Sports Car
+Mercedes-Benz,300 SLR,1955,"$9,000,000.00",B,Roadster
+Mercedes-Benz,A200 Turbo Coupe,2009,"$25,000.00",D,Economy
+Mercedes-Benz,AMG CLK GTR,1998,"$1,200,000.00",R3,Supercar
+Mercedes-Benz,C32 AMG,2004,"$16,000.00",C,Sedan
+Mercedes-Benz,C63 AMG,2010,"$60,000.00",A,Sedan
+Mercedes-Benz,C 63 AMG Coupé Black Series,2012,"$195,000.00",A,Sports Car
+Mercedes-Benz,CL 65 AMG,2010,"$200,000.00",A,Sports Car
+Mercedes-Benz,CLK55 AMG Coupe,2003,"$20,000.00",B,Sports Car
+Mercedes-Benz,E 63 AMG,2010,"$100,000.00",A,Sedan
+Mercedes-Benz,ML 63 AMG,2009,"$80,000.00",B,SUV
+Mercedes-Benz,Mercedes-AMG C-Class Touring Car,2008,"$1,200,000.00",R2,German Touring Car
+Mercedes-Benz,SL 65 AMG Black Series,2009,"$280,000.00",A,Sports Car
+Mercedes-Benz,SLK 55 AMG,2010,"$58,000.00",A,Roadster
+Mercedes-Benz,SLK 55 AMG,2012,"$70,000.00",A,Roadster
+Mercedes-Benz,SLR McLaren,2005,"$300,000.00",S,Supercar
+Mercedes-Benz,SLR Stirling Moss,2009,"$1,000,000.00",S,Roadster
+Mercedes-Benz,SLS AMG,2011,"$250,000.00",S,Supercar
+Mercury,Cougar Eliminator,1970,"$48,000.00",D,Sports Car
+MG,MGA Twin-Cam,1958,"$35,000.00",F,Roadster
+MG,MGB GT,1966,"$18,000.00",F,Sports Car
+MINI,Cooper S,2003,"$12,000.00",D,Hatchback
+MINI,John Cooper Works,2009,"$27,000.00",C,Hatchback
+MINI,John Cooper Works Clubman,2011,"$30,000.00",C,Hatchback
+Mitsubishi,Colt Ralliart,2010,"$22,000.00",D,Hatchback
+Mitsubishi,Eclipse GSX,1995,"$6,000.00",C,Sports Car
+Mitsubishi,Eclipse GT,2006,"$11,000.00",C,Sports Car
+Mitsubishi,Eclipse GTS,2003,"$7,000.00",E,Sports Car
+Mitsubishi,FTO GP Version R,1998,"$6,000.00",D,Sports Car
+Mitsubishi,Galant VR-4,1992,"$6,000.00",C,Sedan
+Mitsubishi,GTO,1997,"$8,000.00",B,Sports Car
+Mitsubishi,HKS Time Attack Evolution CT230R,2006,"$350,000.00",R3,Sedan
+Mitsubishi,Lancer Evolution VI GSR,1999,"$12,000.00",B,Sedan
+Mitsubishi,Lancer Evolution VIII MR,2004,"$20,000.00",B,Sedan
+Mitsubishi,Lancer Evolution IX MR,2006,"$21,000.00",B,Sedan
+Mitsubishi,Lancer Evolution X GSR,2008,"$29,000.00",B,Sedan
+Mitsubishi,Starion ESI-R,1988,"$5,000.00",D,Sports Car
+Morgan,Aero Supersports,2010,"$160,000.00",A,Supercar
+Mosler,MT900S,2010,"$320,000.00",R3,Supercar
+Nissan,#3 HASEMISPORT ENDLESS Z,2003,"$900,000.00",R3,Super GT300
+Nissan,#3 YellowHat YMS TOMICA GT-R,2008,"$1,500,000.00",R2,Super GT500
+Nissan,#12 CALSONIC SKYLINE,2003,"$1,500,000.00",R2,Super GT500
+Nissan,#12 CALSONIC IMPUL GT-R,2010,"$1,500,000.00",R2,Super GT500
+Nissan,#23 XANAVI NISMO GT-R,2008,"$1,500,000.00",R2,Super GT500
+Nissan,#24 WOODONE ADVAN Clarion GT-R,2008,"$1,500,000.00",R2,Super GT500
+Nissan,#32 NISSAN R390 GT1,1998,"$1,500,000.00",R2,GTS
+Nissan,#46 Dream Cube's ADVAN Z,2005,"$900,000.00",R3,Super GT300
+Nissan,240SX,1993,"$7,000.00",E,Hatchback
+Nissan,370Z,2010,"$34,000.00",A,Sports Car
+Datsun,510,1970,"$8,000.00",F,Economy
+Nissan,Fairlady Z,2003,"$14,000.00",B,Sports Car
+Nissan,Fairlady Z 432,1969,"$12,000.00",E,Sports Car
+Nissan,Fairlady Z Version S Twin Turbo,1994,"$7,000.00",C,Sports Car
+Nissan,GT-R SpecV,2010,"$150,000.00",S,Supercar
+Nissan,Leaf,2011,"$30,000.00",F,Hatchback
+Nissan,Micra,2011,"$10,000.00",F,City Car
+Nissan,MINE'S R32 Skyline GT-R,1993,"$240,000.00",S,Sports Car
+Nissan,MINE'S R34 Skyline GT-R,2002,"$280,000.00",S,Sports Car
+Nissan,R390 (GT1),1998,"$1,200,000.00",R3,Supercar
+Nissan,Sentra SE-R Spec V,2007,"$11,000.00",D,Sedan
+Nissan,Silvia CLUB K's,1992,"$6,000.00",D,Sports Car
+Nissan,Silvia K's,1994,"$6,000.00",D,Sports Car
+Nissan,Silvia Spec-R,2000,"$16,000.00",C,Sports Car
+Nissan,Skyline 2000GT-R,1971,"$28,000.00",E,Sports Car
+Nissan,Skyline Coupe 350GT,2003,"$12,000.00",C,Sports Car
+Nissan,Skyline GT-R V-Spec,1993,"$13,000.00",B,Sports Car
+Nissan,Skyline GT-R V-Spec,1997,"$18,000.00",B,Sports Car
+Nissan,Skyline GT-R V-Spec II,2002,"$52,000.00",A,Sports Car
+Nissan,Top Secret Silvia D1-Spec S15,2000,"$240,000.00",S,Supercar
+Nissan,Versa SL,2009,"$11,000.00",E,Economy
+Noble,M600,2010,"$320,000.00",R3,Supercar
+Oldsmobile,Hurst/Olds 442,1968,"$40,000.00",D,Sports Car
+Opel,#5 OPC TEAM PHOENIX Astra V8,2003,"$1,200,000.00",R2,German Touring Car
+Opel,Speedster Turbo,2004,"$35,000.00",B,Superlight
+Pagani,#17 Carsport America Zonda GR,2003,"$1,100,000.00",R2,GTS
+Pagani,Huayra Coupe,2011,"$1,800,000.00",R3,Supercar
+Pagani,Zonda C12,1999,"$500,000.00",S,Supercar
+Pagani,Zonda Cinque Roadster,2010,"$1,500,000.00",R3,Supercar
+Pagani,Zonda R,2010,"$1,700,000.00",R2,Supercar
+Panoz,#11 JML Team Panoz LMP-01,2003,"$2,200,000.00",R1,Prototype 1
+Panoz,#050 Panoz Racing Abruzzi,2011,"$1,000,000.00",R3,GT2
+Panoz,#51 Panoz Esperante GTLM,2005,"$1,000,000.00",R3,GT2
+Panoz,Esperante GTLM,2005,"$80,000.00",A,Sports Car
+Peugeot,#3 Peugeot Talbot Sport 905 EVO 1C,1993,"$2,200,000.00",R1,Prototype 1
+Peugeot,#9 Peugeot Sport Total 908,2009,"$2,500,000.00",R1,Prototype 1
+Peugeot,#10 Matmut-Oreca 908,2011,"$2,500,000.00",R1,Prototype 1
+Peugeot,107,2011,"$10,000.00",F,City Car
+Peugeot,205 Turbo 16,1984,"$120,000.00",C,Hatchback
+Peugeot,206 RC,2004,"$14,000.00",C,Hatchback
+Peugeot,207 RC,2007,"$16,000.00",D,Hatchback
+Peugeot,207 Super 2000,2007,"$150,000.00",A,Hatchback
+Peugeot,308 GTI,2011,"$32,000.00",D,Hatchback
+Peugeot,RCZ,2010,"$34,000.00",C,Sports Car
+Plymouth,Barracuda Formula S,1968,"$35,000.00",D,Sports Car
+Plymouth,Cuda 426 Hemi,1971,"$120,000.00",C,Sports Car
+Plymouth,GTX 426 Hemi,1971,"$125,000.00",D,Sports Car
+Pontiac,Fiero GT,1988,"$5,000.00",E,Sports Car
+Pontiac,Firebird,1968,"$36,000.00",D,Sports Car
+Pontiac,Firebird Trans Am,1969,"$45,000.00",D,Sports Car
+Pontiac,Firebird Trans Am,1977,"$22,000.00",E,Sports Car
+Pontiac,Firebird Trans Am GTA,1987,"$7,000.00",D,Sports Car
+Pontiac,Firebird Trans Am Ram Air,2002,"$16,000.00",C,Sports Car
+Pontiac,Firebird Trans Am SD-455,1973,"$24,000.00",D,Sports Car
+Pontiac,G8 GXP,2009,"$38,000.00",B,Sedan
+Pontiac,GTO,1965,"$44,000.00",D,Sports Car
+Pontiac,GTO,2006,"$17,000.00",B,Sports Car
+Pontiac,GTO Judge,1969,"$44,000.00",D,Sports Car
+Pontiac,Solstice GXP,2009,"$18,000.00",B,Sports Car
+Porsche,#2 Gruppe Orange Racing 911 GT3 Cup,2008,"$900,000.00",R3,GT3
+Porsche,#7 Penske Racing RS Spyder Evo,2008,"$2,000,000.00",R1,Prototype 2
+Porsche,#16 Dyson Racing RS Spyder Evo,2008,"$2,000,000.00",R1,Prototype 2
+Porsche,#17 Porsche AG 962C,1987,"$2,000,000.00",R1,Prototype 1
+Porsche,#17 Team Falken 911 GT3-RSR,2011,"$1,100,000.00",R3,GT3
+Porsche,#23 Alex Job Racing 911 GT3 Cup,2011,"$900,000.00",R3,GT3
+Porsche,#26 Porsche AG 911 GT1-98,1998,"$1,500,000.00",R2,GTS
+Porsche,#31 Petersen-White Lightning 911 GT3-RSR,2005,"$1,100,000.00",R3,GT2
+Porsche,#45 Flying Lizard 911 GT3 RSR,2011,"$1,100,000.00",R3,GT3
+Porsche,#54 Black Swan Racing 911 GT3 Cup,2011,"$900,000.00",R3,GT3
+Porsche,#66 AXA Racing 911 GT3 Cup,2005,"$900,000.00",R3,GT3
+Porsche,#80 Flying Lizard 911 GT3-RSR,2007,"$1,100,000.00",R3,GT2
+Porsche,550A Spyder,1955,"$600,000.00",F,Superlight
+Porsche,911 Carrera RS,1973,"$200,000.00",C,Sports Car
+Porsche,911 GT2,1995,"$340,000.00",A,Supercar
+Porsche,911 GT2 RS,2012,"$240,000.00",S,Supercar
+Porsche,911 GT3,2004,"$65,000.00",A,Supercar
+Porsche,911 GT3,2007,"$80,000.00",A,Supercar
+Porsche,911 GT3 RS,2007,"$130,000.00",A,Supercar
+Porsche,911 Sport Classic,2010,"$240,000.00",A,Sports Car
+Porsche,911 Turbo,2007,"$100,000.00",S,Supercar
+Porsche,911 Turbo 3.3,1982,"$38,000.00",B,Sports Car
+Porsche,914/6,1970,"$24,000.00",F,Roadster
+Porsche,944 Turbo,1989,"$12,000.00",C,Sports Car
+Porsche,959,1987,"$400,000.00",S,Supercar
+Porsche,Boxster S,2010,"$46,000.00",A,Roadster
+Porsche,Carrera GT,2003,"$400,000.00",S,Supercar
+Porsche,Cayenne Turbo,2012,"$110,000.00",A,SUV
+Porsche,Cayman R,2012,"$66,000.00",A,Sports Car
+Porsche,Panamera Turbo,2010,"$130,000.00",A,Sedan
+Radical,SR8 RX,2011,"$300,000.00",R2,Superlight
+Renault,5 Turbo,1980,"$38,000.00",D,Hatchback
+Renault,Clio RS,2010,"$26,000.00",C,Hatchback
+Renault,Clio RS 197,2007,"$20,000.00",C,Hatchback
+Renault,Megane RS 250,2010,"$29,000.00",B,Hatchback
+Renault,Sport Clio V6,2003,"$17,000.00",C,Hatchback
+Renault,Twingo Renault Sport Cup,2009,"$16,000.00",D,Economy
+Rossion,Q1,2010,"$120,000.00",S,Supercar
+RUF,CTR Yellowbird,1987,"$280,000.00",S,Sports Car
+RUF,CTR2,1995,"$260,000.00",S,Supercar
+RUF,RGT-8,2011,"$320,000.00",S,Supercar
+RUF,Rt 12 R,2011,"$440,000.00",R3,Supercar
+RUF,Rt 12 S,2011,"$270,000.00",S,Supercar
+Saab,9-3 Aero,2002,"$10,000.00",D,Sports Car
+Saab,9-3 Turbo X,2008,"$28,000.00",C,Sedan
+Saab,99 Turbo,1978,"$5,000.00",F,Sports Car
+Saleen,#2 Konrad Motorsports S7R,2003,"$1,500,000.00",R2,GTS
+Saleen,S281,2000,"$20,000.00",B,Sports Car
+Saleen,S281 E,2006,"$38,000.00",A,Sports Car
+Saleen,S331 Supercab,2008,"$40,000.00",D,SUV
+Saleen,S5S Raptor,2010,"$180,000.00",S,Supercar
+Saleen,S7,2004,"$320,000.00",R3,Supercar
+Saturn,ION Red Line,2006,"$9,000.00",C,Sports Car
+Saturn,Sky Red Line,2007,"$17,000.00",C,Roadster
+Scion,FR-S,2013,"$24,000.00",C,Sports Car
+Scion,tC,2005,"$10,000.00",E,Sports Car
+Scion,tC,2012,"$16,000.00",D,Sports Car
+Scion,xD,2009,"$11,000.00",E,Economy
+SEAT,Ibiza CUPRA,2009,"$17,000.00",D,Hatchback
+SEAT,Leon CUPRA,2007,"$19,000.00",C,Hatchback
+SEAT,Leon Cupra R,2003,"$10,000.00",C,Hatchback
+SEAT,Leon CUPRA R,2010,"$24,000.00",B,Hatchback
+SEAT,Leon Supercup,2007,"$150,000.00",A,Hatchback
+Shelby,Cobra 427 S/C,1965,"$1,500,000.00",A,Roadster
+Shelby,Cobra Daytona Coupe,1965,"$5,000,000.00",A,Sports Car
+Shelby,GT-500KR,1968,"$80,000.00",D,Sports Car
+Shelby,GT500 428CJ,1969,"$110,000.00",D,Sports Car
+Shelby,Series 1,1999,"$130,000.00",A,Roadster
+Smart,fortwo,2010,"$12,000.00",F,City Car
+Spada,Vetture Sport Codatronca TS,2010,"$400,000.00",S,Supercar
+Spyker,Aileron,2012,"$250,000.00",A,Supercar
+Spyker,C8 Laviolette LM85,2010,"$250,000.00",A,Supercar
+SSC,Ultimate Aero,2010,"$1,000,000.00",R3,Supercar
+Subaru,#77 Cusco Subaru Advan Impreza,2003,"$900,000.00",R3,Super GT300
+Subaru,Impreza 22B-STi Version,1998,"$35,000.00",B,Sports Car
+Subaru,Impreza S204,2006,"$52,000.00",A,Sedan
+Subaru,IMPREZA WRX STI,2004,"$15,000.00",B,Sedan
+Subaru,IMPREZA WRX STI,2005,"$18,000.00",B,Sedan
+Subaru,IMPREZA WRX STI,2008,"$25,000.00",B,Wagon
+Subaru,LEGACY B4 2.0 GT,2005,"$16,000.00",B,Sedan
+Subaru,Legacy B4 2.5 GT,2010,"$29,000.00",B,Sedan
+Subaru,LEGACY RS,1990,"$6,000.00",D,Sedan
+Subaru,WRX STI,2011,"$32,000.00",B,Sedan
+Suzuki,#1 Monster Sport SX4 Hill Climb Special,2011,"$1,000,000.00",R1,Supercar
+Suzuki,Liana GLX,2002,"$5,000.00",F,Economy
+Suzuki,SX4 Sportback,2011,"$14,000.00",E,Hatchback
+Tesla,Roadster Sport,2011,"$128,000.00",A,Sports Car
+Toyota,#3 Toyota Motorsports GT-ONE TS020,1999,"$2,200,000.00",R1,Prototype 1
+Toyota,#6 EXXON Superflo Supra,2005,"$1,500,000.00",R2,Super GT500
+Toyota,2000GT,1969,"$80,000.00",F,Sports Car
+Toyota,Altezza RS200,2004,"$10,000.00",D,Sedan
+Toyota,Aygo,2011,"$10,000.00",F,City Car
+Toyota,Celica GT-Four RC ST185,1992,"$7,000.00",D,Hatchback
+Toyota,Celica GT-Four ST205,1994,"$9,000.00",C,Sports Car
+Toyota,Celica Sport Specialty II,2003,"$8,000.00",C,Sports Car
+Toyota,Celica Supra,1984,"$6,000.00",E,Sports Car
+Toyota,MR-S,2002,"$8,000.00",D,Sports Car
+Toyota,MR2 GT,1995,"$7,000.00",C,Sports Car
+Toyota,MR2 SC,1989,"$6,000.00",E,Sports Car
+Toyota,Prius,2011,"$24,000.00",F,Economy
+Toyota,Soarer 430SCV,2002,"$18,000.00",C,Sports Car
+Toyota,Sprinter Trueno GT Apex,1985,"$6,000.00",D,Sports Car
+Toyota,Supra 2.0 GT,1992,"$6,000.00",D,Sports Car
+Toyota,Supra RZ,1998,"$28,000.00",B,Sports Car
+Toyota,Top Secret 0-300 Supra,1998,"$300,000.00",S,Supercar
+Toyota,Yaris S,2008,"$10,000.00",E,Economy
+Triumph,TR3B,1962,"$24,000.00",F,Roadster
+TVR,Cerbera Speed 12,1998,"$1,000,000.00",R3,Supercar
+TVR,Sagaris,2005,"$56,000.00",A,Sports Car
+TVR,Tuscan S,2001,"$30,000.00",A,Sports Car
+Ultima,GTR,2012,"$110,000.00",R3,Supercar
+Vauxhall,Agila,2011,"$10,000.00",F,City Car
+Vauxhall,Astra VXR,2006,"$15,000.00",C,Hatchback
+Vauxhall,Corsa VXR,2009,"$24,000.00",D,Hatchback
+Vauxhall,Insignia VXR,2010,"$42,000.00",B,Sedan
+Vauxhall,Monaro VXR,2005,"$23,000.00",B,Sports Car
+Vauxhall,VX220 Turbo,2004,"$20,000.00",B,Superlight
+SRT,#91 SRT Motorsport GTS-R,2013,"$1,000,000.00",R3,GT2
+Viper,#93 SRT Motorsport GTS-R,2013,"$1,000,000.00",R3,GT2
+SRT,Viper GTS,2013,"$95,000.00",S,Sports Car
+Volkswagen,Beetle,1963,"$15,000.00",F,No Body Style
+Volkswagen,Beetle,2004,"$7,000.00",E,Sports Car
+Volkswagen,Bora VR6,2003,"$9,000.00",D,Sedan
+Volkswagen,Corrado VR6,1995,"$6,000.00",D,Sports Car
+Volkswagen,Fox,2011,"$10,000.00",F,City Car
+Volkswagen,Golf GTi,2006,"$16,000.00",C,Hatchback
+Volkswagen,Golf Gti 16v Mk2,1992,"$6,000.00",E,Hatchback
+Volkswagen,Golf GTI Mk6,2010,"$26,000.00",C,Hatchback
+Volkswagen,Golf R,2010,"$42,000.00",B,Hatchback
+Volkswagen,Golf R32,2003,"$18,000.00",B,Hatchback
+Volkswagen,GTI VR6 Mk3,1998,"$6,000.00",D,Hatchback
+Volkswagen,Karmann Ghia,1967,"$12,000.00",F,Sports Car
+Volkswagen,Polo GTI,2011,"$24,000.00",C,Hatchback
+Volkswagen,Rabbit GTI,1984,"$5,000.00",F,Hatchback
+Volkswagen,Scirocco GT,2009,"$32,000.00",C,Hatchback
+Volkswagen,Scirocco R,2011,"$45,000.00",B,Hatchback
+Volkswagen,Scirocco S,1981,"$5,000.00",F,Hatchback
+Volkswagen,Touareg R50,2008,"$85,000.00",C,SUV
+Volvo,242 Turbo Evolution,1983,"$5,000.00",D,Sports Car
+Volvo,850 R,1997,"$6,000.00",D,Wagon
+Volvo,C30 R-Design,2009,"$24,000.00",C,Hatchback
+Volvo,S60 R,2004,"$14,000.00",B,Sedan
+Volvo,S60 R-Design,2011,"$32,000.00",B,Sedan
+Wiesmann,GT MF5,2010,"$220,000.00",S,Supercar
+Wiesmann,GT MF5,2011,"$260,000.00",S,Supercar

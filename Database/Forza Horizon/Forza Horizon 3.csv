@@ -1,0 +1,487 @@
+Brand,Model,Year,Value,Class,Type
+Abarth,500 esseesse,2010,"$35,000.00",C,Hot Hatch
+Abarth,595 esseesse,1968,"$35,000.00",D,Cult Classics
+Abarth,695 Biposto,2016,"$48,000.00",B,Hot Hatch
+Abarth,Fiat 131,1980,"$38,000.00",D,Classic Rally
+Acura,Integra Type R,2001,"$25,000.00",C,Retro Hot Hatch
+Acura,NSX,2017,"$170,000.00",S1,Modern Supercars
+Acura,RSX Type S,2002,"$25,000.00",C,Hot Hatch
+Alfa Romeo,4C,2014,"$74,000.00",A,European Sports Cars
+Alfa Romeo,8C Competizione,2007,"$300,000.00",A,GT Cars
+Alfa Romeo,33 Stradale,1968,"$10,000,000.00",B,Classic Racers
+Alfa Romeo,155 Q4,1992,"$25,000.00",C,Retro Saloons
+Alfa Romeo,Giulia Sprint GTA Stradale,1965,"$300,000.00",D,Rare Classics
+Alfa Romeo,Giulia TZ2,1965,"$1,000,000.00",C,Classic Racers
+Alfa Romeo,Milano Quadrifoglio Verde,1992,"$25,000.00",C,Retro Saloons
+Alumicraft,Class 10 Race Car,2015,"$100,000.00",B,Buggies
+AMC,Gremlin X,1973,"$35,000.00",D,Cult Classics
+AMC,Javelin AMX,1971,"$35,000.00",C,Classic Muscle
+AMC,Pacer X,1977,"$35,000.00",D,Cult Classics
+AMC,"Rebel ""The Machine""",1970,"$30,000.00",C,Classic Muscle
+AMG Transport Dynamics,M12S Warthog CST,2554,"$850,000.00",A,Extreme Offroad
+Ariel,Nomad,2016,"$93,000.00",A,Buggies
+Ariel,Atom 500 V8,2013,"$108,000.00",S2,Extreme Track Toys
+Aston Martin,DB5,1964,"$800,000.00",C,Rare Classics
+Aston Martin,DB11,2017,"$220,000.00",S1,Super GT
+Aston Martin,One-77,2010,"$1,400,000.00",S1,Super GT
+Aston Martin,V8 Vantage,1977,"$100,000.00",C,Rare Classics
+Aston Martin,V8 Vantage V600,1998,"$342,000.00",A,Retro Supercars
+Aston Martin,V12 Vantage S,2013,"$240,000.00",S1,Super GT
+Aston Martin,V12 Zagato,2012,"$500,000.00",S1,Super GT
+Aston Martin,Vanquish,2012,"$348,000.00",S1,Super GT
+Aston Martin,Vantage GT12,2016,"$400,000.00",S1,Extreme Track Toys
+Aston Martin,Vulcan,2016,"$1,500,000.00",S2,Hypercars
+Audi,#2 Audi Sport quattro S1,1986,"$375,000.00",S1,Rally Monsters
+Audi,#45 Flying Lizard Motorsports R8 LMS ultra,2014,"$650,000.00",S2,Extreme Track Toys
+Audi,R8 Coupé V10 plus 5.2 FSI quattro,2013,"$198,000.00",S1,Modern Supercars
+Audi,R8 V10 plus,2016,"$242,000.00",S1,Modern Supercars
+Audi,RS 2 Avant,1995,"$50,000.00",B,Retro Saloons
+Audi,RS 3 Sportback,2011,"$42,000.00",B,Super Hot Hatch
+Audi,RS 4,2006,"$53,000.00",A,Super Saloons
+Audi,RS 4 Avant,2013,"$83,000.00",A,Super Saloons
+Audi,RS 5 Coupé,2011,"$88,000.00",A,Super Saloons
+Audi,S1,2015,"$35,000.00",B,Super Hot Hatch
+Audi,Sport quattro,1983,"$175,000.00",B,Rally Monsters
+Audi,TTS Coupé,2015,"$52,000.00",A,European Sports Cars
+BAC,Mono,2014,"$160,000.00",S1,Extreme Track Toys
+Baldwin Motorsports,#97 Monster Energy Trophy Truck,2015,"$600,000.00",A,Extreme Offroad
+Bentley,#7 M-Sport Bentley Continental GT3,2014,"$650,000.00",S2,Extreme Track Toys
+Bentley,Bentayga,2016,"$180,000.00",A,Sports Utility Heroes
+Bentley,Continental GT Speed,2013,"$242,000.00",A,GT Cars
+Bentley,Continental Supersports,2017,"$200,000.00",S1,GT Cars
+Bentley,EXP 10 Speed 6 Concept,2015,"$550,000.00",S1,GT Cars
+BMW,#55 BMW Team RLL Z GTE,2014,"$650,000.00",S2,Extreme Track Toys
+BMW,1 Series M Coupe,2011,"$55,000.00",A,Super Saloons
+BMW,507,1959,"$1,250,000.00",D,Rare Classics
+BMW,2002 Turbo,1973,"$26,000.00",D,Cult Classics
+BMW,i8,2015,"$140,000.00",A,Modern Supercars
+BMW,Isetta 300 Export,1957,"$45,000.00",D,Cult Classics
+BMW,M1,1981,"$585,000.00",C,Retro Supercars
+BMW,M2 Coupé,2016,"$69,000.00",A,European Sports Cars
+BMW,M3,1991,"$70,000.00",C,Retro Saloons
+BMW,M3,1997,"$35,000.00",B,Retro Saloons
+BMW,M3,2005,"$33,000.00",B,Super Saloons
+BMW,M3,2008,"$48,000.00",A,Super Saloons
+BMW,M4,2014,"$92,000.00",A,Super Saloons
+BMW,M4 GTS,2016,"$135,000.00",S1,Super Saloons
+BMW,M5,1988,"$54,000.00",C,Retro Saloons
+BMW,M5,1995,"$25,000.00",B,Retro Saloons
+BMW,M5,2012,"$112,000.00",A,Super Saloons
+BMW,M6 Coupe,2013,"$120,000.00",A,GT Cars
+BMW,M235i,2014,"$72,000.00",B,Super Saloons
+BMW,M635 CSi,1986,"$52,000.00",B,Retro Saloons
+BMW,X5 M,2011,"$100,000.00",B,Sports Utility Heroes
+BMW,X6 M,2015,"$130,000.00",A,Sports Utility Heroes
+BMW,Z4 sDrive35is,2011,"$58,000.00",A,European Sports Cars
+Bowler,EXR S,2012,"$200,000.00",S1,Extreme Offroad
+Bugatti,EB110 Super Sport,1992,"$1,700,000.00",S1,Retro Supercars
+Bugatti,Veyron Super Sport,2011,"$2,200,000.00",S2,Hypercars
+Buick,Regal GNX,1987,"$130,000.00",C,Retro Muscle
+Cadillac,ATS-V,2016,"$65,000.00",A,Modern Muscle
+Cadillac,CTS-V Coupe,2011,"$63,000.00",A,Modern Muscle
+Cadillac,CTS-V Sedan,2016,"$80,000.00",A,Modern Muscle
+Cadillac,Escalade ESV,2012,"$90,000.00",B,Sports Utility Heroes
+Caterham,Superlight R500,2013,"$82,000.00",A,Extreme Track Toys
+Chevrolet,#3 Corvette Racing Corvette C7.R,2014,"$650,000.00",S2,Extreme Track Toys
+Chevrolet,Bel Air,1957,"$130,000.00",D,Rods and Customs
+Chevrolet,Camaro IROC-Z,1990,"$25,000.00",C,Retro Muscle
+Chevrolet,Camaro Super Sport,2016,"$45,000.00",A,Modern Muscle
+Chevrolet,Camaro Super Sport Coupe,1969,"$110,000.00",C,Classic Muscle
+Chevrolet,Camaro Z28,1970,"$53,000.00",C,Classic Muscle
+Chevrolet,Camaro Z28,1979,"$35,000.00",D,Classic Muscle
+Chevrolet,Camaro Z/28,2015,"$86,000.00",S1,Modern Muscle
+Chevrolet,Camaro ZL1,2017,"$60,000.00",S1,Modern Muscle
+Chevrolet,Chevelle Super Sport 396,1967,"$83,000.00",C,Classic Muscle
+Chevrolet,Chevelle Super Sport 454,1970,"$80,000.00",C,Classic Muscle
+Chevrolet,Corvette,1953,"$135,000.00",D,Cult Classics
+Chevrolet,Corvette,1960,"$150,000.00",C,Cult Classics
+Chevrolet,Corvette Stingray 427,1967,"$150,000.00",C,Classic Muscle
+Chevrolet,Corvette Z06,2002,"$35,000.00",A,Modern Muscle
+Chevrolet,Corvette Z06,2015,"$110,000.00",S1,Modern Muscle
+Chevrolet,Corvette ZR-1,1970,"$310,000.00",C,Classic Muscle
+Chevrolet,Corvette ZR-1,1995,"$45,000.00",A,Retro Muscle
+Chevrolet,Corvette ZR1,2009,"$125,000.00",S1,Modern Muscle
+Chevrolet,El Camino Super Sport 454,1970,"$65,000.00",C,Vans and Utility
+Chevrolet,Impala Super Sport 409,1964,"$46,000.00",C,Rods and Customs
+Chevrolet,Monte Carlo Super Sport,1988,"$25,000.00",C,Retro Muscle
+Chevrolet,Nova Super Sport,1966,"$70,000.00",C,Classic Muscle
+Chevrolet,Super Sport,2014,"$55,000.00",A,Modern Muscle
+Chevrolet,Vega GT,1971,"$75,000.00",D,Classic Muscle
+Chrysler,300 SRT8,2012,"$50,000.00",A,Modern Muscle
+Chrysler,VH Valiant Charger R/T E49,1972,"$60,000.00",C,Classic Muscle
+Datsun,510,1970,"$25,000.00",D,Cult Classics
+Datsun,2000 Roadster,1969,"$25,000.00",D,Cult Classics
+Dodge,#93 SRT Motorsports Viper GTS-R,2014,"$650,000.00",S2,Extreme Track Toys
+Dodge,Challenger R/T,1970,"$210,000.00",C,Classic Muscle
+Dodge,Challenger SRT Hellcat,2015,"$75,000.00",A,Modern Muscle
+Dodge,Charger Daytona HEMI,1969,"$900,000.00",C,Classic Muscle
+Dodge,Charger R/T,1969,"$103,000.00",C,Classic Muscle
+Dodge,Charger SRT Hellcat,2015,"$80,000.00",A,Modern Muscle
+Dodge,Dart GT,2013,"$22,000.00",C,Hot Hatch
+Dodge,Dart HEMI Super Stock,1968,"$125,000.00",B,Classic Muscle
+Dodge,Viper ACR,2016,"$130,000.00",S2,Modern Muscle
+Dodge,Viper GTS ACR,1999,"$75,000.00",A,Retro Muscle
+Dodge,Viper SRT-10 ACR,2008,"$140,000.00",S1,Modern Muscle
+Donkervoort,D8 GTO,2013,"$175,000.00",S1,Extreme Track Toys
+Ferrari,#51 AF Corse 458 Italia GTE,2014,"$650,000.00",S2,Extreme Track Toys
+Ferrari,166MM Barchetta,1948,"$6,500,000.00",C,Classic Racers
+Ferrari,250 California,1957,"$8,000,000.00",C,Rare Classics
+Ferrari,250 GT Berlinetta Lusso,1962,"$2,600,000.00",C,Rare Classics
+Ferrari,250 GTO,1962,"$10,000,000.00",B,Classic Racers
+Ferrari,250LM,1963,"$10,000,000.00",B,Classic Racers
+Ferrari,500 Mondial,1953,"$1,000,000.00",C,Classic Racers
+Ferrari,250 Testa Rossa,1957,"$10,000,000.00",B,Classic Racers
+Ferrari,288 GTO,1984,"$3,100,000.00",A,Retro Supercars
+Ferrari,#24 Ferrari Spa 330 P4,1967,"$2,300,000.00",A,Classic Racers
+Ferrari,360 Challenge Stradale,2003,"$200,000.00",S1,Modern Supercars
+Ferrari,365 GTB/4,1968,"$600,000.00",C,Rare Classics
+Ferrari,430 Scuderia,2007,"$300,000.00",S1,Modern Supercars
+Ferrari,458 Italia,2009,"$225,000.00",S1,Modern Supercars
+Ferrari,458 Speciale,2013,"$340,000.00",S2,Modern Supercars
+Ferrari,488 GTB,2015,"$290,000.00",S1,Modern Supercars
+Ferrari,512 TR,1992,"$270,000.00",A,Retro Supercars
+Ferrari,575M Maranello,2002,"$140,000.00",A,Retro Supercars
+Ferrari,599 GTO,2010,"$690,000.00",S1,Super GT
+Ferrari,599XX,2010,"$1,000,000.00",S2,Extreme Track Toys
+Ferrari,California,2008,"$150,000.00",A,GT Cars
+Ferrari,California T,2014,"$240,000.00",S1,Super GT
+Ferrari,Dino 246 GT,1969,"$425,000.00",C,Rare Classics
+Ferrari,Enzo Ferrari,2002,"$2,800,000.00",S1,Modern Supercars
+Ferrari,F12berlinetta,2012,"$380,000.00",S1,Super GT
+Ferrari,F12tdf,2015,"$500,000.00",S2,Super GT
+Ferrari,F40,1987,"$1,200,000.00",A,Retro Supercars
+Ferrari,F50,1995,"$2,000,000.00",A,Retro Supercars
+Ferrari,F50 GT,1996,"$1,200,000.00",S2,Extreme Track Toys
+Ferrari,F355 Berlinetta,1994,"$190,000.00",A,Retro Supercars
+Ferrari,FF,2011,"$255,000.00",S1,Modern Supercars
+Ferrari,FXX K,2014,"$2,700,000.00",S2,Extreme Track Toys
+Ferrari,LaFerrari,2013,"$1,500,000.00",S2,Hypercars
+FIAT,8V Supersonic,1952,"$1,800,000.00",D,Rare Classics
+FIAT,124 Sport Spider,1980,"$25,000.00",D,Cult Classics
+FIAT,Dino 2.4 Coupe,1969,"$60,000.00",D,Classic Racers
+FIAT,X1/9,1975,"$25,000.00",D,Cult Classics
+Ford,#11 Rockstar F-150 Trophy Truck,2014,"$600,000.00",A,Extreme Offroad
+Ford,#17 Xbox Racing Ford Falcon FG X,2015,"$650,000.00",S1,Extreme Track Toys
+Ford,#55 Supercheap Falcon FG X,2016,"$650,000.00",S1,Extreme Track Toys
+Ford,#66 Ford Racing GT Le Mans,2016,"$650,000.00",S2,Extreme Track Toys
+Ford,Bronco,1975,"$38,000.00",D,Offroad
+Ford,Capri RS3100,1973,"$55,000.00",D,Cult Classics
+Ford,Crown Victoria Police Interceptor,2010,"$25,000.00",C,Retro Muscle
+Ford,De Luxe Five-Window Coupe,1932,"$35,000.00",D,Rods and Customs
+Ford,De Luxe Coupe,1940,"$44,000.00",D,Rods and Customs
+Ford,Escort RS1600,1973,"$73,000.00",D,Classic Rally
+Ford,Escort RS1800,1977,"$88,000.00",D,Classic Rally
+Ford,Escort RS Cosworth,1992,"$66,000.00",C,Retro Rally
+Ford,F-100,1956,"$36,000.00",D,Rods and Customs
+Ford,F-100 Flareside Abatti Racing Trophy Truck,1966,"$300,000.00",A,Extreme Offroad
+Ford,F-150 Raptor,2017,"$63,000.00",B,Offroad
+Ford,F-150 Raptor Race Truck,2017,"$63,000.00",B,Offroad
+Ford,F-150 SVT Raptor,2011,"$42,000.00",B,Offroad
+Ford,F-150 SVT Raptor Shelby,2013,"$85,000.00",B,Offroad
+Ford,Falcon GT,1992,"$25,000.00",C,Retro Muscle
+Ford,Falcon GT F 351,2015,"$60,000.00",A,Modern Muscle
+Ford,Falcon XA GT-HO,1972,"$80,000.00",C,Classic Muscle
+Ford,Falcon XR8,2015,"$60,000.00",A,Modern Muscle
+Ford,Falcon XR GT,1967,"$55,000.00",C,Classic Muscle
+Ford,Falcon XY GTHO Phase III,1971,"$60,000.00",C,Classic Muscle
+Ford,Fiesta ST,2014,"$25,000.00",B,Hot Hatch
+Ford,Fiesta XR2,1981,"$25,000.00",D,Retro Hot Hatch
+Ford,Focus RS,2003,"$30,000.00",B,Super Hot Hatch
+Ford,Focus RS,2009,"$44,000.00",B,Super Hot Hatch
+Ford,Focus RS,2017,"$43,000.00",A,Super Hot Hatch
+Ford,Focus ST,2013,"$35,000.00",B,Super Hot Hatch
+Ford,FPV Limited Edition Pursuit Ute,2014,"$50,000.00",B,Vans and Utility
+Ford,GT,2005,"$300,000.00",S1,Modern Supercars
+Ford,GT,2017,"$400,000.00",S2,Modern Supercars
+Ford,#2 GT40 Mk II,1966,"$3,300,000.00",A,Classic Racers
+Hoonigan,Gymkhana 9 Ford Focus RS RX,2016,"$500,000.00",S1,Rally Monsters
+Ford,Lotus Cortina,1966,"$50,000.00",D,Classic Racers
+Ford,Mustang II King Cobra,1978,"$25,000.00",D,Classic Muscle
+Ford,Boss 302,1969,"$230,000.00",C,Classic Muscle
+Ford,Ranger T6 Rally Raid,2014,"$875,000.00",A,Extreme Offroad
+Ford,RS200 Evolution,1985,"$260,000.00",S1,Rally Monsters
+Ford,Mustang Shelby GT350R,2016,"$75,000.00",S1,Modern Muscle
+Ford,Mustang Shelby GT500,2013,"$115,000.00",A,Modern Muscle
+Ford,Sierra Cosworth RS500,1987,"$66,000.00",B,Retro Saloons
+Ford,Super Deluxe Station Wagon,1946,"$75,000.00",D,Classic Muscle
+Ford,Mustang SVT Cobra R,1993,"$28,000.00",C,Retro Muscle
+Ford,Mustang SVT Cobra R,1995,"$29,000.00",B,Retro Muscle
+Ford,Mustang SVT Cobra R,2000,"$55,000.00",B,Retro Muscle
+Ford,Transit SuperSportVan,2011,"$50,000.00",D,Vans and Utility
+Ford,XB Falcon GT,1973,"$60,000.00",C,Classic Muscle
+GMC,Syclone,1991,"$25,000.00",C,Vans and Utility
+GMC,Vandura G-1500,1983,"$25,000.00",D,Vans and Utility
+HDT,VK Commodore Group A,1985,"$28,000.00",C,Retro Muscle
+Hennessey,Venom GT,2012,"$1,200,000.00",S2,Hypercars
+Holden,#22 Sharkbite HRT VF Commodore,2016,"$650,000.00",S1,Extreme Track Toys
+Holden,50-2106 FX Ute,1951,"$35,000.00",D,Vans and Utility
+Holden,FX Sedan,1951,"$33,000.00",D,Cult Classics
+Holden,HQ Monaro GTS 350,1973,"$75,000.00",C,Classic Muscle
+Holden,Sandman HQ Panelvan,1974,"$55,000.00",C,Vans and Utility
+Holden,Torana A9X,1977,"$130,000.00",D,Classic Muscle
+Holden,VL Commodore Group A SV,1988,"$46,000.00",C,Retro Muscle
+Honda,Civic Type R,1997,"$25,000.00",C,Retro Hot Hatch
+Honda,Civic Type R,2004,"$25,000.00",C,Hot Hatch
+Honda,Civic Type R,2015,"$38,000.00",A,Super Hot Hatch
+Honda,NSX-R,1992,"$90,000.00",B,Asian Sport Cars
+Honda,NSX-R,2005,"$150,000.00",B,Asian Sport Cars
+Honda,S800,1970,"$25,000.00",D,Cult Classics
+Honda,S2000 CR,2009,"$25,000.00",B,Asian Sport Cars
+Hoonigan,"Baldwin Motorsports ""Loki"" K5 Blazer",1979,"$250,000.00",A,Extreme Offroad
+Hoonigan,Chevrolet Bel Air,1955,"$76,000.00",C,Rods and Customs
+Hoonigan,"Chevrolet ""Napalm Nova""",1972,"$50,000.00",A,Classic Muscle
+Hoonigan,Ford Escort RS1800,1978,"$150,000.00",S1,Extreme Track Toys
+Hoonigan,"Ford ""Hoonicorn"" Mustang",1965,"$1,000,000.00",S2,Extreme Track Toys
+Hoonigan,Mazda RX-7 Twerkstallion,1992,"$30,000.00",S1,Extreme Track Toys
+Hoonigan,Rauh-Welt Begriff Porsche 911 Turbo,1991,"$160,000.00",S1,Extreme Track Toys
+Hot Wheels,Bone Shaker,2011,"$150,000.00",A,Rods and Customs
+Hot Wheels,Ford Mustang,2005,"$50,000.00",S1,Extreme Track Toys
+Hot Wheels,Rip Rod,2012,"$75,000.00",B,Buggies
+Hot Wheels,Twin Mill,1969,"$110,000.00",S1,Rods and Customs
+HSV,GEN-F GTS,2014,"$75,000.00",A,Modern Muscle
+HSV,GTSR,1996,"$85,000.00",B,Retro Muscle
+HSV,Limited Edition Gen-F GTS Maloo,2014,"$62,000.00",A,Vans and Utility
+Hummer,H1 Alpha,2006,"$112,000.00",C,Offroad
+Hyundai,Genesis Coupe 3.8 Track,2013,"$32,000.00",B,Asian Sport Cars
+Infiniti,IPL G Coupe,2012,"$52,000.00",B,Asian Sport Cars
+Infiniti,Q60 Concept,2015,"$50,000.00",A,Super Saloons
+Infiniti,Q50 Eau Rouge,2014,"$100,000.00",A,Super Saloons
+International,Scout 800A,1970,"$40,000.00",D,Offroad
+Jaguar,D-Type,1956,"$2,700,000.00",B,Classic Racers
+Jaguar,E-type,1961,"$150,000.00",C,Rare Classics
+Jaguar,F-PACE S,2017,"$55,000.00",B,Sports Utility Heroes
+Jaguar,F-TYPE Project 7,2016,"$190,000.00",S1,Extreme Track Toys
+Jaguar,F-Type R Coupé,2015,"$110,000.00",A,GT Cars
+Jaguar,Mk II 3.8,1959,"$80,000.00",D,Classic Racers
+Jaguar,XE-S,2015,"$57,000.00",A,Super Saloons
+Jaguar,XJ220,1993,"$350,000.00",A,Retro Supercars
+Jaguar,XJ-S,1990,"$25,000.00",C,Cult Classics
+Jaguar,XK 120 SE,1954,"$120,000.00",D,Rare Classics
+Jaguar,XKR-S GT,2015,"$190,000.00",S1,Super GT
+Jaguar,XFR-S,2015,"$110,000.00",A,Super Saloons
+Jeep,CJ5 Renegade,1976,"$60,000.00",D,Offroad
+Jeep,Grand Cherokee SRT,2014,"$80,000.00",A,Sports Utility Heroes
+Jeep,Grand Wagoneer,1991,"$26,000.00",D,Cult Classics
+Jeep,Trailcat,2016,"$75,000.00",S1,Extreme Offroad
+Willys,MB Jeep,1945,"$26,000.00",D,Offroad
+Jeep,Wrangler Rubicon,2012,"$50,000.00",C,Offroad
+Koenigsegg,Agera,2011,"$1,500,000.00",S2,Hypercars
+Koenigsegg,One:1,2015,"$2,850,000.00",S2,Hypercars
+Koenigsegg,Regera,2016,"$1,900,000.00",S2,Hypercars
+KTM,X-Bow R,2013,"$105,000.00",S1,Extreme Track Toys
+Lamborghini,#63 Squadra Corse Huracán LP620-2 Super Trofeo,2015,"$600,000.00",S2,Extreme Track Toys
+Lamborghini,Aventador LP700-4,2012,"$310,000.00",S2,Hypercars
+Lamborghini,Aventador Superveloce,2016,"$480,000.00",S2,Hypercars
+Lamborghini,Centenario LP 770-4,2016,"$2,300,000.00",S2,Hypercars
+Lamborghini,Countach LP5000 QV,1988,"$220,000.00",A,Retro Supercars
+Lamborghini,Diablo SV,1997,"$174,000.00",A,Retro Supercars
+Lamborghini,Gallardo LP 570-4 Superleggera,2011,"$180,000.00",S1,Modern Supercars
+Lamborghini,Huracán LP 610-4,2014,"$240,000.00",S1,Modern Supercars
+Lamborghini,Jalpa,1988,"$85,000.00",B,Retro Supercars
+Lamborghini,LM 002,1986,"$180,000.00",B,Offroad
+Lamborghini,Miura P400,1967,"$1,000,000.00",C,Rare Classics
+Lamborghini,Murciélago LP 670-4 SV,2010,"$500,000.00",S1,Modern Supercars
+Lamborghini,Reventón,2008,"$1,375,000.00",S1,Modern Supercars
+Lamborghini,Sesto Elemento,2011,"$2,500,000.00",S2,Extreme Track Toys
+Lamborghini,Urus Concept,2014,"$150,000.00",A,Sports Utility Heroes
+Lamborghini,Veneno,2013,"$4,500,000.00",S2,Hypercars
+Lancia,037 Stradale,1982,"$375,000.00",B,Rally Monsters
+Lancia,Delta HF Integrale Evo,1992,"$60,000.00",C,Retro Rally
+Lancia,Delta S4,1986,"$146,000.00",B,Rally Monsters
+Lancia,Delta S4 Group B,1985,"$490,000.00",S1,Rally Monsters
+Lancia,Fulvia Coupé Rallye 1.6 HF,1968,"$60,000.00",D,Classic Rally
+Lancia,Stratos HF Group 4,1975,"$490,000.00",A,Rally Monsters
+Lancia,Stratos HF Stradale,1974,"$550,000.00",C,Classic Rally
+Land Rover,Defender 90,1997,"$65,000.00",C,Offroad
+Land Rover,Range Rover Sport SVR,2015,"$133,000.00",A,Sports Utility Heroes
+Land Rover,Range Rover Supercharged,2014,"$102,000.00",A,Sports Utility Heroes
+Land Rover,Series III,1972,"$20,000.00",D,Offroad
+Lexus,GS350 F Sport,2013,"$66,000.00",B,Super Saloons
+Lexus,IS 350 F Sport,2014,"$52,000.00",B,Super Saloons
+Lexus,IS F,2009,"$72,000.00",A,Super Saloons
+Lexus,LFA,2010,"$400,000.00",S1,Modern Supercars
+Lexus,RC F,2015,"$75,000.00",A,Super Saloons
+Lexus,SC300,1997,"$25,000.00",C,Asian Sport Cars
+Local Motors,Rally Fighter,2014,"$100,000.00",A,Extreme Offroad
+Lola,#6 Penske Sunoco T70 MkIIIB,1969,"$850,000.00",S1,Classic Racers
+Lotus,2-Eleven,2009,"$70,000.00",S1,Extreme Track Toys
+Lotus,3-Eleven,2016,"$150,000.00",S1,Extreme Track Toys
+Lotus,340R,2000,"$40,000.00",A,Extreme Track Toys
+Lotus,Eleven,1956,"$140,000.00",C,Rare Classics
+Lotus,Elise 111S,2005,"$32,000.00",B,European Sports Cars
+Lotus,Esprit V8,2002,"$42,000.00",A,Retro Supercars
+Lotus,Evora S,2011,"$43,000.00",A,European Sports Cars
+Lotus,Exige S,2012,"$85,000.00",A,European Sports Cars
+Maserati,300 S,1957,"$1,900,000.00",B,Classic Racers
+Maserati,A6GCS/53 Pininfarina Berlinetta,1953,"$2,000,000.00",D,Rare Classics
+Maserati,Ghibli S Q4,2014,"$91,000.00",A,Super Saloons
+Maserati,GranTurismo S,2010,"$156,000.00",A,GT Cars
+Maserati,MC12,2004,"$1,000,000.00",S1,Modern Supercars
+Maserati,Tipo 61 Birdcage,1961,"$2,400,000.00",A,Classic Racers
+Mazda,Cosmo 110S Series II,1972,"$110,000.00",D,Cult Classics
+Mazda,Mazdaspeed 3,2010,"$35,000.00",C,Hot Hatch
+Mazda,Mazdaspeed MX-5,2005,"$25,000.00",C,Asian Sport Cars
+Mazda,MX-5,2013,"$26,000.00",C,Asian Sport Cars
+Mazda,MX-5,2016,"$35,000.00",C,Asian Sport Cars
+Mazda,MX-5 Miata,1994,"$25,000.00",D,Asian Sport Cars
+Mazda,RX-7,1997,"$35,000.00",B,Asian Sport Cars
+Mazda,RX-8 R3,2011,"$27,000.00",B,Asian Sport Cars
+Mazda,Savanna RX-7,1990,"$25,000.00",C,Asian Sport Cars
+McLaren,570S Coupé,2015,"$224,000.00",S1,Modern Supercars
+McLaren,650S Coupé,2015,"$420,000.00",S1,Modern Supercars
+McLaren,F1,1993,"$2,000,000.00",S1,Retro Supercars
+McLaren,F1 GT,1997,"$5,200,000.00",S1,Retro Supercars
+McLaren,P1,2013,"$1,350,000.00",S2,Hypercars
+Mercedes-AMG,C 63 S Coupé,2016,"$90,000.00",A,Super Saloons
+Mercedes-AMG,GT R,2017,"$200,000.00",S1,Super GT
+Mercedes-AMG,GT S,2015,"$157,000.00",S1,Super GT
+Mercedes-Benz,190E 2.5-16 Evolution II,1990,"$150,000.00",B,Retro Saloons
+Mercedes-Benz,280 SL,1967,"$115,000.00",D,Classic Racers
+Mercedes-Benz,300 SEL 6.3,1972,"$35,000.00",C,Classic Racers
+Mercedes-Benz,300 SL Coupé,1954,"$1,200,000.00",C,Rare Classics
+Mercedes-Benz,A 45 AMG,2013,"$65,000.00",A,Super Hot Hatch
+Mercedes-Benz,AMG CLK GTR,1998,"$2,000,000.00",S1,Retro Supercars
+Mercedes-Benz,C 63 AMG Coupé Black Series,2012,"$143,000.00",A,Super Saloons
+Mercedes-Benz,E 63 AMG,2013,"$105,000.00",A,Super Saloons
+Mercedes-Benz,G 65 AMG,2013,"$261,000.00",B,Sports Utility Heroes
+Mercedes-Benz,SL 65 AMG Black Series,2009,"$210,000.00",S1,Super GT
+Mercedes-Benz,SLK 55 AMG,2012,"$78,000.00",A,European Sports Cars
+Mercedes-Benz,SLS AMG,2011,"$200,000.00",S1,Super GT
+Mercury,Coupe,1949,"$45,000.00",D,Rods and Customs
+Meyers,Manx,1971,"$35,000.00",D,Cult Classics
+MG,Metro 6R4,1986,"$125,000.00",S1,Rally Monsters
+MINI,Cooper S,1965,"$30,000.00",D,Classic Rally
+MINI,John Cooper Works GP,2012,"$38,000.00",B,Hot Hatch
+MINI,X-Raid All4 Racing Countryman,2013,"$875,000.00",A,Extreme Offroad
+Mitsubishi,Eclipse GSX,1995,"$25,000.00",C,Asian Sport Cars
+Mitsubishi,Galant VR-4,1992,"$25,000.00",C,Retro Rally
+Mitsubishi,Lancer Evolution VI GSR,1999,"$28,000.00",B,Retro Rally
+Mitsubishi,Lancer Evolution VIII MR,2004,"$31,000.00",B,Modern Rally
+Mitsubishi,Lancer Evolution IX MR,2006,"$27,000.00",B,Modern Rally
+Mitsubishi,Lancer Evolution X GSR,2008,"$43,000.00",B,Modern Rally
+Morgan,3 Wheeler,2014,"$50,000.00",D,Cult Classics
+Nissan,#1 NISMO MOTUL AUTECH GT-R,2015,"$600,000.00",S2,Extreme Track Toys
+Nissan,240SX,1993,"$25,000.00",C,Asian Sport Cars
+Nissan,370Z,2010,"$40,000.00",A,Asian Sport Cars
+Nissan,Fairlady Z,2003,"$35,000.00",B,Asian Sport Cars
+Nissan,Fairlady Z 432,1969,"$150,000.00",D,Cult Classics
+Nissan,GT-R (R35),2017,"$132,000.00",S1,Modern Supercars
+Nissan,GT-R Black Edition (R35),2012,"$105,000.00",S1,Modern Supercars
+Nissan,NISMO GT-R LM,1995,"$1,100,000.00",A,Asian Sport Cars
+Nissan,TITAN Warrior Concept,2016,"$50,000.00",B,Offroad
+Nissan,R390 (GT1),1998,"$730,000.00",S1,Retro Supercars
+Nissan,Silvia,1966,"$50,000.00",D,Cult Classics
+Nissan,Silvia CLUB K's,1992,"$25,000.00",C,Asian Sport Cars
+Nissan,Silvia K's,1994,"$25,000.00",B,Asian Sport Cars
+Nissan,Silvia K's AERO,1998,"$25,000.00",C,Asian Sport Cars
+Nissan,Silvia Spec-R,2000,"$35,000.00",C,Asian Sport Cars
+Nissan,Skyline 2000GT-R,1971,"$60,000.00",D,Cult Classics
+Nissan,Skyline GT-R V-Spec,1993,"$85,000.00",B,Asian Sport Cars
+Nissan,Skyline GT-R V-Spec,1997,"$37,000.00",B,Asian Sport Cars
+Nissan,Skyline GT-R V-Spec II,2002,"$63,000.00",A,Asian Sport Cars
+Nissan,Skyline GTS-R,1987,"$100,000.00",C,Asian Sport Cars
+Nissan,Skyline H/T 2000GT-R,1973,"$170,000.00",C,Cult Classics
+Noble,M600,2010,"$450,000.00",S2,Hypercars
+Oldsmobile,Hurst/Olds 442,1969,"$65,000.00",C,Classic Muscle
+Opel,GT,1968,"$25,000.00",D,Cult Classics
+Opel,Kadett C GT/E,1979,"$25,000.00",D,Retro Hot Hatch
+Opel,Manta 400,1984,"$100,000.00",A,Rally Monsters
+Pagani,Huayra Coupe,2011,"$1,300,000.00",S2,Hypercars
+Pagani,Huayra BC Coupe,2016,"$1,500,000.00",S2,Hypercars
+Pagani,Zonda Cinque Roadster,2010,"$2,100,000.00",S2,Modern Supercars
+Pagani,Zonda R,2009,"$1,700,000.00",S2,Extreme Track Toys
+Penhall,The Cholla,2011,"$100,000.00",B,Buggies
+Peugeot,205 Turbo 16,1984,"$200,000.00",B,Rally Monsters
+Plymouth,Cuda 426 Hemi,1971,"$160,000.00",C,Classic Muscle
+Plymouth,Fury,1958,"$47,000.00",C,Rods and Customs
+Plymouth,Prowler,2000,"$35,000.00",C,Retro Muscle
+Polaris,RZR XP 1000 EPS,2015,"$25,000.00",C,Buggies
+Polaris,RZR XP 1000 EPS Rockstar Edition,2015,"$25,000.00",C,Buggies
+Pontiac,Firebird Trans Am,1977,"$45,000.00",D,Classic Muscle
+Pontiac,Firebird Trans Am GTA,1987,"$25,000.00",C,Retro Muscle
+Pontiac,Firebird Trans Am SD-455,1973,"$61,000.00",C,Classic Muscle
+Pontiac,GTO,1965,"$48,000.00",C,Classic Muscle
+Pontiac,GTO Judge,1969,"$90,000.00",C,Classic Muscle
+Porsche,#45 Flying Lizard 911 GT3 RSR,2011,"$550,000.00",S2,Extreme Track Toys
+Porsche,356A Speedster,1957,"$300,000.00",D,Rare Classics
+Porsche,550A Spyder,1955,"$600,000.00",C,Classic Racers
+Porsche,718 RS 60,1960,"$1,000,000.00",B,Classic Racers
+Porsche,911 Carrera RS,1973,"$200,000.00",C,Rare Classics
+Porsche,911 GT2,1995,"$550,000.00",A,Retro Supercars
+Porsche,911 GT2 RS,2012,"$240,000.00",S1,Modern Supercars
+Porsche,911 GT3,2004,"$65,000.00",A,Modern Supercars
+Porsche,911 GT3 RS,2016,"$210,000.00",S2,Extreme Track Toys
+Porsche,911 GT3 RS 4.0,2012,"$200,000.00",S1,Modern Supercars
+Porsche,911 Turbo 3.3,1982,"$38,000.00",B,Retro Supercars
+Porsche,911 Turbo S,2014,"$150,000.00",S1,Modern Supercars
+Porsche,914/6,1970,"$24,000.00",D,Cult Classics
+Porsche,918 Spyder,2014,"$850,000.00",S2,Hypercars
+Porsche,928 GTS,1993,"$26,000.00",B,European Sports Cars
+Porsche,944 Turbo,1989,"$12,000.00",B,European Sports Cars
+Porsche,959,1987,"$400,000.00",A,Retro Supercars
+Porsche,Carrera GT,2003,"$380,000.00",S1,Modern Supercars
+Porsche,Cayenne Turbo,2012,"$110,000.00",A,Sports Utility Heroes
+Porsche,Cayman GT4,2016,"$85,000.00",S1,European Sports Cars
+Porsche,Cayman GTS,2015,"$80,000.00",A,European Sports Cars
+Porsche,Macan Turbo,2015,"$105,000.00",A,Sports Utility Heroes
+Porsche,Panamera Turbo,2017,"$150,000.00",S1,Super Saloons
+Quartz,Regalia,723,"$475,000.00",A,GT Cars
+Radical,RXC Turbo,2015,"$330,000.00",S2,Extreme Track Toys
+Ram,Runner,2013,"$76,000.00",B,Offroad
+Reliant,Supervan III,1972,"$35,000.00",D,Cult Classics
+Renault,5 Turbo,1980,"$66,000.00",C,Rally Monsters
+Alpine,A110 1600s,1973,"$98,000.00",C,Classic Rally
+Alpine,GTA Le Mans,1990,"$40,000.00",B,Cult Classics
+Renault,Clio R.S. 200 EDC,2013,"$29,000.00",C,Hot Hatch
+Renault,Clio Williams,1993,"$25,000.00",D,Retro Hot Hatch
+Renault,Megane RS 250,2010,"$30,000.00",A,Super Hot Hatch
+RJ Anderson,#37 Polaris RZR Pro 2 Truck,2016,"$600,000.00",S1,Extreme Offroad
+Rolls-Royce,Dawn,2016,"$340,000.00",A,GT Cars
+Rolls-Royce,Wraith,2014,"$310,000.00",A,GT Cars
+Saleen,S7,2004,"$388,000.00",S1,Modern Supercars
+Shelby,Cobra 427 S/C,1965,"$2,100,000.00",B,Rare Classics
+Shelby,Cobra Daytona Coupe,1965,"$8,000,000.00",A,Classic Racers
+Spania GTA,GTA Spano,2016,"$800,000.00",S2,Modern Supercars
+Spania GTA,GTA Spano Duracell Edition,2016,"$800,000.00",S2,Modern Supercars
+SRT,Viper GTS,2013,"$95,000.00",S1,Modern Muscle
+Subaru,#75 WRX STI VT15R Rally Car,2016,"$300,000.00",A,Rally Monsters
+Subaru,#199 WRX STI VT15R Rally Car,2016,"$300,000.00",A,Rally Monsters
+Subaru,BRAT GL,1980,"$25,000.00",D,Vans and Utility
+Subaru,BRZ,2013,"$32,400.00",C,Asian Sport Cars
+Subaru,Impreza 22B-STi Version,1998,"$110,000.00",B,Retro Rally
+Subaru,IMPREZA WRX STI,2004,"$28,000.00",B,Modern Rally
+Subaru,IMPREZA WRX STI,2005,"$33,000.00",B,Modern Rally
+Subaru,IMPREZA WRX STI,2008,"$31,000.00",B,Modern Rally
+Subaru,LEGACY RS,1990,"$25,000.00",C,Retro Rally
+Subaru,SVX,1996,"$25,000.00",C,Asian Sport Cars
+Subaru,WRX STI,2015,"$42,000.00",B,Modern Rally
+Subaru,WRX STI,2011,"$33,000.00",B,Modern Rally
+Sunbeam,Tiger,1967,"$65,000.00",D,Cult Classics
+Talbot,Sunbeam Lotus,1979,"$35,000.00",D,Classic Rally
+Tamo,Racemo,2017,"$600,000.00",C,Asian Sport Cars
+Terradyne,Gurkha LAPV,2014,"$450,000.00",C,Offroad
+Tesla,Model S P90D with Ludicrous Mode,2016,"$72,000.00",A,Super Saloons
+Toyota,Hilux Arctic Trucks AT38,2007,"$55,000.00",B,Extreme Offroad
+Toyota,Celica GT,1974,"$25,000.00",D,Cult Classics
+Toyota,Celica GT-Four RC ST185,1992,"$25,000.00",C,Retro Rally
+Toyota,Celica GT-Four RC ST205,1994,"$25,000.00",B,Retro Rally
+Toyota,Corolla SR5,1974,"$25,000.00",D,Cult Classics
+Toyota,FJ40,1979,"$55,000.00",D,Offroad
+Toyota,86,2013,"$28,800.00",C,Asian Sport Cars
+Toyota,Sprinter Trueno GT Apex,1985,"$25,000.00",C,Asian Sport Cars
+Toyota,Supra 2.0 GT,1992,"$30,000.00",C,Asian Sport Cars
+Toyota,Supra RZ,1998,"$38,000.00",B,Asian Sport Cars
+TVR,Sagaris,2005,"$86,000.00",S1,European Sports Cars
+Ultima,GTR 720,2012,"$150,000.00",S2,Extreme Track Toys
+Ultima,Evolution Coupe 1020,2015,"$130,000.00",S2,Extreme Track Toys
+Vauxhall,Astra VXR,2012,"$25,000.00",B,Super Hot Hatch
+Vauxhall,Corsa VXR,2016,"$28,000.00",C,Hot Hatch
+Vauxhall,Lotus Carlton,1990,"$70,000.00",B,Retro Saloons
+Volvo,123GT,1968,"$25,000.00",D,Cult Classics
+Volvo,242 Turbo Evolution,1983,"$45,000.00",C,Classic Rally
+Volvo,850 R,1997,"$25,000.00",C,Retro Saloons
+Volvo,1800E,1972,"$36,000.00",D,Cult Classics
+Volvo,S60 Polestar,2015,"$72,000.00",B,Super Saloons
+Volvo,V60 Polestar,2015,"$62,000.00",A,Super Saloons
+W Motors,Lykan HyperSport,2016,"$3,400,000.00",S2,Hypercars
+Zenvo,ST1,2016,"$1,000,000.00",S2,Hypercars

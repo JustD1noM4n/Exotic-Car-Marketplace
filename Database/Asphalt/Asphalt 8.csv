@@ -1,0 +1,95 @@
+Brand,Model,Class,Year,Price,Type
+Dodge,Dart GT,D,2013,"$5,000.00",Car
+Audi,R8 e-tron Prototype,D,2012,"$7,000.00",Car
+Chevrolet,Impala Sport,D,1967,"$11,000.00",Car
+Ford,F-150 Lariat Supercab,D,2014,"$34,000.00",Car
+Nissan,Fairlady Z,D,1975,"$15,000.00",Car
+Chevrolet,Camaro Z/28,D,1968,"$30,000.00",Car
+Tesla,Model S,D,2012,"$7,500.00",Car
+Volkswagen,Beetle Turbo TSI,D,2012,"$26,000.00",Car
+Cadillac,ATS,D,2013,"$8,000.00",Car
+Mercedes-Benz,GLC 250,D,2016,"$22,000.00",Car
+Renault,Clio R.S. 200 EDC,D,2013,"$25,000.00",Car
+Nissan,Juke NISMO,D,2012,"$95,000.00",Car
+MINI,Cooper S Roadster,D,2012,"$15,000.00",Car
+Land Rover,Range Rover Evoque Coupe,D,2016,"$20,500.00",Car
+Renault,DeZir Concept,D,2010,"$1,000.00",Car
+Mercedes-Benz,Vision EQS,D,2020,"$250,000.00",Car
+Pontiac,Solstice GXP,D,2009,"$260,000.00",Car
+Citroën,DS3 Racing,D,2011,"$3,000.00",Car
+Cadillac,XTS,D,2012,"$10,000.00",Car
+Subaru,IMPREZA WRX STI,D,2011,"$200,000.00",Car
+Alfa Romeo,MiTo GTA Concept,D,2009,"$20,000.00",Car
+Mazda,RX-8 R3,D,2003,"$325,000.00",Car
+Mitsubishi,Eclipse GT V6,D,2011,"$395,000.00",Car
+Scion,FR-S,D,2012,"$11,250.00",Car
+Suzuki,GSX-R750,D,2017,"$30,000.00",Bike
+Audi,RS 3 Sportback,D,2011,"$15,000.00",Car
+Mercedes-Benz,SLS AMG Electric Drive,D,2013,"$25,000.00",Car
+Mitsubishi,Lancer Evolution X,D,2007,"$35,000.00",Car
+Audi,S4,D,2012,"$30,000.00",Car
+Honda,Integra Type-R,D,2002,"$450,000.00",Car
+Peugeot,RCZ R,D,2014,"$72,000.00",Car
+Chrysler,Firepower Concept,D,2005,"$370,000.00",Car
+Audi,TTS Coupé quattro,D,2008,"$28,000.00",Car
+BMW,M2 Coupé,D,2016,"$26,500.00",Car
+Hyundai,i30 N,D,2017,"$370,000.00",Car
+Renault,Trezor Concept,D,2016,"$100,000.00",Car
+Infiniti,Project Black S,D,2019,"$100,000.00",Car
+Nissan,370Z,D,2013,"$50,000.00",Car
+KTM,X-Bow GT4,D,2018,"$330,000.00",Car
+Kawasaki,Z800,D,2013,"$3,500.00",Bike
+BMW,M3 Sedan,D,2014,"$4,000.00",Car
+Chevrolet,Camaro GS Racecar Concept,D,2010,"$30,000.00",Car
+nanoFlowcell,QUANTiNO,D,2016,"$16,000.00",Car
+BMW,M1,D,1981,"$25,000.00",Car
+Audi,RS 4 Avant,D,2013,"$440,000.00",Car
+Mercedes-Benz,SLK 55 AMG,D,2012,"$5,000.00",Car
+Buick,Riviera Concept,D,2013,"$610,000.00",Car
+Infiniti,FX50,D,2009,"$25,500.00",Car
+Chevrolet,Corvette C3 Stingray,D,1982,"$10,000.00",Car
+Renault,ZOE e-sport Concept,D,2012,"$5,000.00",Car
+Lotus,Elise Cup 260,D,2018,"$90,000.00",Car
+Honda,S2000,D,2004,"$25,000.00",Car
+Ford,Mustang GT,D,2015,"$5,000.00",Car
+Alfa Romeo,4C,D,2013,"$280,000.00",Car
+Ferrari,308 GTS,D,1977,"$120,000.00",Car
+Lamborghini,Urus Concept,D,2014,"$250,000.00",Car
+Ford,Focus RS,D,2009,"$180,000.00",Car
+Honda,Civic Type R,D,2016,"$90,000.00",Car
+Honda,NSX,D,2005,"$5,500.00",Car
+Mazda,Furai,D,2008,"$720,000.00",Car
+Mazda,RX-8 Special Edition,D,2018,"$1,610,000.00",Car
+Audi,R8 e-tron Special Edition,D,2018,"$150,000.00",Car
+Nissan,Leaf NISMO RC,D,2018,"$40,000.00",Car
+Porsche,959,D,1987,"$15,000.00",Car
+McLaren,#4 Bruce McLaren Motor Racing McLaren-Ford M14A,D,1970,"$590,000.00",Car
+Donkervoort,D8 GTO,D,2014,"$18,000.00",Car
+Hot Wheels,Rip Rod,D,2012,"$21,000.00",Car
+Alfa Romeo,Giulietta Veloce,D,2016,"$8,000.00",Car
+Lamborghini,Miura P400,D,1967,"$520,000.00",Car
+Ferrari,Testarossa,D,1984,"$420,000.00",Car
+Lamborghini,Countach 25th Anniversary,D,1988,"$350,000.00",Car
+Buick,Avista Concept,D,2016,"$19,000.00",Car
+Holden,Coupe 60,D,2008,"$30,000.00",Car
+Alpine,Celebration Concept,D,2015,"$710,000.00",Car
+BMW,i8,D,2015,"$180,000.00",Car
+DS Automobiles,E-Tense,D,2016,"$370,000.00",Car
+Shelby,Cobra 427 S/C,D,1965,"$40,500.00",Car
+Morgan,Aero GT,D,2018,"$775,000.00",Car
+Lotus,Exige S,D,2012,"$22,500.00",Car
+Citroën,DS Survolt,D,2010,"$300,000.00",Car
+Peugeot,SR1 Concept,D,2010,"$850,000.00",Car
+TVR,Sagaris,D,2005,"$930,000.00",Car
+BMW,M2 Special Edition,D,2018,"$70,000.00",Car
+Infiniti,Project Black S Special Edition,D,2020,"$100,000.00",Car
+Italdesign,DaVinci Concept,D,2019,"$250,000.00",Car
+Dodge,Challenger SRT8,D,2013,"$25,500.00",Car
+Aston Martin,DB9 Coupé,D,2013,"$320,000.00",Car
+Jaguar,F-Type R,D,2014,"$26,000.00",Car
+Mercedes-Benz,SLK 55 AMG Special Edition,D,2017,"$150,000.00",Car
+Lotus,Evora Enduro GT,D,2011,"$20,000.00",Car
+Mazda,6,D,2015,"$10,000.00",Car
+Geely,Borui GC9,D,2015,"$180,000.00",Car
+KTM,1290 Super Duke R,D,2014,"$20,000.00",Car
+Villain Wheels,Despicamobile,D,,,Car
