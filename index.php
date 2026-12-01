@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>Bootstrap E-Commerce Template</title>
+    <title>Exotic Car Marketplace</title>
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <!-- Fontawesome core CSS -->
@@ -28,7 +28,7 @@
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#"><strong>ALICE'S</strong> ELECTRONIC BIKE Shop</a>
+                <a class="navbar-brand" href="#">Exotic Car Marketplace</a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -36,15 +36,14 @@
 
 
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#">Track Order</a></li>
-                    <li><a href="#">Login</a></li>
-                    <li><a href="#">Signup</a></li>
+                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="login.php">Login/Signup</a></li>
 
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
                         <ul class="dropdown-menu">
                             <li><a href="#"><strong>Call: </strong>+61-000-000-000</a></li>
-                            <li><a href="#"><strong>Mail: </strong>info@alicebikeshop.com</a></li>
+                            <li><a href="#"><strong>Mail: </strong>info@exoticcars.com</a></li>
                             <li class="divider"></li>
                             <li><a href="#"><strong>Address: </strong>
                                 <div>
@@ -54,6 +53,7 @@
                             </a></li>
                         </ul>
                     </li>
+                    <li><a href="cart.php">Cart</a></li>
                 </ul>
                 <form class="navbar-form navbar-right" role="search">
                     <div class="form-group">
@@ -75,7 +75,7 @@
                 <div>
                     <ol class="breadcrumb">
                         
-                        <li class="active">Computers</li>
+                        <li class="active">Featured Models</li>
                     </ol>
                 </div>
                 <!-- /.div -->
@@ -167,10 +167,10 @@
                      Swanston St, Melbourne,<br />
                                     VIC 3000, Australia<br />
                     Call: +61-000-000-000<br>
-                    Email: info@alicebikeshop.com<br>
+                    Email: info@exoticcars.com<br>
                 </p>
 
-                2020 www.alicebikeeshop.com | All Right Reserved
+                2020 www.exoticcars.com | All Right Reserved
             </div>
           
         </div>
@@ -178,7 +178,7 @@
     </div>
     <!-- /.col -->
     <div class="col-md-12 end-box ">
-        &copy; 2020 | &nbsp; All Rights Reserved | &nbsp; www.alicebikeshop.com | &nbsp; 24x7 support | &nbsp; Email us: info@alicebikeshop.com
+        &copy; 2020 | &nbsp; All Rights Reserved | &nbsp; www.exoticcars.com | &nbsp; 24x7 support | &nbsp; Email us: info@exoticcars.com
     </div>
     <!-- /.col -->
     <!--Footer end -->
