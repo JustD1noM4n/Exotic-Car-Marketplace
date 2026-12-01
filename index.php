@@ -1,7 +1,7 @@
 <?php
 require_once 'db.php';
 
-$stmt = $db->query("SELECT * FROM `FORZA MOTORSPORT 2005` WHERE `VALUE` > 400000");
+$stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
 
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
