@@ -1,3 +1,11 @@
+<?php
+require_once 'db.php';
+
+$stmt = $db->query("SELECT * FROM `FORZA MOTORSPORT 2005` WHERE `VALUE` > 400000");
+
+$cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,7 +160,33 @@
         <!-- /.row -->
     </div>
     <!-- /.container -->
-    
+
+    <table>
+        <thead>
+            <tr>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Value</th>
+                <th>Class</th>
+                <!-- <th>Image</th> -->
+                <!-- <th>Mileage</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($cars as $car): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($car['Brand']); ?></td>
+                    <td><?php echo htmlspecialchars($car['Model']); ?></td>
+                    <td><?php echo htmlspecialchars($car['Year']); ?></td>
+                    <td><?php echo htmlspecialchars($car['Value']); ?></td>
+                    <td><?php echo htmlspecialchars($car['Class']); ?></td>
+                    <!-- <td><img src="<?php echo htmlspecialchars($car['Image']); ?>" alt="Car Image" width="100"></td> -->
+                    <!-- <td><?php echo htmlspecialchars($car['MILEAGE']); ?></td> -->
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 
     <!--Footer -->
     <div class="col-md-12 footer-box">
