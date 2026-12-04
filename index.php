@@ -229,6 +229,14 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
             $('#mi-slider').catslider();
 
         });
-		</script>
+	</script>
+    <script>
+        function sanitizeFilename(text) {
+            return text
+            .replace(/[\\/:*?"<>|]/g, '')
+            .replace(/\s+/g, '_')
+            .replace(/[^a-zA-Z0-9_.-]/g, '');
+        }
+    </script>
 </body>
 </html>
