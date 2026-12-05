@@ -4,6 +4,12 @@ require_once 'db.php';
 $stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
 
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+function sanitizeFilename($text) {
+    $text = str_replace(['/', ':', '*', '?', '"', '<', '>', '|', '#'], '', $text);
+    $text = preg_replace('/\s+/', '_', $text);
+    return $text;
+}
 ?>
 
 <!DOCTYPE html>
@@ -169,7 +175,7 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <th>Year</th>
                 <th>Value</th>
                 <th>Class</th>
-                <!-- <th>Image</th> -->
+                <th>Image</th>
                 <!-- <th>Mileage</th> -->
             </tr>
         </thead>
@@ -181,7 +187,7 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo htmlspecialchars($car['Year']); ?></td>
                     <td><?php echo htmlspecialchars($car['Value']); ?></td>
                     <td><?php echo htmlspecialchars($car['Class']); ?></td>
-                    <!-- <td><img src="<?php echo htmlspecialchars($car['Image']); ?>" alt="Car Image" width="100"></td> -->
+                    <td><img src="assets/img/<?php echo sanitizeFilename($car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" width="100"></td>
                     <!-- <td><?php echo htmlspecialchars($car['MILEAGE']); ?></td> -->
                 </tr>
             <?php endforeach; ?>
@@ -190,10 +196,6 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!--Footer -->
     <div class="col-md-12 footer-box">
-
-
-        
-
             <div class="col-md-4">
                 <strong>Our Location</strong>
                 <hr>
@@ -229,14 +231,6 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
             $('#mi-slider').catslider();
 
         });
-	</script>
-    <script>
-        function sanitizeFilename(text) {
-            return text
-            .replace(/[\\/:*?"<>|]/g, '')
-            .replace(/\s+/g, '_')
-            .replace(/[^a-zA-Z0-9_.-]/g, '');
-        }
     </script>
 </body>
 </html>
