@@ -1,8 +1,10 @@
 <?php
 require_once 'db.php';
 
-$stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
-
+$search = $_GET['search'] ?? '';
+$stmt = $db->prepare("SELECT * FROM `FORZA HORIZON 5` WHERE (`BRAND` LIKE ? OR `MODEL` LIKE ?) AND `VALUE` > 3000000");
+$keyword = "%$search%";
+$stmt->execute([$keyword, $keyword]);
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 function sanitizeFilename($text) {
@@ -19,7 +21,7 @@ function sanitizeFilename($text) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>Exotic Car Marketplace</title>
+    <title>ExoticAutos</title>
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <!-- Fontawesome core CSS -->
@@ -42,22 +44,19 @@ function sanitizeFilename($text) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#">Exotic Car Marketplace</a>
+                <a class="navbar-brand" href="#">ExoticAutos</a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-
-
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="order-track.php">Track Order</a></li>
                     <li><a href="login.php">Login/Signup</a></li>
-
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
                         <ul class="dropdown-menu">
                             <li><a href="#"><strong>Call: </strong>+61-000-000-000</a></li>
-                            <li><a href="#"><strong>Mail: </strong>info@exoticcars.com</a></li>
+                            <li><a href="#"><strong>Mail: </strong>info@exoticauto.com</a></li>
                             <li class="divider"></li>
                             <li><a href="#"><strong>Address: </strong>
                                 <div>
@@ -69,12 +68,9 @@ function sanitizeFilename($text) {
                     </li>
                     <li><a href="cart.php">Cart</a></li>
                 </ul>
-                <form class="navbar-form navbar-right" role="search">
-                    <div class="form-group">
-                        <input type="text" placeholder="Enter Keyword Here ..." class="form-control">
-                    </div>
-                    &nbsp; 
-                    <button type="submit" class="btn btn-primary">Search</button>
+                <form method="GET" class="navbar-form navbar-right" role="search">
+                    <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
+                    <button type="submit">Search</button>
                 </form>
             </div>
             <!-- /.navbar-collapse -->
@@ -82,20 +78,17 @@ function sanitizeFilename($text) {
         <!-- /.container-fluid -->
     </nav>
     <div class="container">
-
-        <div class="row">
-      
+        <div class="row">    
             <div class="col-md-9">
                 <div>
                     <ol class="breadcrumb">
-                        
                         <li class="active">Featured Models</li>
                     </ol>
                 </div>
                 <!-- /.div -->
                 <div class="row">
                     <div class="btn-group alg-right-pad">
-                        <button type="button" class="btn btn-default"><strong>1235  </strong>items</button>
+                        <button type="button" class="btn btn-default"><strong><?php echo count($cars); ?> </strong>items</button>
                         <div class="btn-group">
                             <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown">
                                 Sort Products &nbsp;
@@ -115,59 +108,29 @@ function sanitizeFilename($text) {
                 </div>
                 <!-- /.row -->
                 <div class="row">
-                    <div class="col-md-4 text-center col-sm-6 col-xs-6">
-                        <div class="thumbnail product-box">
-                            <img src="assets/img/bronton.jpg" alt="" />
-                            <div class="caption">
-                                <h3><a href="#">Bronton </a></h3>
-                                <p>Price : <strong>$ 3000</strong>  </p>
-                                
-                                
-                                <p><a href="#" class="btn btn-success" role="button">Add To Cart</a> <a href="#" class="btn btn-primary" role="button">See Details</a></p>
+                    <?php foreach ($cars as $car): ?>
+                        <div class="col-md-4 text-center col-sm-6">
+                            <div class="thumbnail product-box">
+                                <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive">
+                                <div class="caption">
+                                    <h3><a href="#"><?php echo htmlspecialchars($car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model']); ?></a></h3>
+                                    <p>Price : <strong>$ <?php echo number_format($car['Value']); ?></strong></p>
+                                    <p><a href="#" class="btn btn-success" role="button">Add To Cart</a> <a href="#" class="btn btn-primary" role="button">See Details</a></p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-md-4 text-center col-sm-6 col-xs-6">
-                        <div class="thumbnail product-box">
-                            <img src="assets/img/dummyimg.jpg" alt="" />
-                            <div class="caption">
-                                <h3><a href="#">E-BMX </a></h3>
-                                <p>Price : <strong>$ 2000</strong>  </p>
-                                
-                                
-                                <p><a href="#" class="btn btn-success" role="button">Add To Cart</a> <a href="#" class="btn btn-primary" role="button">See Details</a></p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-md-4 text-center col-sm-6 col-xs-6">
-                        <div class="thumbnail product-box">
-                            <img src="assets/img/f65.jpg" alt="" />
-                            <div class="caption">
-                                <h3><a href="#">F-65 </a></h3>
-                                <p>Price : <strong>$ 700</strong>  </p>
-                                
-                                
-                                <p><a href="#" class="btn btn-success" role="button">Add To Cart</a> <a href="#" class="btn btn-primary" role="button">See Details</a></p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /.col -->
-                </div>
+                    <?php endforeach; ?>
+                </div>    
                 <!-- /.row -->
-
-                </div>
-                <!-- /.row -->
-                
             </div>
             <!-- /.col -->
         </div>
         <!-- /.row -->
     </div>
     <!-- /.container -->
-
-    <table>
+     
+    <!-- Debug table -->
+    <!-- <table>
         <thead>
             <tr>
                 <th>Brand</th>
@@ -176,7 +139,7 @@ function sanitizeFilename($text) {
                 <th>Value</th>
                 <th>Class</th>
                 <th>Image</th>
-                <!-- <th>Mileage</th> -->
+                <th>Mileage</th>
             </tr>
         </thead>
         <tbody>
@@ -187,12 +150,12 @@ function sanitizeFilename($text) {
                     <td><?php echo htmlspecialchars($car['Year']); ?></td>
                     <td><?php echo htmlspecialchars($car['Value']); ?></td>
                     <td><?php echo htmlspecialchars($car['Class']); ?></td>
-                    <td><img src="assets/img/<?php echo sanitizeFilename($car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" width="100"></td>
-                    <!-- <td><?php echo htmlspecialchars($car['MILEAGE']); ?></td> -->
+                    <td><img src="assets/img/<?php echo sanitizeFilename($car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" width="300"></td>
+                    <td><?php echo htmlspecialchars($car['MILEAGE']); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
-    </table>
+    </table> -->
 
     <!--Footer -->
     <div class="col-md-12 footer-box">
@@ -203,10 +166,10 @@ function sanitizeFilename($text) {
                      Swanston St, Melbourne,<br />
                                     VIC 3000, Australia<br />
                     Call: +61-000-000-000<br>
-                    Email: info@exoticcars.com<br>
+                    Email: info@exoticauto.com<br>
                 </p>
 
-                2020 www.exoticcars.com | All Right Reserved
+                2020 www.exoticauto.com | All Right Reserved
             </div>
           
         </div>
@@ -214,7 +177,7 @@ function sanitizeFilename($text) {
     </div>
     <!-- /.col -->
     <div class="col-md-12 end-box ">
-        &copy; 2020 | &nbsp; All Rights Reserved | &nbsp; www.exoticcars.com | &nbsp; 24x7 support | &nbsp; Email us: info@exoticcars.com
+        &copy; 2020 | &nbsp; All Rights Reserved | &nbsp; www.exoticauto.com | &nbsp; 24x7 support | &nbsp; Email us: info@exoticauto.com
     </div>
     <!-- /.col -->
     <!--Footer end -->
