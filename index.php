@@ -111,7 +111,7 @@ function sanitizeFilename($text) {
                     <?php foreach ($cars as $car): ?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
-                                <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive">
+                                <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                                 <div class="caption">
                                     <h3><a href="#"><?php echo htmlspecialchars($car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model']); ?></a></h3>
                                     <p>Price : <strong>$ <?php echo number_format($car['Value']); ?></strong></p>
