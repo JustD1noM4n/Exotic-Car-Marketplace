@@ -2,9 +2,15 @@
 require_once 'db.php';
 
 $search = $_GET['search'] ?? '';
-$stmt = $db->prepare("SELECT * FROM `FORZA HORIZON 5` WHERE (`BRAND` LIKE ? OR `MODEL` LIKE ?) AND `VALUE` > 3000000");
-$keyword = "%$search%";
-$stmt->execute([$keyword, $keyword]);
+
+if ($search === '') {
+    $stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
+} else {
+    $stmt = $db->prepare("SELECT * FROM `FORZA HORIZON 5` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ?");
+    $keyword = "%$search%";
+    $stmt->execute([$keyword, $keyword]);
+}
+
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 function sanitizeFilename($text) {
