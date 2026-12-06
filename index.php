@@ -50,7 +50,7 @@ function sanitizeFilename($text) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#">ExoticAutos</a>
+                <a class="navbar-brand" href="index.php">ExoticAutos</a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -61,12 +61,12 @@ function sanitizeFilename($text) {
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
                         <ul class="dropdown-menu">
-                            <li><a href="#"><strong>Call: </strong>+61-000-000-000</a></li>
-                            <li><a href="#"><strong>Mail: </strong>info@exoticauto.com</a></li>
+                            <li><a href="#"><strong>Call: </strong>+61-3-9000-0000</a></li>
+                            <li><a href="#"><strong>Mail: </strong>info@exoticauto.local</a></li>
                             <li class="divider"></li>
                             <li><a href="#"><strong>Address: </strong>
                                 <div>
-                                    Melbourne,<br />
+                                    970 Swanston St, Melbourne,<br />
                                     VIC 3000, AUSTRALIA
                                 </div>
                             </a></li>
@@ -76,7 +76,7 @@ function sanitizeFilename($text) {
                 </ul>
                 <form method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
-                    <button type="submit">Search</button>
+                    <button type="submit" class="btn btn-primary">Search</button>
                 </form>
             </div>
             <!-- /.navbar-collapse -->
@@ -135,47 +135,19 @@ function sanitizeFilename($text) {
     </div>
     <!-- /.container -->
      
-    <!-- Debug table -->
-    <!-- <table>
-        <thead>
-            <tr>
-                <th>Brand</th>
-                <th>Model</th>
-                <th>Year</th>
-                <th>Value</th>
-                <th>Class</th>
-                <th>Image</th>
-                <th>Mileage</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($cars as $car): ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($car['Brand']); ?></td>
-                    <td><?php echo htmlspecialchars($car['Model']); ?></td>
-                    <td><?php echo htmlspecialchars($car['Year']); ?></td>
-                    <td><?php echo htmlspecialchars($car['Value']); ?></td>
-                    <td><?php echo htmlspecialchars($car['Class']); ?></td>
-                    <td><img src="assets/img/<?php echo sanitizeFilename($car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" width="300"></td>
-                    <td><?php echo htmlspecialchars($car['MILEAGE']); ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table> -->
-
     <!--Footer -->
     <div class="col-md-12 footer-box">
             <div class="col-md-4">
                 <strong>Our Location</strong>
                 <hr>
                 <p>
-                     Swanston St, Melbourne,<br />
+                     970 Swanston St, Melbourne,<br />
                                     VIC 3000, Australia<br />
-                    Call: +61-000-000-000<br>
-                    Email: info@exoticauto.com<br>
+                    Call: +61-3-9000-0000<br>
+                    Email: info@exoticauto.local<br>
                 </p>
 
-                2020 www.exoticauto.com | All Right Reserved
+                2026 www.exoticauto.local | All Right Reserved
             </div>
           
         </div>
@@ -183,7 +155,7 @@ function sanitizeFilename($text) {
     </div>
     <!-- /.col -->
     <div class="col-md-12 end-box ">
-        &copy; 2020 | &nbsp; All Rights Reserved | &nbsp; www.exoticauto.com | &nbsp; 24x7 support | &nbsp; Email us: info@exoticauto.com
+        &copy; 2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
     </div>
     <!-- /.col -->
     <!--Footer end -->

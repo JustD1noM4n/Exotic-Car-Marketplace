@@ -1,9 +1,35 @@
+<?php
+session_start();
+
+$_SESSION['total'] = 0;
+if (!empty($_SESSION['cart'])) {
+    foreach ($_SESSION['cart'] as $item) {
+        $_SESSION['total'] += (float) $item['price'] * max(1, (int) ($item['qty'] ?? 1));
+    }
+}
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopping Cart</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Cart</title>
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <!-- Fontawesome core CSS -->
+    <link href="assets/css/font-awesome.min.css" rel="stylesheet" />
+    <!--GOOGLE FONT -->
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+    <!--Slide Show Css -->
+    <link href="assets/ItemSlider/css/main-style.css" rel="stylesheet" />
+    <!-- custom CSS here -->
+    <link href="assets/css/style.css" rel="stylesheet" />
+    
     <style>
         .cart-container {
             width: 80%;
@@ -26,6 +52,12 @@
         }
         .cart-item img {
             max-width: 100px;
+        }
+        .payment-icons img {
+            width: 100px;
+            height: 50px;
+            object-fit: contain;
+            margin-right: 10px;
         }
         .cart-item p {
             margin: 0;
@@ -52,47 +84,142 @@
     </style>
 </head>
 <body>
+    <nav class="navbar navbar-default" role="navigation">
+        <div class="container-fluid">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="index.php">ExoticAutos</a>
+            </div>
 
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="login.php">Login/Signup</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><strong>Call: </strong>+61-3-9000-0000</a></li>
+                            <li><a href="#"><strong>Mail: </strong>info@exoticauto.local</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#"><strong>Address: </strong>
+                                <div>
+                                    970 Swanston St, Melbourne,<br />
+                                    VIC 3000, AUSTRALIA
+                                </div>
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li><a href="cart.php">Cart</a></li>
+                </ul>
+                <form method="GET" class="navbar-form navbar-right" role="search">
+                    <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container-fluid -->
+    </nav>
 <div class="cart-container">
-    <h1>Shopping Cart</h1>
-    <div class="cart-header">
-        <div>Remove</div>
-        <div>Image</div>
-        <div class="description">Product Description</div>
-        <div class="price">Price</div>
-        <div class="qty">Qty</div>
-        <div class="total">Total</div>
+    <h1>Shopping Cart:</h1>
+    <form action="update_cart.php" method="post">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php
+            if (!empty($_SESSION['cart'])) {
+                foreach ($_SESSION['cart'] as $index => $item) {
+                    $quantity = max(1, (int) ($item['qty'] ?? 1));
+                    $lineTotal = (float) $item['price'] * $quantity;
+                    echo "<tr>";
+                    echo "<td><img src='assets/img/{$item['name']}.jpg' width='150'></td>";
+                    echo "<td>{$item['name']}</td>";
+                    echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
+                    echo "<td>\${$item['price']}</td>";
+                    echo "<td><input type='number' name='quantities[{$index}]' value='{$quantity}' min='1' class='qty-input'></td>";
+                    echo "<td>\$" . number_format($lineTotal, 2) . "</td>";
+                    echo "<td><a href='remove_from_cart.php?index={$index}' class='remove-btn'>REMOVE</a></td>";
+                    echo "</tr>";
+                }
+            } else {
+                echo "<tr><td colspan='7'>Your cart is empty.</td></tr>";
+            }
+            ?>
+        </tbody>
+    </table>
+
+    <a href="index.php" class="btn btn-primary">CONTINUE SHOPPING</a>
+    <button type="submit" class="btn btn-primary">UPDATE QTY</button>
+    <a href="remove_from_cart.php?clear=1" class="btn btn-primary">CLEAR CART</a>
+</form>
+    
+
+    <div class="cart-total">
+        <h4>Total: $ <?php echo number_format($_SESSION['total'], 2); ?></h4>
     </div>
 
-    <div class="cart-item">
-        <div><input type="checkbox"></div>
-        <div><img src="assets/img/bronton.jpg" alt="Electric Bike Model 1"></div>
-        <div class="description">
-            <p><strong>[EB1-500W-48V-28MPH] Electric Bike Model 1</strong></p>
-            <p>500W Motor, 48V Battery, Range: 50 miles, Top Speed: 28 mph</p>
-            <p>Availability: <span style="color:green;">Online</span> <span style="color:blue;">Immediate Pick-up</span></p>
+    <div class="payment-section">
+        <h3>Available Payment Options:</h3>
+        <div class="payment-icons">
+            <img src="assets/img/square.png" alt="Square">
+            <img src="assets/img/stripe-power.svg" alt="Stripe">
+            <img src="assets/img/PayPal-icon.png" alt="PayPal">
+            <img src="assets/img/gpay.png" alt="Google Pay">
         </div>
-        <div class="price">$1,299.00</div>
-        <div class="qty"><input type="number" value="1"></div>
-        <div class="total">$1,299.00</div>
     </div>
+    <br>
+    <div class="checkout-footer">
+        <form action="billing.php" method="get">
+            <button type="submit" class="btn btn-primary">CHECKOUT NOW</button>
+        </form>
 
-    <div class="cart-item">
-        <div><input type="checkbox"></div>
-        <div><img src="assets/img/bronton.jpg" alt="Electric Bike Model 2"></div>
-        <div class="description">
-            <p><strong>[EB2-750W-52V-32MPH] Electric Bike Model 2</strong></p>
-            <p>750W Motor, 52V Battery, Range: 60 miles, Top Speed: 32 mph</p>
-            <p>Availability: <span style="color:green;">Online</span> <span style="color:blue;">Immediate Pick-up</span></p>
-        </div>
-        <div class="price">$1,499.00</div>
-        <div class="qty"><input type="number" value="1"></div>
-        <div class="total">$1,499.00</div>
     </div>
-
-    <button class="update-btn">UPDATE QTY</button>
-    <button class="remove-btn">REMOVE</button>
 </div>
+<!--Footer -->
+    <div class="col-md-12 footer-box">
+            <div class="col-md-4">
+                <strong>Our Location</strong>
+                <hr>
+                <p>
+                     970 Swanston St, Melbourne,<br />
+                                    VIC 3000, Australia<br />
+                    Call: +61-3-9000-0000<br>
+                    Email: info@exoticauto.local<br>
+                </p>
 
+                2026 www.exoticauto.local | All Right Reserved
+            </div>
+          
+        </div>
+        <hr>
+    </div>
+    <!-- /.col -->
+    <div class="col-md-12 end-box ">
+        &copy; 2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
+    </div>
+    <!-- /.col -->
+    <!--Footer end -->
+<!-- Pass PHP total into a global JavaScript variable -->
+<script>
+  window.cartTotalFromPHP = "<?php echo number_format($_SESSION['total'], 2, '.', ''); ?>";
+</script>
 </body>
 </html>
