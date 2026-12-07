@@ -1,5 +1,6 @@
 <?php
 require_once 'db.php';
+require_once 'functions.php';
 
 $search = $_GET['search'] ?? '';
 
@@ -13,11 +14,6 @@ if ($search === '') {
 
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-function sanitizeFilename($text) {
-    $text = str_replace(['/', ':', '*', '?', '"', '<', '>', '|', '#'], '', $text);
-    $text = preg_replace('/\s+/', '_', $text);
-    return $text;
-}
 ?>
 
 <!DOCTYPE html>
@@ -87,9 +83,8 @@ function sanitizeFilename($text) {
         <div class="row">    
             <div class="col-md-9">
                 <div>
-                    <ol class="breadcrumb">
-                        <li class="active">Featured Models</li>
-                    </ol>
+                    <h2 class="active">Featured Models</h2>
+                    <hr>
                 </div>
                 <!-- /.div -->
                 <div class="row">
@@ -98,7 +93,7 @@ function sanitizeFilename($text) {
                         <div class="btn-group">
                             <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown">
                                 Sort Products &nbsp;
-      <span class="caret"></span>
+                                <span class="caret"></span>
                             </button>
                             <ul class="dropdown-menu">
                                 <li><a href="#">By Price Low</a></li>
@@ -115,13 +110,14 @@ function sanitizeFilename($text) {
                 <!-- /.row -->
                 <div class="row">
                     <?php foreach ($cars as $car): ?>
+                        <?php $carName =  $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
                                 <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                                 <div class="caption">
-                                    <h3><a href="#"><?php echo htmlspecialchars($car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model']); ?></a></h3>
+                                    <h3><a href="#"><?php echo htmlspecialchars($carName); ?></a></h3>
                                     <p>Price : <strong>$ <?php echo number_format($car['Value']); ?></strong></p>
-                                    <p><a href="#" class="btn btn-success" role="button">Add To Cart</a> <a href="#" class="btn btn-primary" role="button">See Details</a></p>
+                                    <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>&price=<?php echo urlencode($car['Value']); ?>" class="btn btn-success" role="button">Add To Cart</a> <a href="car_details.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
                                 </div>
                             </div>
                         </div>
@@ -146,10 +142,8 @@ function sanitizeFilename($text) {
                     Call: +61-3-9000-0000<br>
                     Email: info@exoticauto.local<br>
                 </p>
-
                 2026 www.exoticauto.local | All Right Reserved
             </div>
-          
         </div>
         <hr>
     </div>
@@ -168,9 +162,7 @@ function sanitizeFilename($text) {
     <script src="assets/ItemSlider/js/jquery.catslider.js"></script>
     <script>
         $(function () {
-
             $('#mi-slider').catslider();
-
         });
     </script>
 </body>

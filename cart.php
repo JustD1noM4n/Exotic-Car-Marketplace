@@ -150,7 +150,7 @@ if (!empty($_SESSION['cart'])) {
                     $quantity = max(1, (int) ($item['qty'] ?? 1));
                     $lineTotal = (float) $item['price'] * $quantity;
                     echo "<tr>";
-                    echo "<td><img src='assets/img/{$item['name']}.jpg' width='150'></td>";
+                    echo "<td><img src='assets/img/{$item['picture']}' width='150'></td>";
                     echo "<td>{$item['name']}</td>";
                     echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
                     echo "<td>\${$item['price']}</td>";
