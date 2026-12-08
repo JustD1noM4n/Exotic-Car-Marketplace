@@ -6,10 +6,12 @@ $search = $_GET['search'] ?? '';
 
 if ($search === '') {
     $stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
+    $header = "Featured Models";
 } else {
     $stmt = $db->prepare("SELECT * FROM `FORZA HORIZON 5` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ?");
     $keyword = "%$search%";
     $stmt->execute([$keyword, $keyword]);
+    $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
 }
 
 $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -83,7 +85,7 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="row">    
             <div class="col-md-9">
                 <div>
-                    <h2 class="active">Featured Models</h2>
+                    <h2 class="active"><?php echo htmlspecialchars($header); ?></h2>
                     <hr>
                 </div>
                 <!-- /.div -->

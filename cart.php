@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once 'config.php';
 
 $_SESSION['total'] = 0;
 if (!empty($_SESSION['cart'])) {
@@ -135,7 +136,7 @@ if (!empty($_SESSION['cart'])) {
             <tr>
                 <th>Image</th>
                 <th>Product</th>
-                <th>Description</th>
+                <!-- <th>Description</th> -->
                 <th>Price</th>
                 <th>Qty</th>
                 <th>Total</th>
@@ -150,12 +151,12 @@ if (!empty($_SESSION['cart'])) {
                     $quantity = max(1, (int) ($item['qty'] ?? 1));
                     $lineTotal = (float) $item['price'] * $quantity;
                     echo "<tr>";
-                    echo "<td><img src='assets/img/{$item['picture']}' width='150'></td>";
+                    echo "<td><img src='assets/img/{$item['picture']}' width='150' onerror=\"this.src='assets/img/Missing_Car.webp';\"></td>";
                     echo "<td>{$item['name']}</td>";
-                    echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
-                    echo "<td>\${$item['price']}</td>";
+                    // echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
+                    echo "<td>\$" . number_format($item['price'], 2) . " " . PAYPAL_CURRENCY . "</td>";
                     echo "<td><input type='number' name='quantities[{$index}]' value='{$quantity}' min='1' class='qty-input'></td>";
-                    echo "<td>\$" . number_format($lineTotal, 2) . "</td>";
+                    echo "<td>\$" . number_format($lineTotal, 2) . " " . PAYPAL_CURRENCY . "</td>";
                     echo "<td><a href='cart_remove.php?index={$index}' class='remove-btn'>REMOVE</a></td>";
                     echo "</tr>";
                 }
@@ -173,7 +174,7 @@ if (!empty($_SESSION['cart'])) {
     
 
     <div class="cart-total">
-        <h4>Total: $ <?php echo number_format($_SESSION['total'], 2); ?></h4>
+        <h4>Total: $ <?php echo number_format($_SESSION['total'], 2) . " " . PAYPAL_CURRENCY; ?></h4>
     </div>
 
     <div class="payment-section">
@@ -187,7 +188,7 @@ if (!empty($_SESSION['cart'])) {
     </div>
     <br>
     <div class="checkout-footer">
-        <form action="billing.php" method="get">
+        <form action="checkout.php" method="get">
             <button type="submit" class="btn btn-primary">CHECKOUT NOW</button>
         </form>
 
