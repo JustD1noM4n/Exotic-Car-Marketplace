@@ -129,7 +129,7 @@ if (!empty($_SESSION['cart'])) {
     </nav>
 <div class="cart-container">
     <h1>Shopping Cart:</h1>
-    <form action="update_cart.php" method="post">
+    <form action="cart_update.php" method="post">
     <table class="table">
         <thead>
             <tr>
@@ -156,7 +156,7 @@ if (!empty($_SESSION['cart'])) {
                     echo "<td>\${$item['price']}</td>";
                     echo "<td><input type='number' name='quantities[{$index}]' value='{$quantity}' min='1' class='qty-input'></td>";
                     echo "<td>\$" . number_format($lineTotal, 2) . "</td>";
-                    echo "<td><a href='remove_from_cart.php?index={$index}' class='remove-btn'>REMOVE</a></td>";
+                    echo "<td><a href='cart_remove.php?index={$index}' class='remove-btn'>REMOVE</a></td>";
                     echo "</tr>";
                 }
             } else {
@@ -168,7 +168,7 @@ if (!empty($_SESSION['cart'])) {
 
     <a href="index.php" class="btn btn-primary">CONTINUE SHOPPING</a>
     <button type="submit" class="btn btn-primary">UPDATE QTY</button>
-    <a href="remove_from_cart.php?clear=1" class="btn btn-primary">CLEAR CART</a>
+    <a href="cart_remove.php?clear=1" class="btn btn-primary">CLEAR CART</a>
 </form>
     
 
