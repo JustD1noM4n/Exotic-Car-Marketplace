@@ -191,7 +191,6 @@ if (!empty($_SESSION['cart'])) {
         <form action="checkout.php" method="get">
             <button type="submit" class="btn btn-primary">CHECKOUT NOW</button>
         </form>
-
     </div>
 </div>
 <!--Footer -->
@@ -205,10 +204,8 @@ if (!empty($_SESSION['cart'])) {
                     Call: +61-3-9000-0000<br>
                     Email: info@exoticauto.local<br>
                 </p>
-
                 2026 www.exoticauto.local | All Right Reserved
             </div>
-          
         </div>
         <hr>
     </div>
