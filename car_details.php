@@ -3,20 +3,28 @@ session_start();
 require_once 'db.php';
 require_once 'functions.php';
 
-$id    = $_GET['id'] ?? '';
+$id = $_GET['id'] ?? '';
 $stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
     $keyword = "%$id%";
     $stmt->execute([$keyword]);
-$car = $stmt->fetch(PDO::FETCH_ASSOC) ?? die("Car not found.");
+$car = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($car === false) {
+    die("Car not found.");
+}
 $car['Name'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
 $car['Picture'] = sanitizeFilename($car['Name']) . '.webp';
+$car['Price'] = (float) ($car['Value'] ?? 0);
+$car['Description'] = (string) $id;
 
-$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ?");
+$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
     $kbrand = "%$car[Brand]%";
     $kmodel = "%$car[Model]%";
     $kyear = "%$car[Year]%";
-    $stmt->execute([$kbrand, $kmodel, $kyear]);
+    $kid = "%$car[Id]%";
+    $stmt->execute([$kbrand, $kmodel, $kyear, $kid]);
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$cars = [];
+
 foreach ($data as $dupe) {
     $dupe['Name'] = $dupe['Year'] . ' ' . $dupe['Brand'] . ' ' . $dupe['Model'];
     $dupe['Picture'] = sanitizeFilename($dupe['Name']) . '.webp';
@@ -24,44 +32,6 @@ foreach ($data as $dupe) {
     $dupe['Description'] = (string) $id;
     $cars[] = $dupe;
 }
-// if (!empty($_SESSION['cart'])) {
-//     $matchingIndex = null;
-//     $quantity = 1;
-
-//     foreach ($_SESSION['cart'] as $index => $item) {
-//         if ((string) $item['id'] !== (string) $id) {
-//             continue;
-//         }
-
-//         if ($matchingIndex === null) {
-//             $matchingIndex = $index;
-//             $quantity += max(1, (int) ($item['qty'] ?? 1));
-//         } else {
-//             $quantity += max(1, (int) ($item['qty'] ?? 1));
-//             unset($_SESSION['cart'][$index]);
-//         }
-//     }
-
-//     if ($matchingIndex !== null) {
-//         $_SESSION['cart'][$matchingIndex]['qty'] = $quantity;
-//         $_SESSION['cart'][$matchingIndex]['description'] = $description;
-//         $_SESSION['cart'] = array_values($_SESSION['cart']);
-//         header('Location: cart.php');
-//         exit;
-//     }
-// }
-
-// $_SESSION['cart'][] = [
-//     'id'    => $id,
-//     'name'  => $name,
-//     'picture' => $picture,
-//     'price' => $price,
-//     'description' => $id,
-//     'qty'   => 1
-// ];
-
-// header("Location: cart.php");
-// exit;
 ?>
 
 <!DOCTYPE html>
@@ -137,11 +107,18 @@ foreach ($data as $dupe) {
                     <img src="assets/img/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                     <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
                 </div>
-                <?php foreach($cars as $car): ?>
+                <div class="thumbnail product-box">
+                    <p>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></p>
+                    <p>Price : <strong>$ <?php echo number_format($car['Price']); ?></strong></p>
+                    <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
+                </div>
+                <?php foreach($cars as $dupe): ?>
                     <div class="thumbnail product-box">
-                        <p>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></p>
-                        <p>Price : <strong>$ <?php echo number_format($car['Price']); ?></strong></p>
-                        <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
+                        <p><strong>Similar Product:</strong></p>
+                        <p>Product ID: <strong><?php echo htmlspecialchars($dupe['Id']); ?></strong></p>
+                        <p>Price : <strong>$ <?php echo number_format($dupe['Price']); ?></strong></p>
+                        <p><a href="cart_add.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a>
+                        <a href="car_details.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-primary" role="button">See Details</a></p>
                     </div>
                 <?php endforeach; ?>
             </div>
