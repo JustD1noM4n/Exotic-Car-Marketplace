@@ -5,7 +5,7 @@ require_once 'functions.php';
 $search = $_GET['search'] ?? '';
 
 if ($search === '') {
-    $stmt = $db->query("SELECT * FROM `FH Data` WHERE `VALUE` > 3000000");
+    $stmt = $db->query("SELECT * FROM `FH Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
     $header = "Featured Models";
 } else {
     $stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ?");
@@ -14,8 +14,23 @@ if ($search === '') {
     $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
 }
 
-$cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$cars = [];
+$carIndexes = [];
+
+foreach ($data as $car) {
+    $car['carName'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
+
+    if (isset($carIndexes[$car['carName']])) {
+        $cars[$carIndexes[$car['carName']]]['prices'][] = $car['Value'];
+        continue;
+    }
+
+    $car['prices'] = [$car['Value']];
+    $carIndexes[$car['carName']] = count($cars);
+    $cars[] = $car;
+}
 ?>
 
 <!DOCTYPE html>
@@ -112,14 +127,17 @@ $cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <!-- /.row -->
                 <div class="row">
                     <?php foreach ($cars as $car): ?>
-                        <?php $carName =  $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];?>
+                        <?php
+                            $carName = $car['carName'];
+                            $hasMultiplePrices = count($car['prices']) > 1;
+                        ?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
                                 <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                                 <div class="caption">
                                     <h3><a href="#"><?php echo htmlspecialchars($carName); ?></a></h3>
-                                    <p>Price : <strong>$ <?php echo number_format($car['Value']); ?></strong></p>
-                                    <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>&price=<?php echo urlencode($car['Value']); ?>" class="btn btn-success" role="button">Add To Cart</a> <a href="car_details.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
+                                    <p>Price : <strong><?php if ($hasMultiplePrices): ?>Multiple Prices<?php else: ?>$ <?php echo number_format($car['Value']); ?><?php endif; ?></strong></p>
+                                    <p><?php if (!$hasMultiplePrices): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>&price=<?php echo urlencode($car['Value']); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?><a href="car_details.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
                                 </div>
                             </div>
                         </div>
