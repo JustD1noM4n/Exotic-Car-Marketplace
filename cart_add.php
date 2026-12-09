@@ -3,21 +3,18 @@ session_start();
 require_once 'db.php';
 require_once 'functions.php';
 
+// Get the car ID from the query parameter
 $id    = $_GET['id'] ?? '';
+// Prepare and execute the SQL statement to fetch the car details
 $stmt = $db->query("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
 $keyword = "%$id%";
 $stmt->execute([$keyword]);
 $car = $stmt->fetch(PDO::FETCH_ASSOC);
+// Construct the car name, picture filename, price and description
 $name  = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
 $picture = sanitizeFilename($name) . '.webp';
 $price = (float) ($car['Value'] ?? 0);
-// $descriptions = [
-//     '001' => "750W Motor, 52V Battery, Range: 60 miles, Top Speed: 32 mph\n\nAvailability: Online Immediate|Pick-up",
-//     '002' => "500W Motor, 48V Battery, Range: 50 miles, Top Speed: 28 mph\n\nAvailability: Online Immediate|Pick-up",
-//     '003' => "300W Motor, 36V Battery, Range: 35 miles, Top Speed: 30 mph\n\nAvailability: Online Immediate|Pick-up",
-// ];
 
-$description = $descriptions[(string) $id] ?? 'Description unavailable.';
 
 if (!empty($_SESSION['cart'])) {
     $matchingIndex = null;

@@ -1,75 +1,67 @@
 <?php
-require_once 'db.php';
-
-$search = $_GET['search'] ?? '';
-
-if ($search === '') {
-    $stmt = $db->query("SELECT * FROM `FORZA HORIZON 5` WHERE `VALUE` > 3000000");
-} else {
-    $stmt = $db->prepare("SELECT * FROM `FORZA HORIZON 5` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ?");
-    $keyword = "%$search%";
-    $stmt->execute([$keyword, $keyword]);
-}
-
-$cars = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-function sanitizeFilename($text) {
-    $text = str_replace(['/', ':', '*', '?', '"', '<', '>', '|', '#'], '', $text);
-    $text = preg_replace('/\s+/', '_', $text);
-    return $text;
-}
-?>
-
-<?php
 session_start();
+require_once 'db.php';
+require_once 'functions.php';
 
 $id    = $_GET['id'] ?? '';
-$name  = $_GET['name'] ?? '';
-$price = (float) ($_GET['price'] ?? 0);
-$descriptions = [
-    '001' => "750W Motor, 52V Battery, Range: 60 miles, Top Speed: 32 mph\n\nAvailability: Online Immediate|Pick-up",
-    '002' => "500W Motor, 48V Battery, Range: 50 miles, Top Speed: 28 mph\n\nAvailability: Online Immediate|Pick-up",
-    '003' => "300W Motor, 36V Battery, Range: 35 miles, Top Speed: 30 mph\n\nAvailability: Online Immediate|Pick-up",
-];
-$description = $descriptions[(string) $id] ?? 'Description unavailable.';
+$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
+    $keyword = "%$id%";
+    $stmt->execute([$keyword]);
+$car = $stmt->fetch(PDO::FETCH_ASSOC) ?? die("Car not found.");
+$car['Name'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
+$car['Picture'] = sanitizeFilename($car['Name']) . '.webp';
 
-if (!empty($_SESSION['cart'])) {
-    $matchingIndex = null;
-    $quantity = 1;
-
-    foreach ($_SESSION['cart'] as $index => $item) {
-        if ((string) $item['id'] !== (string) $id) {
-            continue;
-        }
-
-        if ($matchingIndex === null) {
-            $matchingIndex = $index;
-            $quantity += max(1, (int) ($item['qty'] ?? 1));
-        } else {
-            $quantity += max(1, (int) ($item['qty'] ?? 1));
-            unset($_SESSION['cart'][$index]);
-        }
-    }
-
-    if ($matchingIndex !== null) {
-        $_SESSION['cart'][$matchingIndex]['qty'] = $quantity;
-        $_SESSION['cart'][$matchingIndex]['description'] = $description;
-        $_SESSION['cart'] = array_values($_SESSION['cart']);
-        header('Location: cart.php');
-        exit;
-    }
+$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ?");
+    $kbrand = "%$car[Brand]%";
+    $kmodel = "%$car[Model]%";
+    $kyear = "%$car[Year]%";
+    $stmt->execute([$kbrand, $kmodel, $kyear]);
+$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+foreach ($data as $dupe) {
+    $dupe['Name'] = $dupe['Year'] . ' ' . $dupe['Brand'] . ' ' . $dupe['Model'];
+    $dupe['Picture'] = sanitizeFilename($dupe['Name']) . '.webp';
+    $dupe['Price'] = (float) ($dupe['Value'] ?? 0);
+    $dupe['Description'] = (string) $id;
+    $cars[] = $dupe;
 }
+// if (!empty($_SESSION['cart'])) {
+//     $matchingIndex = null;
+//     $quantity = 1;
 
-$_SESSION['cart'][] = [
-    'id'    => $id,
-    'name'  => $name,
-    'price' => $price,
-    'description' => $description,
-    'qty'   => 1
-];
+//     foreach ($_SESSION['cart'] as $index => $item) {
+//         if ((string) $item['id'] !== (string) $id) {
+//             continue;
+//         }
 
-header("Location: cart.php");
-exit;
+//         if ($matchingIndex === null) {
+//             $matchingIndex = $index;
+//             $quantity += max(1, (int) ($item['qty'] ?? 1));
+//         } else {
+//             $quantity += max(1, (int) ($item['qty'] ?? 1));
+//             unset($_SESSION['cart'][$index]);
+//         }
+//     }
+
+//     if ($matchingIndex !== null) {
+//         $_SESSION['cart'][$matchingIndex]['qty'] = $quantity;
+//         $_SESSION['cart'][$matchingIndex]['description'] = $description;
+//         $_SESSION['cart'] = array_values($_SESSION['cart']);
+//         header('Location: cart.php');
+//         exit;
+//     }
+// }
+
+// $_SESSION['cart'][] = [
+//     'id'    => $id,
+//     'name'  => $name,
+//     'picture' => $picture,
+//     'price' => $price,
+//     'description' => $id,
+//     'qty'   => 1
+// ];
+
+// header("Location: cart.php");
+// exit;
 ?>
 
 <!DOCTYPE html>
@@ -138,20 +130,36 @@ exit;
     <div class="container">
     </div>
     <!-- /.container -->
-     
+     <div class="container">
+        <div class="row">    
+            <div class="col-md-4 text-center col-sm-6">
+                <div class="thumbnail product-box">
+                    <img src="assets/img/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
+                    <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
+                </div>
+                <?php foreach($cars as $car): ?>
+                    <div class="thumbnail product-box">
+                        <p>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></p>
+                        <p>Price : <strong>$ <?php echo number_format($car['Price']); ?></strong></p>
+                        <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
     <!--Footer -->
     <div class="col-md-12 footer-box">
-            <div class="col-md-4">
-                <strong>Our Location</strong>
-                <hr>
-                <p>
-                     970 Swanston St, Melbourne,<br />
-                                    VIC 3000, Australia<br />
-                    Call: +61-3-9000-0000<br>
-                    Email: info@exoticauto.local<br>
-                </p>
-                2026 www.exoticauto.local | All Right Reserved
-            </div>
+        <div class="col-md-4">
+            <strong>Our Location</strong>
+            <hr>
+            <p>
+                 970 Swanston St, Melbourne,<br />
+                                VIC 3000, Australia<br />
+                Call: +61-3-9000-0000<br>
+                Email: info@exoticauto.local<br>
+            </p>
+            2026 www.exoticauto.local | All Right Reserved
         </div>
         <hr>
     </div>
