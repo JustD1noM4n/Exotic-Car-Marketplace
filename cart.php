@@ -136,7 +136,7 @@ if (!empty($_SESSION['cart'])) {
             <tr>
                 <th>Image</th>
                 <th>Product</th>
-                <!-- <th>Description</th> -->
+                <th>Description</th>
                 <th>Price</th>
                 <th>Qty</th>
                 <th>Total</th>
@@ -153,7 +153,7 @@ if (!empty($_SESSION['cart'])) {
                     echo "<tr>";
                     echo "<td><img src='assets/img/{$item['picture']}' width='150' onerror=\"this.src='assets/img/Missing_Car.webp';\"></td>";
                     echo "<td>{$item['name']}</td>";
-                    // echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
+                    echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
                     echo "<td>\$" . number_format($item['price'], 2) . " " . PAYPAL_CURRENCY . "</td>";
                     echo "<td><input type='number' name='quantities[{$index}]' value='{$quantity}' min='1' class='qty-input'></td>";
                     echo "<td>\$" . number_format($lineTotal, 2) . " " . PAYPAL_CURRENCY . "</td>";

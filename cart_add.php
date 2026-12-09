@@ -1,11 +1,16 @@
 <?php
 session_start();
+require_once 'db.php';
 require_once 'functions.php';
 
 $id    = $_GET['id'] ?? '';
-$name  = $_GET['name'] ?? '';
+$stmt = $db->query("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
+$keyword = "%$id%";
+$stmt->execute([$keyword]);
+$car = $stmt->fetch(PDO::FETCH_ASSOC);
+$name  = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
 $picture = sanitizeFilename($name) . '.webp';
-$price = (float) ($_GET['price'] ?? 0);
+$price = (float) ($car['Value'] ?? 0);
 // $descriptions = [
 //     '001' => "750W Motor, 52V Battery, Range: 60 miles, Top Speed: 32 mph\n\nAvailability: Online Immediate|Pick-up",
 //     '002' => "500W Motor, 48V Battery, Range: 50 miles, Top Speed: 28 mph\n\nAvailability: Online Immediate|Pick-up",
@@ -46,7 +51,7 @@ $_SESSION['cart'][] = [
     'name'  => $name,
     'picture' => $picture,
     'price' => $price,
-    // 'description' => $description,
+    'description' => $id,
     'qty'   => 1
 ];
 

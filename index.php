@@ -23,11 +23,14 @@ foreach ($data as $car) {
     $car['carName'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
 
     if (isset($carIndexes[$car['carName']])) {
-        $cars[$carIndexes[$car['carName']]]['prices'][] = $car['Value'];
+        $carIndex = $carIndexes[$car['carName']];
+        $cars[$carIndex]['Value'][] = $car['Value'];
+        $cars[$carIndex]['Id'][] = $car['Id'];
         continue;
     }
 
-    $car['prices'] = [$car['Value']];
+    $car['Value'] = [$car['Value']];
+    $car['Id'] = [$car['Id']];
     $carIndexes[$car['carName']] = count($cars);
     $cars[] = $car;
 }
@@ -129,15 +132,16 @@ foreach ($data as $car) {
                     <?php foreach ($cars as $car): ?>
                         <?php
                             $carName = $car['carName'];
-                            $hasMultiplePrices = count($car['prices']) > 1;
+                            $hasMultiplePrices = count($car['Value']) > 1;
                         ?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
                                 <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                                 <div class="caption">
                                     <h3><a href="#"><?php echo htmlspecialchars($carName); ?></a></h3>
-                                    <p>Price : <strong><?php if ($hasMultiplePrices): ?>Multiple Prices<?php else: ?>$ <?php echo number_format($car['Value']); ?><?php endif; ?></strong></p>
-                                    <p><?php if (!$hasMultiplePrices): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>&price=<?php echo urlencode($car['Value']); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?><a href="car_details.php?id=<?php echo urlencode($car['Id']); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
+                                    <p>Price : <strong><?php if ($hasMultiplePrices): ?>Multiple Prices<?php else: ?>$ <?php echo number_format($car['Value'][0]); ?><?php endif; ?></strong></p>
+                                    <p><?php if (!$hasMultiplePrices): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id'][0]); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?>
+                                        <a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
                                 </div>
                             </div>
                         </div>
