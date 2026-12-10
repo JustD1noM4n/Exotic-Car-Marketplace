@@ -5,10 +5,10 @@ require_once 'functions.php';
 $search = $_GET['search'] ?? '';
 
 if ($search === '') {
-    $stmt = $db->query("SELECT * FROM `FH Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
+    $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
     $header = "Featured Models";
 } else {
-    $stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ?");
+    $stmt = $db->prepare("SELECT * FROM `Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ? ORDER BY Brand, Model, Year");
     $keyword = "%$search%";
     $stmt->execute([$keyword, $keyword]);
     $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');

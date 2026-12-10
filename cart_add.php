@@ -6,7 +6,7 @@ require_once 'functions.php';
 // Get the car ID from the query parameter
 $id    = $_GET['id'] ?? '';
 // Prepare and execute the SQL statement to fetch the car details
-$stmt = $db->query("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
+$stmt = $db->query("SELECT * FROM `Data` WHERE `Id` LIKE ?");
 $keyword = "%$id%";
 $stmt->execute([$keyword]);
 $car = $stmt->fetch(PDO::FETCH_ASSOC);

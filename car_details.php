@@ -4,7 +4,7 @@ require_once 'db.php';
 require_once 'functions.php';
 
 $id = $_GET['id'] ?? '';
-$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Id` LIKE ?");
+$stmt = $db->prepare("SELECT * FROM `Data` WHERE `Id` LIKE ?");
     $keyword = "%$id%";
     $stmt->execute([$keyword]);
 $car = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -16,7 +16,7 @@ $car['Picture'] = sanitizeFilename($car['Name']) . '.webp';
 $car['Price'] = (float) ($car['Value'] ?? 0);
 $car['Description'] = (string) $id;
 
-$stmt = $db->prepare("SELECT * FROM `FH Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
+$stmt = $db->prepare("SELECT * FROM `Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
     $kbrand = "%$car[Brand]%";
     $kmodel = "%$car[Model]%";
     $kyear = "%$car[Year]%";
