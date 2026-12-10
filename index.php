@@ -138,7 +138,7 @@ foreach ($data as $car) {
                             <div class="thumbnail product-box">
                                 <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
                                 <div class="caption">
-                                    <h3><a href="#"><?php echo htmlspecialchars($carName); ?></a></h3>
+                                    <h3><a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>&name=<?php echo urlencode($carName); ?>"><?php echo htmlspecialchars($carName); ?></a></h3>
                                     <?php if ($hasMultipleIds): ?>
                                         <p>Product IDs: <strong><?php echo htmlspecialchars(implode(', ', $car['Id'])); ?></strong></p>
                                     <?php else: ?>
