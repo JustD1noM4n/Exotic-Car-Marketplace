@@ -16,6 +16,11 @@ $car['Picture'] = sanitizeFilename($car['Name']) . '.webp';
 $car['Price'] = (float) ($car['Value'] ?? 0);
 $car['Description'] = (string) $id;
 
+$stmt = $db->prepare("SELECT * FROM `Brands` WHERE `Brand` = ?");
+$stmt->execute([$car['Brand']]);
+$brand = $stmt->fetch(PDO::FETCH_ASSOC);
+$brand['Picture'] = sanitizeFilename($brand['Brand']) . '.webp';
+
 $stmt = $db->prepare("SELECT * FROM `Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
     $kbrand = "%$car[Brand]%";
     $kmodel = "%$car[Model]%";
@@ -88,7 +93,7 @@ foreach ($data as $dupe) {
                     </li>
                     <li><a href="cart.php">Cart</a></li>
                 </ul>
-                <form method="GET" class="navbar-form navbar-right" role="search">
+                <form action="index.php" method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>
@@ -108,6 +113,10 @@ foreach ($data as $dupe) {
                     <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
                 </div>
                 <div class="thumbnail product-box">
+                    <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Car Image" class="img-responsive">
+                    <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
+                </div>
+                <div class="thumbnail product-box">
                     <p>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></p>
                     <p>Price : <strong>$ <?php echo number_format($car['Price']); ?></strong></p>
                     <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
@@ -116,6 +125,7 @@ foreach ($data as $dupe) {
                     <div class="thumbnail product-box">
                         <p><strong>Similar Product:</strong></p>
                         <p>Product ID: <strong><?php echo htmlspecialchars($dupe['Id']); ?></strong></p>
+                        <p>Product Name: <strong><?php echo htmlspecialchars($dupe['Name']); ?></strong></p>
                         <p>Price : <strong>$ <?php echo number_format($dupe['Price']); ?></strong></p>
                         <p><a href="cart_add.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a>
                         <a href="car_details.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-primary" role="button">See Details</a></p>
@@ -125,24 +135,49 @@ foreach ($data as $dupe) {
         </div>
         <!-- /.row -->
     </div>
-    <!--Footer -->
+        <!--Footer -->
     <div class="col-md-12 footer-box">
-        <div class="col-md-4">
-            <strong>Our Location</strong>
-            <hr>
-            <p>
-                 970 Swanston St, Melbourne,<br />
-                                VIC 3000, Australia<br />
-                Call: +61-3-9000-0000<br>
-                Email: info@exoticauto.local<br>
-            </p>
-            2026 www.exoticauto.local | All Right Reserved
+        <div class="row">
+            <div class="col-md-4">
+                <strong>Quick Links</strong>
+                <hr>
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="cart.php">Cart</a></li>
+                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="login.php">Login/Signup</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <strong>References</strong>
+                <hr>
+                <p>
+                    All assets regarding the Forza Horizon and Forza Motorsport series were retrieved from the Forza Fandom wiki: <a href="https://forza.fandom.com/wiki/Forza_Wiki">https://forza.fandom.com/wiki/Forza_Wiki</a>
+                <br>
+                </br>
+                    All assets regarding the Asphalt series were retrieved from the Asphalt Fandom wiki: <a href="https://asphalt.fandom.com/wiki/Asphalt_Wiki">https://asphalt.fandom.com/wiki/Asphalt_Wiki</a>
+                <br>
+                </br>
+                    All other assets were retrieved from official media releases.
+                </p>
+            </div>
+            <div class="col-md-4">
+                <strong>Our Location</strong>
+                <hr>
+                <p>
+                    970 Swanston St, Melbourne,<br />
+                    VIC 3000, Australia<br />
+                    Call: +61-3-9000-0000<br>
+                    Email: info@exoticauto.local<br>
+                </p>
+            </div>
         </div>
         <hr>
+        2026 www.exoticauto.local
     </div>
     <!-- /.col -->
     <div class="col-md-12 end-box ">
-        &copy; 2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
+        2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
     </div>
     <!-- /.col -->
     <!--Footer end -->

@@ -162,23 +162,47 @@ foreach ($data as $car) {
      
     <!--Footer -->
     <div class="col-md-12 footer-box">
+        <div class="row">
+            <div class="col-md-4">
+                <strong>Quick Links</strong>
+                <hr>
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="cart.php">Cart</a></li>
+                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="login.php">Login/Signup</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <strong>References</strong>
+                <hr>
+                <p>
+                    All assets regarding the Forza Horizon and Forza Motorsport series were retrieved from the Forza Fandom wiki: <a href="https://forza.fandom.com/wiki/Forza_Wiki">https://forza.fandom.com/wiki/Forza_Wiki</a>
+                <br>
+                </br>
+                    All assets regarding the Asphalt series were retrieved from the Asphalt Fandom wiki: <a href="https://asphalt.fandom.com/wiki/Asphalt_Wiki">https://asphalt.fandom.com/wiki/Asphalt_Wiki</a>
+                <br>
+                </br>
+                    All other assets were retrieved from official media releases.
+                </p>
+            </div>
             <div class="col-md-4">
                 <strong>Our Location</strong>
                 <hr>
                 <p>
-                     970 Swanston St, Melbourne,<br />
-                                    VIC 3000, Australia<br />
+                    970 Swanston St, Melbourne,<br />
+                    VIC 3000, Australia<br />
                     Call: +61-3-9000-0000<br>
                     Email: info@exoticauto.local<br>
                 </p>
-                2026 www.exoticauto.local | All Right Reserved
             </div>
         </div>
         <hr>
+        2026 www.exoticauto.local
     </div>
     <!-- /.col -->
     <div class="col-md-12 end-box ">
-        &copy; 2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
+        2026 &nbsp; | &nbsp; All Rights Reserved &nbsp; | &nbsp; www.exoticauto.local &nbsp; | &nbsp; 24x7 support &nbsp; | &nbsp; Email us: info@exoticauto.local
     </div>
     <!-- /.col -->
     <!--Footer end -->
