@@ -151,7 +151,7 @@ if (!empty($_SESSION['cart'])) {
                     $quantity = max(1, (int) ($item['qty'] ?? 1));
                     $lineTotal = (float) $item['price'] * $quantity;
                     echo "<tr>";
-                    echo "<td><img src='assets/img/{$item['picture']}' width='150' onerror=\"this.src='assets/img/Missing_Car.webp';\"></td>";
+                    echo "<td><img src='assets/img/Cars/{$item['picture']}' width='150' onerror=\"this.src='assets/img/Cars/Missing_Car.webp';\"></td>";
                     echo "<td>{$item['name']}</td>";
                     echo '<td>' . nl2br(htmlspecialchars($item['description'] ?? 'Description unavailable.', ENT_QUOTES, 'UTF-8')) . '</td>';
                     echo "<td>\$" . number_format($item['price'], 2) . " " . PAYPAL_CURRENCY . "</td>";

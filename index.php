@@ -136,7 +136,7 @@ foreach ($data as $car) {
                         ?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
-                                <img src="assets/img/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
+                                <img src="assets/img/Cars/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Cars/Missing_Car.webp';">
                                 <div class="caption">
                                     <h3><a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>&name=<?php echo urlencode($carName); ?>"><?php echo htmlspecialchars($carName); ?></a></h3>
                                     <?php if ($hasMultipleIds): ?>

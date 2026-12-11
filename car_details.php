@@ -109,11 +109,11 @@ foreach ($data as $dupe) {
         <div class="row">    
             <div class="col-md-4 text-center col-sm-6">
                 <div class="thumbnail product-box">
-                    <img src="assets/img/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Missing_Car.webp';">
+                    <img src="assets/img/Cars/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Cars/Missing_Car.webp';">
                     <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
                 </div>
                 <div class="thumbnail product-box">
-                    <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Car Image" class="img-responsive">
+                    <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if ($brand['Brand'] === 'Casey Currie Motorsports' or $brand['Brand'] === 'Lucid' or $brand['Brand'] === 'Mercedes-AMG' or $brand['Brand'] === 'Polaris' or $brand['Brand'] === 'Rivian') echo 'style="background-color: black;"'; ?>>
                     <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
                 </div>
                 <div class="thumbnail product-box">
