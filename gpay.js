@@ -253,7 +253,7 @@ function getCartData() {
       // handle the response
       processPayment(paymentData)
       .then(function() {
-        window.location.href = "billing.php?payment=success"
+        window.location.replace(new URL('order-success.php', window.location.href).href);
         resolve({transactionState: 'SUCCESS'});
       })
       .catch(function() {
