@@ -50,7 +50,7 @@ $paymentStatus = $_GET['payment'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Billing Information</title>
+    <title>Checkout</title>
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <!-- Fontawesome core CSS -->
@@ -233,7 +233,7 @@ $paymentStatus = $_GET['payment'] ?? '';
             </div>
         </div>
 
-        <!-- <div class="checkout-row">
+        <div class="checkout-row">
             <div class="checkout-field">
                 <label for="username">Username:</label>
                 <input id="username" type="text" name="username" value="<?php echo htmlspecialchars($billing['username'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
@@ -242,7 +242,7 @@ $paymentStatus = $_GET['payment'] ?? '';
                 <label for="email">Email (Optional):</label>
                 <input id="email" type="email" name="email" value="<?php echo htmlspecialchars($billing['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
-        </div> -->
+        </div>
 
         <div class="checkout-row">
             <div class="checkout-field checkout-field--wide">
