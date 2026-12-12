@@ -66,7 +66,7 @@ foreach ($data as $car) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php">ExoticAutos</a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -144,8 +144,8 @@ foreach ($data as $car) {
                                     <?php else: ?>
                                         <p> Product ID: <strong><?php echo htmlspecialchars(implode(', ', $car['Id'])); ?></strong></p>
                                     <?php endif; ?>
-                                    <p>Price : <strong><?php if ($hasMultipleIds): ?>Multiple Prices<?php else: ?>$ <?php echo number_format($car['Value'][0]); ?><?php endif; ?></strong></p>
-                                    <p><?php if (!$hasMultipleIds): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id'][0]); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?>
+                                    <p>Price: <strong><?php if ($hasMultipleIds): ?>Multiple Prices<?php else: ?>$<?php echo number_format($car['Value'][0]); ?><?php endif; ?></strong></p>
+                                    <p class="text-center"><?php if (!$hasMultipleIds): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id'][0]); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?>
                                         <a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
                                 </div>
                             </div>
@@ -184,6 +184,9 @@ foreach ($data as $car) {
                 <br>
                 </br>
                     All other assets were retrieved from official media releases.
+                <br>
+                </br>
+                    CSS provided from <a href="https://www.binarytheme.com">www.binarytheme.com</a> (Expired link)
                 </p>
             </div>
             <div class="col-md-4">

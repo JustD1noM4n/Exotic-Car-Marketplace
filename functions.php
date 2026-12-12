@@ -4,4 +4,13 @@ function sanitizeFilename($text) {
     $text = preg_replace('/\s+/', '_', $text);
     return $text;
 }
+
+function backgroundCheck($brand) {
+    $brandsWithBlackBackground = ['Casey Currie Motorsports', 'Lucid', 'Mercedes-AMG', 'Polaris', 'Rivian'];
+    if (in_array($brand, $brandsWithBlackBackground)) {
+        return True;
+    }
+    return False;
+}
+
 ?>

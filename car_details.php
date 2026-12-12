@@ -69,7 +69,7 @@ foreach ($data as $dupe) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php">ExoticAutos</a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -105,37 +105,48 @@ foreach ($data as $dupe) {
     <div class="container">
     </div>
     <!-- /.container -->
-     <div class="container">
-        <div class="row">    
-            <div class="col-md-4 text-center col-sm-6">
+    <div class="container">
+        <div class="row car-details-layout">
+            <div class="col-md-7 col-sm-6 text-center">
                 <div class="thumbnail product-box">
                     <img src="assets/img/Cars/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Cars/Missing_Car.webp';">
                     <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
                 </div>
-                <div class="thumbnail product-box">
-                    <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if ($brand['Brand'] === 'Casey Currie Motorsports' or $brand['Brand'] === 'Lucid' or $brand['Brand'] === 'Mercedes-AMG' or $brand['Brand'] === 'Polaris' or $brand['Brand'] === 'Rivian') echo 'style="background-color: black;"'; ?>>
-                    <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
+            </div>
+            <div class="col-md-5 col-sm-6">
+                <div class="thumbnail product-box text-left car-info-box">
+                    <h4>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></h4>
+                    <h4>Vehicle Type: <strong><?php echo htmlspecialchars($car['Vehicle Type']); ?></strong></h4>
+                    <h4>Class: <strong><?php echo htmlspecialchars($car['Class']); ?></strong></h4>
+                    <?php if (!empty($car['Type'])): ?>
+                        <h4>Type: <strong><?php echo htmlspecialchars($car['Type']); ?></strong></h4>
+                    <?php endif; ?>
+                    <h4>Price: <strong>$<?php echo number_format($car['Price']); ?></strong></h4>
+                    <p class="text-center"><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
                 </div>
-                <div class="thumbnail product-box">
-                    <p>Product ID: <strong><?php echo htmlspecialchars($car['Id']); ?></strong></p>
-                    <p>Price : <strong>$ <?php echo number_format($car['Price']); ?></strong></p>
-                    <p><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
+                <div class="similar-products-grid">
+                    <?php foreach($cars as $dupe): ?>
+                        <div class="thumbnail product-box col-md-6 col-sm-6 text-center">
+                            <p><strong>Similar Product:</strong></p>
+                            <p>Product ID: <strong><?php echo htmlspecialchars($dupe['Id']); ?></strong></p>
+                            <p>Product Name: <strong><?php echo htmlspecialchars($dupe['Name']); ?></strong></p>
+                            <p>Price: <strong>$<?php echo number_format($dupe['Price']); ?></strong></p>
+                            <p><a href="cart_add.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a>
+                            <a href="car_details.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-primary" role="button">See Details</a></p>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
-                <?php foreach($cars as $dupe): ?>
-                    <div class="thumbnail product-box">
-                        <p><strong>Similar Product:</strong></p>
-                        <p>Product ID: <strong><?php echo htmlspecialchars($dupe['Id']); ?></strong></p>
-                        <p>Product Name: <strong><?php echo htmlspecialchars($dupe['Name']); ?></strong></p>
-                        <p>Price : <strong>$ <?php echo number_format($dupe['Price']); ?></strong></p>
-                        <p><a href="cart_add.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a>
-                        <a href="car_details.php?id=<?php echo urlencode($dupe['Id']); ?>" class="btn btn-primary" role="button">See Details</a></p>
-                    </div>
-                <?php endforeach; ?>
+            </div>
+            </div>
+            <div class="thumbnail product-box col-md-5 col-sm-6 text-center">
+                <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if (backgroundCheck($brand['Brand'])) echo 'style="background-color: black;"'; ?>>
+                <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
+                <h4>Founded: <?php echo htmlspecialchars($brand['Founded']); ?>, <?php echo htmlspecialchars($brand['Country']); ?></h4>
             </div>
         </div>
         <!-- /.row -->
     </div>
-        <!--Footer -->
+    <!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">
             <div class="col-md-4">
@@ -159,6 +170,9 @@ foreach ($data as $dupe) {
                 <br>
                 </br>
                     All other assets were retrieved from official media releases.
+                <br>
+                </br>
+                    CSS provided from <a href="https://www.binarytheme.com">www.binarytheme.com</a> (Expired link)
                 </p>
             </div>
             <div class="col-md-4">
