@@ -4,6 +4,7 @@ session_start();
 require_once 'config.php';
 
 $billing = $_SESSION['billing'] ?? [];
+$sameAddress = $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['same-address']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $billing = [
         'firstname' => trim($_POST['firstname'] ?? ''),
@@ -108,25 +109,25 @@ $paymentStatus = $_GET['payment'] ?? '';
             padding: 10px 20px;
             cursor: pointer;
         }
-        .billing-row {
+        .checkout-row {
             display: flex;
             gap: 20px;
             margin-bottom: 15px;
         }
-        .billing-field {
+        .checkout-field {
             flex: 1;
         }
-        .billing-field label {
+        .checkout-field label {
             display: block;
             margin-bottom: 5px;
         }
-        .billing-field input,
-        .billing-field select {
+        .checkout-field input,
+        .checkout-field select {
             box-sizing: border-box;
             width: 100%;
             min-height: 34px;
         }
-        .billing-field--wide {
+        .checkout-field--wide {
             flex: 2;
         }
         .payment-icons {
@@ -160,11 +161,11 @@ $paymentStatus = $_GET['payment'] ?? '';
             width: 150px;
         }
         @media (max-width: 600px) {
-            .billing-row {
+            .checkout-row {
                 display: block;
                 margin-bottom: 0;
             }
-            .billing-field {
+            .checkout-field {
                 margin-bottom: 15px;
             }
             .payment-icons {
@@ -221,54 +222,54 @@ $paymentStatus = $_GET['payment'] ?? '';
     <form id="billing-form" action="checkout.php" method="POST">
         <h2><strong>Billing Information:</strong></h2>
         <!-- Billing Address Section -->
-        <div class="billing-row">
-            <div class="billing-field">
+        <div class="checkout-row">
+            <div class="checkout-field">
                 <label for="firstname">First name:</label>
                 <input id="firstname" type="text" name="firstname" value="<?php echo htmlspecialchars($billing['firstname'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
+            <div class="checkout-field">
                 <label for="lastname">Last name:</label>
                 <input id="lastname" type="text" name="lastname" value="<?php echo htmlspecialchars($billing['lastname'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
         </div>
 
-        <!-- <div class="billing-row">
-            <div class="billing-field">
+        <!-- <div class="checkout-row">
+            <div class="checkout-field">
                 <label for="username">Username:</label>
                 <input id="username" type="text" name="username" value="<?php echo htmlspecialchars($billing['username'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
+            <div class="checkout-field">
                 <label for="email">Email (Optional):</label>
                 <input id="email" type="email" name="email" value="<?php echo htmlspecialchars($billing['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
         </div> -->
 
-        <div class="billing-row">
-            <div class="billing-field billing-field--wide">
-                <label for="address">Address:</label>
-                <input id="address" type="text" name="address" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+        <div class="checkout-row">
+            <div class="checkout-field checkout-field--wide">
+                <label for="billing-address">Address:</label>
+                <input id="billing-address" type="text" name="address" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
-                <label for="address2">Address 2 (Optional):</label>
-                <input id="address2" type="text" name="address2" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            <div class="checkout-field">
+                <label for="billing-address2">Address 2 (Optional):</label>
+                <input id="billing-address2" type="text" name="address2" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
         </div>
 
-        <div class="billing-row">
-            <div class="billing-field billing-field--wide">
-                <label for="city">City/Suburb:</label>
-                <input id="city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+        <div class="checkout-row">
+            <div class="checkout-field checkout-field--wide">
+                <label for="billing-city">City/Suburb:</label>
+                <input id="billing-city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
-                <label for="country">Country:</label>
-                <select id="country" name="country" required>
+            <div class="checkout-field">
+                <label for="billing-country">Country:</label>
+                <select id="billing-country" name="country" required>
                     <option value="" disabled <?php echo empty($billing['country']) ? 'selected' : ''; ?>>Choose...</option>
                     <option value="AU" <?php echo ($billing['country'] ?? '') === 'AU' ? 'selected' : ''; ?>>Australia</option>
                 </select>
             </div>
-            <div class="billing-field">
-                <label for="state">State:</label>
-                <select id="state" name="state" required>
+            <div class="checkout-field">
+                <label for="billing-state">State:</label>
+                <select id="billing-state" name="state" required>
                     <option value="" disabled <?php echo empty($billing['state']) ? 'selected' : ''; ?>>Choose...</option>
                     <option value="ACT" <?php echo ($billing['state'] ?? '') === 'ACT' ? 'selected' : ''; ?>>ACT</option>
                     <option value="NSW" <?php echo ($billing['state'] ?? '') === 'NSW' ? 'selected' : ''; ?>>NSW</option>
@@ -280,44 +281,45 @@ $paymentStatus = $_GET['payment'] ?? '';
                     <option value="VIC" <?php echo ($billing['state'] ?? '') === 'VIC' ? 'selected' : ''; ?>>VIC</option>
                 </select>
             </div>
-            <div class="billing-field">
-                <label for="zip">Zip:</label>
-                <input id="zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+            <div class="checkout-field">
+                <label for="billing-zip">Zip:</label>
+                <input id="billing-zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
         </div>
 
         <p>
-            <input type="checkbox" id="same-address">
+            <input type="checkbox" id="same-address" name="same-address" value="1" <?php echo $sameAddress ? 'checked' : ''; ?>>
             <label for="same-address">Shipping address is the same as my billing address</label>
         </p>
 
+        <div id="shipping-address-fields" <?php echo $sameAddress ? 'hidden' : ''; ?>>
         <h2><strong>Shipping Address:</strong></h2>
-        <div class="billing-row">
-            <div class="billing-field billing-field--wide">
-                <label for="address">Address:</label>
-                <input id="address" type="text" name="address" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+        <div class="checkout-row">
+            <div class="checkout-field checkout-field--wide">
+                <label for="shipping-address">Address:</label>
+                <input id="shipping-address" type="text" name="address" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
-                <label for="address2">Address 2 (Optional):</label>
-                <input id="address2" type="text" name="address2" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            <div class="checkout-field">
+                <label for="shipping-address2">Address 2 (Optional):</label>
+                <input id="shipping-address2" type="text" name="address2" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
         </div>
 
-        <div class="billing-row">
-            <div class="billing-field billing-field--wide">
-                <label for="city">City/Suburb:</label>
-                <input id="city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+        <div class="checkout-row">
+            <div class="checkout-field checkout-field--wide">
+                <label for="shipping-city">City/Suburb:</label>
+                <input id="shipping-city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="billing-field">
-                <label for="country">Country:</label>
-                <select id="country" name="country" required>
+            <div class="checkout-field">
+                <label for="shipping-country">Country:</label>
+                <select id="shipping-country" name="country" required>
                     <option value="" disabled <?php echo empty($billing['country']) ? 'selected' : ''; ?>>Choose...</option>
                     <option value="AU" <?php echo ($billing['country'] ?? '') === 'AU' ? 'selected' : ''; ?>>Australia</option>
                 </select>
             </div>
-            <div class="billing-field">
-                <label for="state">State:</label>
-                <select id="state" name="state" required>
+            <div class="checkout-field">
+                <label for="shipping-state">State:</label>
+                <select id="shipping-state" name="state" required>
                     <option value="" disabled <?php echo empty($billing['state']) ? 'selected' : ''; ?>>Choose...</option>
                     <option value="ACT" <?php echo ($billing['state'] ?? '') === 'ACT' ? 'selected' : ''; ?>>ACT</option>
                     <option value="NSW" <?php echo ($billing['state'] ?? '') === 'NSW' ? 'selected' : ''; ?>>NSW</option>
@@ -329,10 +331,11 @@ $paymentStatus = $_GET['payment'] ?? '';
                     <option value="VIC" <?php echo ($billing['state'] ?? '') === 'VIC' ? 'selected' : ''; ?>>VIC</option>
                 </select>
             </div>
-            <div class="billing-field">
-                <label for="zip">Zip:</label>
-                <input id="zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+            <div class="checkout-field">
+                <label for="shipping-zip">Zip:</label>
+                <input id="shipping-zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
+        </div>
         </div>
 
         <!-- if account created = true, option available, otherwise hidden and rather prompt for account creation -->
@@ -340,10 +343,10 @@ $paymentStatus = $_GET['payment'] ?? '';
             <input type="checkbox" id="save-info">
             <label for="save-info">Save this information for next time</label>
         </p>
-        <button type="submit" style="padding: 10px 20px; font-size: 16px;">Save Details</button>
+        <button type="submit" class="btn btn-primary">Save Details</button>
     </form>
     <a>
-        <h2><strong>Cart Summary:</strong></h2>
+        <h3><strong>Cart Summary:</strong></h3>
         <?php echo "<p>Total Items: <strong>" . count($cartItems) . "</strong></p>"; ?>
         <?php echo "<p>Total Price: <strong>$" . number_format($cartTotal, 2) . " " . PAYPAL_CURRENCY . "</strong></p>"; ?>
     </a>
@@ -399,7 +402,7 @@ $paymentStatus = $_GET['payment'] ?? '';
         </div>
         <br>
         <form action="cart.php" method="get">
-            <button type="submit" style="padding: 10px 20px; font-size: 16px;">Return to Cart</button>
+            <button type="submit" class="btn btn-primary">Return to Cart</button>
         </form>
         <br>
     </div>
@@ -455,6 +458,23 @@ $paymentStatus = $_GET['payment'] ?? '';
     <!--Footer end -->
     <!--Core JavaScript file  -->
     <script src="assets/js/jquery-1.10.2.js"></script>
+    <script>
+        (function () {
+            var sameAddress = document.getElementById('same-address');
+            var shippingFields = document.getElementById('shipping-address-fields');
+            var shippingControls = shippingFields.querySelectorAll('input, select, textarea');
+
+            function updateShippingFields() {
+                shippingFields.hidden = sameAddress.checked;
+                for (var i = 0; i < shippingControls.length; i++) {
+                    shippingControls[i].disabled = sameAddress.checked;
+                }
+            }
+
+            sameAddress.addEventListener('change', updateShippingFields);
+            updateShippingFields();
+        }());
+    </script>
     <!--bootstrap JavaScript file  -->
     <script src="assets/js/bootstrap.js"></script>
     <!--Slider JavaScript file  -->
