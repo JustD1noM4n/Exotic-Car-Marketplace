@@ -146,7 +146,7 @@ foreach ($data as $car) {
                                     <?php endif; ?>
                                     <p>Price: <strong><?php if ($hasMultipleIds): ?>Multiple Prices<?php else: ?>$<?php echo number_format($car['Value'][0]); ?><?php endif; ?></strong></p>
                                     <p class="text-center"><?php if (!$hasMultipleIds): ?><a href="cart_add.php?id=<?php echo urlencode($car['Id'][0]); ?>" class="btn btn-success" role="button">Add To Cart</a> <?php endif; ?>
-                                        <a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>&name=<?php echo urlencode($carName); ?>" class="btn btn-primary" role="button">See Details</a></p>
+                                        <a href="car_details.php?id=<?php echo urlencode($car['Id'][0]); ?>" class="btn btn-primary" role="button">See Details</a></p>
                                 </div>
                             </div>
                         </div>
