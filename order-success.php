@@ -5,28 +5,14 @@ include 'config.php';
 
 
 // If transaction data is available in the URL 
-if(!empty($_GET['item_number']) && !empty($_GET['tx']) 
-&& !empty($_GET['amt']) && !empty($_GET['cc']) 
-&& !empty($_GET['st'])){ 
-		// Get transaction information from URL 
-		$item_number = $_GET['item_number'];  
+if(!empty($_GET['tx']) && !empty($_GET['amt']) && !empty($_GET['cc']) && !empty($_GET['st'])){ 
+		// Get transaction information from URL
 		$txn_id = $_GET['tx']; 
 		$payment_gross = $_GET['amt']; 
 		$currency_code = $_GET['cc']; 
 		$payment_status = $_GET['st']; 
-		// Get product info from the database 
-		$result = array();
-
-		foreach ($item as $product) {
-			    if ($product['id'] === $item_number) {
-			        $result = $product;
-			        break;
-			    }
-			}
-
-		$product_name = $result['name'];
-		$product_price = $result['price'];
-	}
+}
+$paymentStatus = $_GET['payment'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -92,22 +78,28 @@ if(!empty($_GET['item_number']) && !empty($_GET['tx'])
         </div>
         <!-- /.container-fluid -->
     </nav>
-	<h1>Payment Info</h1>
 	<div class="container">
 	    <div class="status">
+            <h1><strong>Payment Info</strong></h1>
 	        <?php
-	        if(!empty($txn_id)){ 
+	        if($paymentStatus === 'success'){ 
 	        ?>
-	            <h1 class="success">Your Payment has been Successful. Thank you for your order.</h1>
+	            <h2 class="success">Your Payment has been Successful. Thank you for your order.</h2>
 				
 	            <h4>Payment Information</h4>
 	            <p><b>Transaction ID:</b> <?php echo $txn_id; ?></p>
-	            <p><b>Paid Amount:</b> <?php echo $payment_gross; ?></p>
+	            <p><b>Paid Amount: $</b> <?php echo $payment_gross; ?></p>
 	            <p><b>Payment Status:</b> <?php echo $payment_status; ?></p>
 				
 	            <h4>Product Information</h4>
-	            <p><b>Name:</b> <?php echo $product_name; ?></p>
-	            <p><b>Price:</b> <?php echo $product_price; ?></p>
+                <ul>
+                <?php foreach ($_SESSION['cart'] as $item) {
+                    $product_name = $item['name'] ?? '';
+                    $product_price = number_format(($item['price'] ?? 0), 2);
+                    $product_quantity = $item['qty'] ?? 1;
+                    echo '<li>' . htmlspecialchars($product_quantity) . ' x ' . htmlspecialchars($product_name) . ': $' . htmlspecialchars($product_price) . '</li>';
+                } ?>
+                </ul>
 				<?php $_SESSION['cart'] = []; ?>
 	        <?php 
 	        }else{ 

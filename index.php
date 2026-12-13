@@ -27,7 +27,7 @@ if ($search === '' and $order === '') {
             $orderBy = 'Brand, Model, Year';
     }
     $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY $orderBy");
-    $header = "All Models";
+    $header = "Featured Models";
 } else {
     $orderBy = '';
     switch ($order) {
