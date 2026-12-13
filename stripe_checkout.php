@@ -53,8 +53,8 @@ $sessionOptions = [
   'line_items' => $lineItems,
   'mode' => 'payment',
   'billing_address_collection' => 'required',
-  'success_url' => $yourDomain . '/order-success.php?payment=success&tx={CHECKOUT_SESSION_ID}&amt=' . rawurlencode(number_format($cartTotal, 2, '.', '')) . '&cc=aud&st=Completed',
-  'cancel_url' => $yourDomain . '/order-success.php?payment=cancelled',
+  'success_url' => $yourDomain . '/transaction_confirmation.php?payment=success&tx={CHECKOUT_SESSION_ID}&amt=' . rawurlencode(number_format($cartTotal, 2, '.', '')) . '&cc=aud&st=Completed',
+  'cancel_url' => $yourDomain . '/transaction_confirmation.php?payment=cancelled',
   'client_reference_id' => session_id(),
   'integration_identifier' => 'exotic-car-marketplace-checkout',
 ];

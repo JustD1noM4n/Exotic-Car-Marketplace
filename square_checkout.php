@@ -56,7 +56,7 @@ $payload = [
         'line_items' => $lineItems,
     ],
     'checkout_options' => [
-        'redirect_url' => 'http://localhost/Exotic-Car-Marketplace/order-success.php?payment=success&tx=' . session_id() . '&amt=' . rawurlencode(number_format(array_sum(array_map(fn($item) => ($item['price'] ?? 0) * max(1, (int) ($item['qty'] ?? 1)), $cartItems)), 2, '.', '')) . '&cc=aud&st=Completed',
+        'redirect_url' => 'http://localhost/Exotic-Car-Marketplace/transaction_confirmation.php?payment=success&tx=' . session_id() . '&amt=' . rawurlencode(number_format(array_sum(array_map(fn($item) => ($item['price'] ?? 0) * max(1, (int) ($item['qty'] ?? 1)), $cartItems)), 2, '.', '')) . '&cc=aud&st=Completed',
         'ask_for_shipping_address' => true,
     ],
 ];

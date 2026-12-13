@@ -494,7 +494,7 @@ $paymentStatus = $_GET['payment'] ?? '';
 </script>
 
 <!-- Local Google Pay Script -->
-<script src="gpay.js?v=2"></script>
+<script src="gpay.js?v=3"></script>
 <!-- Google Pay JavaScript Library -->
 <script async src="https://pay.google.com/gp/p/js/pay.js" onload="onGooglePayLoaded()"></script>
 

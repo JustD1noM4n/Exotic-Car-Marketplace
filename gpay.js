@@ -253,7 +253,14 @@ function getCartData() {
       // handle the response
       processPayment(paymentData)
       .then(function() {
-        window.location.replace(new URL('order-success.php', window.location.href).href);
+        const cart = getCartData();
+        const confirmationUrl = new URL('transaction_confirmation.php', window.location.href);
+        confirmationUrl.searchParams.set('payment', 'success');
+        confirmationUrl.searchParams.set('tx', 'gpay-' + Date.now());
+        confirmationUrl.searchParams.set('amt', cart.total);
+        confirmationUrl.searchParams.set('cc', 'aud');
+        confirmationUrl.searchParams.set('st', 'Completed');
+        window.location.replace(confirmationUrl.href);
         resolve({transactionState: 'SUCCESS'});
       })
       .catch(function() {
