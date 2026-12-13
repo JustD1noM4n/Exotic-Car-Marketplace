@@ -347,7 +347,7 @@ $paymentStatus = $_GET['payment'] ?? '';
     </form>
     <a>
         <h3><strong>Cart Summary:</strong></h3>
-        <?php echo "<p>Total Items: <strong>" . count($cartItems) . "</strong></p>"; ?>
+        <?php echo "<p>Number of Items: <strong>" . count($cartItems) . "</strong></p>"; ?>
         <?php echo "<p>Total Price: <strong>$" . number_format($cartTotal, 2) . " " . PAYPAL_CURRENCY . "</strong></p>"; ?>
     </a>
     <br>

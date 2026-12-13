@@ -3,12 +3,50 @@ require_once 'db.php';
 require_once 'functions.php';
 
 $search = $_GET['search'] ?? '';
+$order = $_GET['order'] ?? '';
 
-if ($search === '') {
+if ($search === '' and $order === '') {
     $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
     $header = "Featured Models";
+} else if ($search === '' and $order !== '') {
+    $orderBy = '';
+    switch ($order) {
+        case 'price_low':
+            $orderBy = 'Value ASC';
+            break;
+        case 'price_high':
+            $orderBy = 'Value DESC';
+            break;
+        case 'name':
+            $orderBy = 'Brand, Model, Year';
+            break;
+        case 'date':
+            $orderBy = 'Year DESC';
+            break;
+        default:
+            $orderBy = 'Brand, Model, Year';
+    }
+    $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY $orderBy");
+    $header = "All Models";
 } else {
-    $stmt = $db->prepare("SELECT * FROM `Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ? ORDER BY Brand, Model, Year");
+    $orderBy = '';
+    switch ($order) {
+        case 'price_low':
+            $orderBy = 'Value ASC';
+            break;
+        case 'price_high':
+            $orderBy = 'Value DESC';
+            break;
+        case 'name':
+            $orderBy = 'Brand, Model, Year';
+            break;
+        case 'date':
+            $orderBy = 'Year DESC';
+            break;
+        default:
+            $orderBy = 'Brand, Model, Year';
+    }
+    $stmt = $db->prepare("SELECT * FROM `Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ? ORDER BY $orderBy");
     $keyword = "%$search%";
     $stmt->execute([$keyword, $keyword]);
     $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
@@ -115,15 +153,15 @@ foreach ($data as $car) {
                                 Sort Products &nbsp;
                                 <span class="caret"></span>
                             </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="#">By Price Low</a></li>
+                            <form method="GET" class="dropdown-menu" role="order">
+                                <li><a href="index.php<?php echo "?search=" . urlencode($search); ?>&order=price_low">By Price Low</a></li>
                                 <li class="divider"></li>
-                                <li><a href="#">By Price High</a></li>
+                                <li><a href="index.php<?php echo "?search=" . urlencode($search); ?>&order=price_high">By Price High</a></li>
                                 <li class="divider"></li>
-                                <li><a href="#">By Popularity</a></li>
+                                <li><a href="index.php<?php echo "?search=" . urlencode($search); ?>&order=name">By Name</a></li>
                                 <li class="divider"></li>
-                                <li><a href="#">By Reviews</a></li>
-                            </ul>
+                                <li><a href="index.php<?php echo "?search=" . urlencode($search); ?>&order=date">By Date</a></li>
+                            </form>
                         </div>
                     </div>
                 </div>
