@@ -95,7 +95,7 @@ if (!empty($_SESSION['cart'])) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAuto</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->

@@ -81,7 +81,7 @@ foreach ($data as $car) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>ExoticAutos</title>
+    <title>ExoticAuto</title>
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <!-- Fontawesome core CSS -->
@@ -104,7 +104,7 @@ foreach ($data as $car) {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAuto</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->

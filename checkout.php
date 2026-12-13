@@ -185,7 +185,7 @@ $paymentStatus = $_GET['payment'] ?? '';
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAuto</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -347,7 +347,7 @@ $paymentStatus = $_GET['payment'] ?? '';
     </form>
     <a>
         <h3><strong>Cart Summary:</strong></h3>
-        <?php echo "<p>Number of Items: <strong>" . count($cartItems) . "</strong></p>"; ?>
+        <?php echo "<p>Number of Items: <strong>" . array_sum(array_column($cartItems, 'qty')) . "</strong></p>"; ?>
         <?php echo "<p>Total Price: <strong>$" . number_format($cartTotal, 2) . " " . PAYPAL_CURRENCY . "</strong></p>"; ?>
     </a>
     <br>

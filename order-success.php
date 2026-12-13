@@ -45,7 +45,7 @@ $paymentStatus = $_GET['payment'] ?? '';
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.php"><strong>ExoticAutos</strong></a>
+                <a class="navbar-brand" href="index.php"><strong>ExoticAuto</strong></a>
             </div>
 
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -91,7 +91,7 @@ $paymentStatus = $_GET['payment'] ?? '';
 	            <p><b>Paid Amount: $</b> <?php echo $payment_gross; ?></p>
 	            <p><b>Payment Status:</b> <?php echo $payment_status; ?></p>
 				
-	            <h4>Product Information</h4>
+	            <h4>Cart Information</h4>
                 <ul>
                 <?php foreach ($_SESSION['cart'] as $item) {
                     $product_name = $item['name'] ?? '';
