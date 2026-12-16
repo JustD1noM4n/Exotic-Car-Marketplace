@@ -166,12 +166,15 @@ foreach ($data as $car) {
                     </div>
                 </div>
                 <!-- /.row -->
-                <div class="row">
-                    <?php foreach ($cars as $car): ?>
-                        <?php
-                            $carName = $car['carName'];
-                            $hasMultipleIds = count($car['Id']) > 1;
-                        ?>
+                <?php $counter = 0; ?>
+                <?php foreach ($cars as $car): ?>
+                    <?php if ($counter % 3 === 0): ?>
+                        <div class="row">
+                    <?php endif; ?>
+                    <?php
+                        $carName = $car['carName'];
+                        $hasMultipleIds = count($car['Id']) > 1;
+                    ?>
                         <div class="col-md-4 text-center col-sm-6">
                             <div class="thumbnail product-box">
                                 <img src="assets/img/Cars/<?php echo sanitizeFilename($car['Year'] . '_' . $car['Brand'] . '_' . $car['Model']); ?>.webp" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Cars/Missing_Car.webp';">
@@ -188,8 +191,13 @@ foreach ($data as $car) {
                                 </div>
                             </div>
                         </div>
-                    <?php endforeach; ?>
-                </div>    
+                    <?php
+                        $counter++;
+                        if ($counter % 3 === 0 || $counter === count($cars)):
+                            echo '</div>';
+                        endif;
+                    ?>
+                <?php endforeach; ?>
                 <!-- /.row -->
             </div>
             <!-- /.col -->
