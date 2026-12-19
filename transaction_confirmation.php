@@ -51,7 +51,7 @@ $paymentStatus = $_GET['payment'] ?? '';
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="order_track.php">Track Order</a></li>
                     <li><a href="login.php">Login/Signup</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
@@ -113,6 +113,10 @@ $paymentStatus = $_GET['payment'] ?? '';
 				<!-- <h1 class="error">Payment was cancelled. Your cart is still available.</h1> -->
 			<?php // } ?>
 	    </div>
+		<a href="order_track.php<?php echo isset($txn_id) && $txn_id !== '' ? '?txn_id=' . rawurlencode((string) $txn_id) : ''; ?>" class="btn btn-primary">Track your order</a>
+	    <a href="index.php" class="btn btn-primary">Back to Products</a>
+	</div>
+    
 	<!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">
@@ -122,7 +126,7 @@ $paymentStatus = $_GET['payment'] ?? '';
                 <ul>
                     <li><a href="index.php">Home</a></li>
                     <li><a href="cart.php">Cart</a></li>
-                    <li><a href="order-track.php">Track Order</a></li>
+                    <li><a href="order_track.php">Track Order</a></li>
                     <li><a href="login.php">Login/Signup</a></li>
                 </ul>
             </div>
@@ -162,8 +166,5 @@ $paymentStatus = $_GET['payment'] ?? '';
     </div>
     <!-- /.col -->
     <!--Footer end -->
-		<a href="order-track.php?txn_id=<?php echo $txn_id; ?>" class="btn-link">Track your order</a>
-	    <a href="index.php" class="btn-link">Back to Products</a>
-	</div>
 </body>
 </html>
