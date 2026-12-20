@@ -6,7 +6,7 @@ function sanitizeFilename($text) {
 }
 
 function backgroundCheck($brand) {
-    $brandsWithBlackBackground = ['Casey Currie Motorsports', 'Lucid', 'Mercedes-AMG', 'Polaris', 'Rivian'];
+    $brandsWithBlackBackground = ['Casey Currie Motorsports', 'Lucid', 'Mercedes-AMG', 'Polaris', 'Rivian', 'Arrinera', 'BXR', 'Beltoise', 'ED Design', 'McMurtry', 'Naran', 'Tramontana', 'VISION'];
     if (in_array($brand, $brandsWithBlackBackground)) {
         return True;
     }

@@ -19,7 +19,7 @@ $car['Description'] = (string) $id;
 $stmt = $db->prepare("SELECT * FROM `Brands` WHERE `Brand` = ?");
 $stmt->execute([$car['Brand']]);
 $brand = $stmt->fetch(PDO::FETCH_ASSOC);
-$brand['Picture'] = sanitizeFilename($brand['Brand']) . '.webp';
+$brand['Picture'] = sanitizeFilename($brand['Brand']) . ($brand['Brand'] !== 'Ducati' ? '.webp' : '.svg');
 
 $stmt = $db->prepare("SELECT * FROM `Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
     $kbrand = "%$car[Brand]%";
