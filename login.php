@@ -177,8 +177,11 @@ session_start();
         <!-- /.container-fluid -->
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
-    <form id="tracking-form" action="order_track.php" method="POST">
+    <form id="tracking-form" action="account_verification.php" method="POST">
         <h2><strong>Login to your Account</strong></h2>
+        <?php if (isset($_GET['error'])): ?>
+            <p class="text-danger" role="alert">Invalid email or password.</p>
+        <?php endif; ?>
         <!-- Tracking Information Section -->
         <div class="checkout-row">
             <div class="checkout-field">
@@ -192,7 +195,7 @@ session_start();
                 <input id="password" type="password" name="password" style="width: 25%;" required>
             </div>
         </div>
-        <button href="account-verification.php?email=<?php echo isset($_POST['email']) ? urlencode($_POST['email']) : ''; ?>&password=<?php echo isset($_POST['password']) ? urlencode($_POST['password']) : ''; ?>" class="btn btn-primary">Login</button>
+        <button type="submit" class="btn btn-primary">Login</button>
         <br>
         <label for="signup-link">Don't have an account? <a href="signup.php" class="btn btn-primary">Sign up here</a></label>
     </form>

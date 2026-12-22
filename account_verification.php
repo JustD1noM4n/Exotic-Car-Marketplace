@@ -1,57 +1,25 @@
 <?php
 session_start();
 require_once 'db.php';
-require_once 'functions.php';
 
-// Get the car ID from the query parameter
-$id    = $_GET['id'] ?? '';
-// Prepare and execute the SQL statement to fetch the car details
-$stmt = $db->query("SELECT * FROM `Data` WHERE `Id` LIKE ?");
-$keyword = "%$id%";
-$stmt->execute([$keyword]);
-$car = $stmt->fetch(PDO::FETCH_ASSOC);
-// Construct the car name, picture filename, price and description
-$name  = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
-$picture = sanitizeFilename($name) . '.webp';
-$price = (float) ($car['Value'] ?? 0);
+$uname = trim((string) ($_POST['email'] ?? ''));
+$pwd = (string) ($_POST['password'] ?? '');
 
-
-if (!empty($_SESSION['cart'])) {
-    $matchingIndex = null;
-    $quantity = 1;
-
-    foreach ($_SESSION['cart'] as $index => $item) {
-        if ((string) $item['id'] !== (string) $id) {
-            continue;
-        }
-
-        if ($matchingIndex === null) {
-            $matchingIndex = $index;
-            $quantity += max(1, (int) ($item['qty'] ?? 1));
-        } else {
-            $quantity += max(1, (int) ($item['qty'] ?? 1));
-            unset($_SESSION['cart'][$index]);
-        }
-    }
-
-    if ($matchingIndex !== null) {
-        $_SESSION['cart'][$matchingIndex]['qty'] = $quantity;
-        $_SESSION['cart'][$matchingIndex]['description'] = $description;
-        $_SESSION['cart'] = array_values($_SESSION['cart']);
-        header('Location: cart.php');
-        exit;
-    }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $uname === '' || $pwd === '') {
+    header('Location: login.php?error=1');
+    exit;
 }
 
-$_SESSION['cart'][] = [
-    'id'    => $id,
-    'name'  => $name,
-    'picture' => $picture,
-    'price' => $price,
-    'description' => $id,
-    'qty'   => 1
-];
+$stmt = $db->prepare("SELECT * FROM `Users` WHERE (`Email` = ? OR `Username` = ?) AND `Password` = ?");
+$stmt->execute([$uname, $uname, $pwd]);
+$verification = $stmt->fetch(PDO::FETCH_ASSOC);
 
-header("Location: cart.php");
+if ($verification !== false) {
+    session_regenerate_id(true);
+    $_SESSION['user_email'] = $verification['Email'];
+    header('Location: account.php');
+    exit;
+}
+
+header('Location: login.php?error=1');
 exit;
-?>
