@@ -2,7 +2,7 @@
 session_start();
 require_once 'db.php';
 
-$uname = trim((string) ($_POST['email'] ?? ''));
+$uname = trim((string) ($_POST['uname'] ?? ''));
 $pwd = (string) ($_POST['password'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $uname === '' || $pwd === '') {
@@ -16,7 +16,10 @@ $verification = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if ($verification !== false) {
     session_regenerate_id(true);
-    $_SESSION['user_email'] = $verification['Email'];
+    $_SESSION['email'] = $verification['Email'];
+    $_SESSION['address'] = $verification['Address'];
+    $_SESSION['phone'] = $verification['Phone'];
+    $_SESSION['uname'] = $verification['Username'];
     header('Location: account.php');
     exit;
 }

@@ -112,6 +112,16 @@ foreach ($data as $dupe) {
                     <img src="assets/img/Cars/<?php echo $car['Picture']; ?>" alt="Car Image" class="img-responsive" onerror="this.src='assets/img/Cars/Missing_Car.webp';">
                     <h3><a href="#"><?php echo htmlspecialchars($car['Name']); ?></a></h3>
                 </div>
+                <hr>
+                <div class="thumbnail product-box text-center">
+                    <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if (backgroundCheck($brand['Brand'])) echo 'style="background-color: black;"'; ?>>
+                    <?php if ($brand['Brand'] === 'Yangwang') {
+                        echo '<p>' . htmlspecialchars("By Yangwang Auto - https://www.yangwangauto.com/, Public Domain, https://en.wikipedia.org/wiki/Special:Redirect/page/74988414") . '</p>';
+                    }
+                    ?>
+                    <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
+                    <h4>Founded: <?php echo htmlspecialchars($brand['Founded']); ?>, <?php echo htmlspecialchars($brand['Country']); ?></h4>
+                </div>
             </div>
             <div class="col-md-5 col-sm-6">
                 <div class="thumbnail product-box text-left car-info-box">
@@ -125,9 +135,12 @@ foreach ($data as $dupe) {
                     <p class="text-center"><a href="cart_add.php?id=<?php echo urlencode($car['Id']); ?>" class="btn btn-success" role="button">Add To Cart</a></p>
                 </div>
                 <div class="similar-products-grid">
+                    <?php if ($cars) {
+                        echo "<h3 class='text-center'><strong>Similar Products:</strong></h3>";
+                        }
+                    ?>
                     <?php foreach($cars as $dupe): ?>
                         <div class="thumbnail product-box col-md-6 col-sm-6 text-center">
-                            <p><strong>Similar Product:</strong></p>
                             <p>Product ID: <strong><?php echo htmlspecialchars($dupe['Id']); ?></strong></p>
                             <p>Product Name: <strong><?php echo htmlspecialchars($dupe['Name']); ?></strong></p>
                             <p>Price: <strong>$<?php echo number_format($dupe['Price']); ?></strong></p>
@@ -136,16 +149,6 @@ foreach ($data as $dupe) {
                         </div>
                     <?php endforeach; ?>
                 </div>
-            </div>
-            </div>
-            <div class="thumbnail product-box col-md-5 col-sm-6 text-center">
-                <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if (backgroundCheck($brand['Brand'])) echo 'style="background-color: black;"'; ?>>
-                <?php if ($brand['Brand'] === 'Yangwang') {
-                    echo '<p>' . htmlspecialchars("By Yangwang Auto - https://www.yangwangauto.com/, Public Domain, https://en.wikipedia.org/wiki/Special:Redirect/page/74988414") . '</p>';
-                }
-                ?>
-                <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
-                <h4>Founded: <?php echo htmlspecialchars($brand['Founded']); ?>, <?php echo htmlspecialchars($brand['Country']); ?></h4>
             </div>
         </div>
         <!-- /.row -->

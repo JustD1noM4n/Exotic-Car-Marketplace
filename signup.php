@@ -8,7 +8,7 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Create Account</title>
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <!-- Fontawesome core CSS -->
@@ -177,24 +177,81 @@ session_start();
         <!-- /.container-fluid -->
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
-    <form id="tracking-form" action="order_track.php" method="POST">
-        <h2><strong>Login to Your Account</strong></h2>
+    <form id="tracking-form" action="account_creation.php" method="POST">
+        <h2><strong>Create an account:</strong></h2>
         <!-- Tracking Information Section -->
         <div class="checkout-row">
             <div class="checkout-field">
-                <label for="order-id">Email:</label>
-                <input id="order-id" type="email" name="email" style="width: 25%;" required>
+                <label for="given">Given Name(s):</label>
+                <input id="given" type="given" name="given" style="width: 75%;" required>
+            </div>
+            <div class="checkout-field">
+                <label for="last">Last Name:</label>
+                <input id="last" type="last" name="last" style="width: 50%;" required>
             </div>
         </div>
         <div class="checkout-row">
             <div class="checkout-field">
-                <label for="password">Password:</label>
-                <input id="password" type="password" name="password" style="width: 25%;" required>
+                <label for="email">Email:</label>
+                <input id="email" type="email" name="email" style="width: 50%;" required>
+            </div>
+            <div class="checkout-field">
+                <label for="phone">Phone:</label>
+                <input id="phone" type="phone" name="phone" style="width: 50%;" required>
             </div>
         </div>
-        <button href="account-verification.php?" class="btn btn-primary">Login</button>
-        <br>
-        <label for="signup-link">Don't have an account? <a href="signup.php" class="btn btn-primary">Sign up here</a></label>
+        <div class="checkout-row">
+            <div class="checkout-field">
+                <label for="username">Username:</label>
+                <input id="username" type="username" name="username" style="width: 50%;">
+            </div>
+            <div class="checkout-field">
+                <label for="password">Password:</label>
+                <input id="password" type="password" name="password" style="width: 50%;" required>
+            </div>
+        </div>
+        <div class="checkout-row">
+            <div class="checkout-field">
+                <label for="address">Address:</label>
+                <input id="address" type="text" name="address" style="width: 100%" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            </div>
+            <div class="checkout-field">
+                <label for="address2">Address 2 (Optional):</label>
+                <input id="address2" type="text" name="address2" style="width: 75%" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            </div>
+        </div>
+        <div class="checkout-row">
+            <div class="checkout-field">
+                <label for="city">City/Suburb:</label>
+                <input id="city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            </div>
+            <div class="checkout-field">
+                <label for="country">Country:</label>
+                <select id="country" name="country">
+                    <option value="" disabled <?php echo empty($billing['country']) ? 'selected' : ''; ?>>Choose...</option>
+                    <option value="AU" <?php echo ($billing['country'] ?? '') === 'AU' ? 'selected' : ''; ?>>Australia</option>
+                </select>
+            </div>
+            <div class="checkout-field">
+                <label for="state">State:</label>
+                <select id="state" name="state">
+                    <option value="" disabled <?php echo empty($billing['state']) ? 'selected' : ''; ?>>Choose...</option>
+                    <option value="ACT" <?php echo ($billing['state'] ?? '') === 'ACT' ? 'selected' : ''; ?>>ACT</option>
+                    <option value="NSW" <?php echo ($billing['state'] ?? '') === 'NSW' ? 'selected' : ''; ?>>NSW</option>
+                    <option value="NT" <?php echo ($billing['state'] ?? '') === 'NT' ? 'selected' : ''; ?>>NT</option>
+                    <option value="QLD" <?php echo ($billing['state'] ?? '') === 'QLD' ? 'selected' : ''; ?>>QLD</option>
+                    <option value="SA" <?php echo ($billing['state'] ?? '') === 'SA' ? 'selected' : ''; ?>>SA</option>
+                    <option value="TAS" <?php echo ($billing['state'] ?? '') === 'TAS' ? 'selected' : ''; ?>>TAS</option>
+                    <option value="WA" <?php echo ($billing['state'] ?? '') === 'WA' ? 'selected' : ''; ?>>WA</option>
+                    <option value="VIC" <?php echo ($billing['state'] ?? '') === 'VIC' ? 'selected' : ''; ?>>VIC</option>
+                </select>
+            </div>
+            <div class="checkout-field">
+                <label for="zip">Zip:</label>
+                <input id="zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
     </form>
     </div>
     <!--Footer -->

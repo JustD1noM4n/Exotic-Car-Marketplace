@@ -1,7 +1,7 @@
 <?php
 session_start();
-
 require_once 'config.php';
+$uname = $_SESSION['uname'];
 
 $paymentStatus = $_GET['payment'] ?? '';
 
@@ -182,18 +182,9 @@ $paymentStatus = $_GET['payment'] ?? '';
         <!-- /.container-fluid -->
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
-    <form id="tracking-form" action="order_track.php" method="POST">
-        <h2><strong>Track Your Order:</strong></h2>
-        <!-- Tracking Information Section -->
-        <div class="checkout-row">
-            <div class="checkout-field">
-                <label for="order-id">Enter your Order ID below:</label>
-                <input id="order-id" type="text" name="order_id" placeholder="Enter your order ID" value="<?php echo htmlspecialchars($txn_id ?? '', ENT_QUOTES, 'UTF-8'); ?>" style="width: 12.5%;" required>
-            </div>
-        </div>
-        <button type="submit" class="btn btn-primary">Track Order</button>
-    </form>
-    </div>
+    <h2><strong>My account</strong></h2>
+    <?php echo "<h3><strong>Hi " . htmlspecialchars($uname) . "!</strong></h3>"?> 
+</div>
     <!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">

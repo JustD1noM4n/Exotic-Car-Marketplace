@@ -182,11 +182,14 @@ session_start();
         <?php if (isset($_GET['error'])): ?>
             <p class="text-danger" role="alert">Invalid email or password.</p>
         <?php endif; ?>
+        <?php if (isset($_GET['value'])): ?>
+            <p class="text-danger" role="alert">Sign in to your account</p>
+        <?php endif; ?>
         <!-- Tracking Information Section -->
         <div class="checkout-row">
             <div class="checkout-field">
-                <label for="order-id">Email:</label>
-                <input id="order-id" type="email" name="email" style="width: 25%;" required>
+                <label for="uname">Email/username:</label>
+                <input id="uname" type="uname" name="uname" style="width: 25%;" required>
             </div>
         </div>
         <div class="checkout-row">
