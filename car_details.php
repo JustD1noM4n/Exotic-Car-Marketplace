@@ -19,7 +19,7 @@ $car['Description'] = (string) $id;
 $stmt = $db->prepare("SELECT * FROM `Brands` WHERE `Brand` = ?");
 $stmt->execute([$car['Brand']]);
 $brand = $stmt->fetch(PDO::FETCH_ASSOC);
-$brand['Picture'] = sanitizeFilename($brand['Brand']) . ($brand['Brand'] !== 'Ducati' ? '.webp' : '.svg');
+$brand['Picture'] = sanitizeFilename($brand['Brand']) . ($brand['Brand'] === 'Yangwang' ? '.png' : ($brand['Brand'] === 'Ducati' ? '.svg' : '.webp'));
 
 $stmt = $db->prepare("SELECT * FROM `Data` WHERE `Brand` LIKE ? AND `Model` LIKE ? AND `Year` LIKE ? AND `Id` NOT LIKE ?");
     $kbrand = "%$car[Brand]%";
@@ -140,6 +140,10 @@ foreach ($data as $dupe) {
             </div>
             <div class="thumbnail product-box col-md-5 col-sm-6 text-center">
                 <img src="assets/img/Brand/<?php echo $brand['Picture']; ?>" alt="Brand Image" class="img-responsive" <?php if (backgroundCheck($brand['Brand'])) echo 'style="background-color: black;"'; ?>>
+                <?php if ($brand['Brand'] === 'Yangwang') {
+                    echo '<p>' . htmlspecialchars("By Yangwang Auto - https://www.yangwangauto.com/, Public Domain, https://en.wikipedia.org/wiki/Special:Redirect/page/74988414") . '</p>';
+                }
+                ?>
                 <h3><a href="#"><?php echo htmlspecialchars($brand['Full Name']); ?></a></h3>
                 <h4>Founded: <?php echo htmlspecialchars($brand['Founded']); ?>, <?php echo htmlspecialchars($brand['Country']); ?></h4>
             </div>
