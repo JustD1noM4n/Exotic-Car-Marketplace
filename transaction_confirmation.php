@@ -51,8 +51,11 @@ $paymentStatus = $_GET['payment'] ?? '';
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="order_track.php">Track Order</a></li>
-                    <li><a href="login.php">Login/Signup</a></li>
+                    <?php if (!empty($_SESSION['id'])): ?>
+                        <li><a href="order_track.php">Track Order</a></li>
+                    <?php else: ?>
+                        <li><a href="login.php?value=2">Track Order</a></li>
+                    <?php endif; ?>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
                         <ul class="dropdown-menu">
@@ -68,8 +71,13 @@ $paymentStatus = $_GET['payment'] ?? '';
                         </ul>
                     </li>
                     <li><a href="cart.php">Cart</a></li>
+                    <?php if (!empty($_SESSION['id'])): ?>
+                        <li><a href="account.php">My Account</a></li>
+                    <?php else: ?>
+                        <li><a href="login.php">Login/Signup</a></li>
+                    <?php endif; ?>
                 </ul>
-                <form action="index.php" method="GET" class="navbar-form navbar-right" role="search">
+                <form method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>

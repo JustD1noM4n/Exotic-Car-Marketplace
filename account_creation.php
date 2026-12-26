@@ -19,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $pwd === '' || $gname === '' || $ln
 }
 $stmt = $db->prepare("INSERT INTO `Users` (`Id`, `Given Names`, `Last Name`, `Address`, `Email`, `Username`, `Password`, `Phone`, `Admin`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)");
 $stmt->execute([$id, $gname, $lname, $address, $email, $uname, $pwd, $phone]);
-$creation = $stmt->fetch(PDO::FETCH_ASSOC);
 
 header('Location: login.php?value=1');
 exit;

@@ -8,8 +8,6 @@ if (!$user) {
     header('Location: login.php');
 }
 $uname = $user['Username'];
-
-
 ?>
 
 
@@ -159,8 +157,11 @@ $uname = $user['Username'];
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="order_track.php">Track Order</a></li>
-                    <li><a href="login.php">Login/Signup</a></li>
+                    <?php if (!empty($_SESSION['id'])): ?>
+                        <li><a href="order_track.php">Track Order</a></li>
+                    <?php else: ?>
+                        <li><a href="login.php?value=2">Track Order</a></li>
+                    <?php endif; ?>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">24x7 Support <b class="caret"></b></a>
                         <ul class="dropdown-menu">
@@ -176,8 +177,13 @@ $uname = $user['Username'];
                         </ul>
                     </li>
                     <li><a href="cart.php">Cart</a></li>
+                    <?php if (!empty($_SESSION['id'])): ?>
+                        <li><a href="account.php">My Account</a></li>
+                    <?php else: ?>
+                        <li><a href="login.php">Login/Signup</a></li>
+                    <?php endif; ?>
                 </ul>
-                <form action="index.php" method="GET" class="navbar-form navbar-right" role="search">
+                <form method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>
@@ -188,7 +194,10 @@ $uname = $user['Username'];
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
     <h2><strong>My account</strong></h2>
-    <?php echo "<h3><strong>Hi " . htmlspecialchars($uname) . "!</strong></h3>"?> 
+    <?php echo "<h3><strong>Hi " . htmlspecialchars($uname) . "!</strong></h3>"?>
+    <a href="logout.php" class="btn btn-primary">Log Out</a>
+    <a href="account_deletion.php" class="btn btn-primary">Delete Account</a>
+
 </div>
     <!--Footer -->
     <div class="col-md-12 footer-box">
