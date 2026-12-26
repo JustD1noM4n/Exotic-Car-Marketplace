@@ -16,10 +16,7 @@ $verification = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if ($verification !== false) {
     session_regenerate_id(true);
-    $_SESSION['email'] = $verification['Email'];
-    $_SESSION['address'] = $verification['Address'];
-    $_SESSION['phone'] = $verification['Phone'];
-    $_SESSION['uname'] = $verification['Username'];
+    $_SESSION['id'] = $verification['Id'];
     header('Location: account.php');
     exit;
 }

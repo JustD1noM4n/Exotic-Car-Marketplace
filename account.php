@@ -1,9 +1,14 @@
 <?php
 session_start();
-require_once 'config.php';
-$uname = $_SESSION['uname'];
+require_once 'db.php';
+$stmt = $db->prepare("SELECT * FROM `Users` WHERE `Id` = ?");
+$stmt->execute([$_SESSION['id']]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$user) {
+    header('Location: login.php');
+}
+$uname = $user['Username'];
 
-$paymentStatus = $_GET['payment'] ?? '';
 
 ?>
 

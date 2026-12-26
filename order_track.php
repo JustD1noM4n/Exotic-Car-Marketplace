@@ -1,23 +1,5 @@
 <?php
 session_start();
-
-require_once 'config.php';
-
-if (!empty($_GET['txn_id'])) {
-    $txn_id = $_GET['txn_id'];
-    // Fetch order details based on the transaction ID
-//     $stmt = $conn->prepare("SELECT * FROM orders WHERE txn_id = ?");
-//     $stmt->bind_param("s", $txn_id);
-//     $stmt->execute();
-//     $result = $stmt->get_result();
-//     $orderDetails = $result->fetch_assoc();
-//     $stmt->close();
-// } else {
-//     $orderDetails = null;
-}
-
-$paymentStatus = $_GET['payment'] ?? '';
-
 ?>
 
 
@@ -195,18 +177,18 @@ $paymentStatus = $_GET['payment'] ?? '';
         <!-- /.container-fluid -->
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
-    <form id="tracking-form" action="order_track.php" method="POST">
+    <form id="tracking-form" action="order_details.php" method="GET">
         <h2><strong>Track Your Order:</strong></h2>
         <!-- Tracking Information Section -->
         <div class="checkout-row">
             <div class="checkout-field">
-                <label for="order-id">Enter your Order ID below:</label>
-                <input id="order-id" type="text" name="order_id" placeholder="Enter your order ID" value="<?php echo htmlspecialchars($txn_id ?? '', ENT_QUOTES, 'UTF-8'); ?>" style="width: 12.5%;" required>
+                <label for="txn_id">Enter your Order ID below:</label>
+                <input id="txn_id" type="text" name="txn_id" placeholder="Enter your order ID" value="<?php echo htmlspecialchars($txn_id ?? '', ENT_QUOTES, 'UTF-8'); ?>" style="width: 12.5%;" required>
             </div>
         </div>
         <button type="submit" class="btn btn-primary">Track Order</button>
     </form>
-    </div>
+</div>
     <!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">
