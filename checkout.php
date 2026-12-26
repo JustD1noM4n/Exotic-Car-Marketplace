@@ -1,7 +1,36 @@
 <?php
 session_start();
-
+require_once 'db.php';
 require_once 'config.php';
+
+$stmt = $db->prepare("SELECT * FROM `Users` WHERE `Id` = ?");
+$stmt->execute([$_SESSION['id']]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($user != null) {
+    $addressParts = explode(',', (string) ($user['Address'] ?? ''), 6);
+    if (count($addressParts) === 5) {
+        array_splice($addressParts, 1, 0, '');
+    }
+    $address = trim($addressParts[0] ?? '');
+    $address2 = trim($addressParts[1] ?? '');
+    $city = trim($addressParts[2] ?? '');
+    $country = trim($addressParts[3] ?? '');
+    $state = trim($addressParts[4] ?? '');
+    $zip = trim($addressParts[5] ?? '');
+    $billing = [
+        'firstname' => $user['Given Names'],
+        'lastname' => $user['Last Name'],
+        'email' => $user['Email'],
+        'username' => $user['Username'],
+        'address' => $address,
+        'address2' => $address2,
+        'city' => $city,
+        'country' => $country,
+        'state' => $state,
+        'zip' => $zip
+    ];
+    $_SESSION['billing'] = $billing;
+}
 
 $billing = $_SESSION['billing'] ?? [];
 $sameAddress = $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['same-address']);
@@ -39,7 +68,6 @@ $cartData = [
     }, $_SESSION['cart'] ?? []),
     'total' => number_format($cartTotal, 2, '.', ''),
 ];
-
 $paymentStatus = $_GET['payment'] ?? '';
 
 ?>
@@ -217,7 +245,7 @@ $paymentStatus = $_GET['payment'] ?? '';
                         <li><a href="login.php">Login/Signup</a></li>
                     <?php endif; ?>
                 </ul>
-                <form method="GET" class="navbar-form navbar-right" role="search">
+                <form action="index.php" method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>

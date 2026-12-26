@@ -183,7 +183,7 @@ $uname = $user['Username'];
                         <li><a href="login.php">Login/Signup</a></li>
                     <?php endif; ?>
                 </ul>
-                <form method="GET" class="navbar-form navbar-right" role="search">
+                <form action="index.php" method="GET" class="navbar-form navbar-right" role="search">
                     <input type="text" name="search" placeholder="Enter Keyword Here ..." class="form-control">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>
