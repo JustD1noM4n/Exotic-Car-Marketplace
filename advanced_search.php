@@ -73,6 +73,117 @@ foreach ($data as $car) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style>
+        .cart-container {
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .cart-header, .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-item img {
+            max-width: 100px;
+        }
+        .cart-item p {
+            margin: 0;
+        }
+        .cart-item .description {
+            flex: 2;
+            padding: 0 10px;
+        }
+        .cart-item .price, .cart-item .qty, .cart-item .total {
+            flex: 1;
+            text-align: center;
+        }
+        .cart-item .qty input {
+            width: 50px;
+            text-align: center;
+        }
+        .update-btn, .remove-btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .checkout-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .checkout-field {
+            flex: 1;
+        }
+        .checkout-field label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .checkout-field input,
+        .checkout-field select {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 34px;
+        }
+        .checkout-field--wide {
+            flex: 2;
+        }
+        .payment-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-icons form {
+            margin: 0;
+            flex: 0 0 150px;
+            width: 150px;
+            display: flex;
+        }
+        .payment-button {
+            display: block;
+            width: 150px;
+            height: 70px;
+            padding: 8px;
+            background: white;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .payment-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .payment-icons #gpay {
+            flex: 0 0 150px;
+            width: 150px;
+        }
+        @media (max-width: 600px) {
+            .checkout-row {
+                display: block;
+                margin-bottom: 0;
+            }
+            .checkout-field {
+                margin-bottom: 15px;
+            }
+            .payment-icons {
+                justify-content: center;
+            }
+        }
+    </style>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
@@ -148,49 +259,49 @@ foreach ($data as $car) {
             <hr>
         </div>
         <!-- /.div -->
-        <form id="tracking-form" action="account_creation.php" method="POST">
+        <form id="advanced-search" action="results.php" method="GET">
         <!-- Tracking Information Section -->
             <div class="checkout-row">
                 <div class="checkout-field">
-                    <label for="given">Brand:</label>
-                    <input id="given" type="given" name="given" style="width: 75%;" required>
+                    <label for="brand">Brand:</label>
+                    <input id="brand" type="text" name="brand" style="width: 75%;">
                 </div>
                 <div class="checkout-field">
-                    <label for="last">Model:</label>
-                    <input id="last" type="last" name="last" style="width: 50%;" required>
+                    <label for="model">Model:</label>
+                    <input id="model" type="text" name="model" style="width: 50%;">
                 </div>
             </div>
             <div class="checkout-row">
                 <div class="checkout-field">
-                    <label for="email">Year:</label>
-                    <input id="email" type="email" name="email" style="width: 50%;" required>
+                    <label for="year">Year:</label>
+                    <input id="year" type="text" name="year" style="width: 50%;">
                 </div>
-                <div class="checkout-field">
+                <!-- <div class="checkout-field">
                     <label for="phone">Decade:</label>
                     <input id="phone" type="phone" name="phone" style="width: 50%;">
+                </div> -->
+            </div>
+            <div class="checkout-row">
+                <div class="checkout-field">
+                    <label for="class">Class:</label>
+                    <input id="class" type="text" name="class" style="width: 50%;">
+                </div>
+                <div class="checkout-field">
+                    <label for="country">Country:</label>
+                    <input id="country" type="text" name="country" style="width: 50%;">
                 </div>
             </div>
             <div class="checkout-row">
                 <div class="checkout-field">
-                    <label for="username">Class:</label>
-                    <input id="username" type="username" name="username" style="width: 50%;">
+                    <label for="v-type">Vehicle Type:</label>
+                    <input id="v-type" type="text" name="v-type" style="width: 100%" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
-                <div class="checkout-field">
-                    <label for="password">Country:</label>
-                    <input id="password" type="password" name="password" style="width: 50%;" required>
-                </div>
-            </div>
-            <div class="checkout-row">
-                <div class="checkout-field">
-                    <label for="address">Vehicle Type:</label>
-                    <input id="address" type="text" name="address" style="width: 100%" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                </div>
-                <div class="checkout-field">
+                <!-- <div class="checkout-field">
                     <label for="address2">Address 2 (Optional):</label>
                     <input id="address2" type="text" name="address2" style="width: 75%" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                </div>
+                </div> -->
             </div>
-            <div class="checkout-row">
+            <!-- <div class="checkout-row">
                 <div class="checkout-field">
                     <label for="city">City/Suburb:</label>
                     <input id="city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
@@ -220,7 +331,7 @@ foreach ($data as $car) {
                     <label for="zip">Zip:</label>
                     <input id="zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
-            </div>
+            </div> -->
             <button type="submit" class="btn btn-primary">Search</button>
         </form>
     </div>
