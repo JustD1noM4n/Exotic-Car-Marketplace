@@ -7,7 +7,7 @@ if (!empty($_GET['txn_id'])) {
     $stmt = $db->prepare("SELECT * FROM `Orders` WHERE `txn_id` = ?");
     $stmt->execute([$txn_id]);
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    if (($result != null) and ($result['id'] === $_SESSION['id'])) {
+    if (($result != null) and ($result['uid'] === $_SESSION['id'])) {
         if ($result['currency'] === 'AUD') {
             $sign = '$';
         } else {

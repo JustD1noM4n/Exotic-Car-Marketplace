@@ -1,18 +1,51 @@
 <?php
 session_start();
-// Include configuration file	
+// Include configuration and db file
+require_once 'db.php';
 include 'config.php';
-
-
 // If transaction data is available in the URL 
 if(!empty($_GET['tx']) && !empty($_GET['amt']) && !empty($_GET['cc']) && !empty($_GET['st'])){ 
-		// Get transaction information from URL
-		$txn_id = $_GET['tx']; 
-		$payment_gross = $_GET['amt']; 
-		$currency_code = $_GET['cc']; 
-		$payment_status = $_GET['st']; 
+	// Get transaction information from URL
+	$txn_id = $_GET['tx']; 
+	$payment_gross = $_GET['amt']; 
+	$currency_code = $_GET['cc']; 
+	$payment_status = $_GET['st'];
+    $cart = '';
+    
+                <?php foreach ($_SESSION['cart'] as $item) {
+                    $product_name = $item['name'] ?? '';
+                    $product_price = number_format(($item['price'] ?? 0), 2);
+                    $product_quantity = $item['qty'] ?? 1;
+                    echo '<li>' . htmlspecialchars($product_quantity) . ' x ' . htmlspecialchars($product_name) . ': $' . htmlspecialchars($product_price) . '</li>';
+                } ?>
+                </ul>
+				<?php $_SESSION['cart'] = []; ?>
+    foreach ($_SESSION['cart'] as $product) {
+        $cart .= $product['qty'] . ' x ' . $product['name']
+    }
+    
+    // Add order to database
+    $stmt = $db->prepare("INSERT INTO `Orders` (`txn_id`, `price`, `currency`, `payment`, `status`, `cart`, `uid`) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([$txn_id, $payment_gross, $currency_code, $payment_status, 'In factory', $cart, $_SESSION['id']]);
+    
+$stmt = $db->query("SELECT * FROM `Users` ORDER BY `Id` DESC LIMIT 1");
+$lastid = $stmt->fetch(PDO::FETCH_ASSOC);
+$id = $lastid["Id"] + 1;
+$gname = (string) ($_POST['given']);
+$lname = (string) ($_POST['last']);
+$address = (string) ($_POST['address']) . ', ' . (string) ($_POST['address2']) . ', ' . (string) ($_POST['city']) . ', ' . (string) ($_POST['country']) . ', ' . (string) ($_POST['state']) . ', ' . (string) ($_POST['zip']);
+$email = (string) ($_POST['email']);
+$uname = (string) ($_POST['username']);
+$pwd = (string) ($_POST['password']);
+$phone = (string) ($_POST['phone']);
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $pwd === '' || $gname === '' || $lname === '') {
+    header('Location: signup.php?error=1');
+    exit;
 }
-$paymentStatus = $_GET['payment'] ?? '';
+$stmt = $db->prepare("INSERT INTO `Users` (`Id`, `Given Names`, `Last Name`, `Address`, `Email`, `Username`, `Password`, `Phone`, `Admin`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)");
+$stmt->execute([$id, $gname, $lname, $address, $email, $uname, $pwd, $phone]);
+}
 ?>
 
 <!DOCTYPE html>
