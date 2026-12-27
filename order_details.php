@@ -8,12 +8,13 @@ if (!empty($_GET['txn_id'])) {
     $stmt->execute([$txn_id]);
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
     if (($result != null) and ($result['uid'] === $_SESSION['id'])) {
-        if ($result['currency'] === 'AUD') {
+        $currency = strtoupper($result['currency']);
+        if ($currency === 'AUD') {
             $sign = '$';
         } else {
             $sign = '€';
         }
-	    $price = $sign . (string) $result['price'] . ' ' . (string) $result['currency'];
+	    $price = $sign . (string) $result['price'] . ' ' . $currency;
     	$payment = $result['payment'];
         $status = $result['status'];
         $cart = $result['cart'];
@@ -21,7 +22,6 @@ if (!empty($_GET['txn_id'])) {
     } else {
         $orderDetails = 0;
     }
-    
 } else {
     header('Location: order_track.php');
 }
