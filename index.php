@@ -5,7 +5,6 @@ require_once 'functions.php';
 
 $search = $_GET['search'] ?? '';
 $order = $_GET['order'] ?? '';
-
 if ($search === '' and $order === '') {
     $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
     $header = "Featured Models";
@@ -52,22 +51,18 @@ if ($search === '' and $order === '') {
     $stmt->execute([$keyword, $keyword]);
     $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
 }
-
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $cars = [];
 $carIndexes = [];
-
 foreach ($data as $car) {
     $car['carName'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
-
     if (isset($carIndexes[$car['carName']])) {
         $carIndex = $carIndexes[$car['carName']];
         $cars[$carIndex]['Value'][] = $car['Value'];
         $cars[$carIndex]['Id'][] = $car['Id'];
         continue;
     }
-
     $car['Value'] = [$car['Value']];
     $car['Id'] = [$car['Id']];
     $carIndexes[$car['carName']] = count($cars);
@@ -111,6 +106,7 @@ foreach ($data as $car) {
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
+                    <li><a href="advanced_search.php">Advanced Search</a></li>
                     <?php if (!empty($_SESSION['id'])): ?>
                         <li><a href="order_track.php">Track Order</a></li>
                     <?php else: ?>
