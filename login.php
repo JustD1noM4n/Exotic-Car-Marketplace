@@ -153,6 +153,7 @@ if (!empty($_SESSION['id'])) {
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
+                    <li><a href="advanced_search.php">Advanced Search</a></li>
                     <?php if (!empty($_SESSION['id'])): ?>
                         <li><a href="order_track.php">Track Order</a></li>
                     <?php else: ?>

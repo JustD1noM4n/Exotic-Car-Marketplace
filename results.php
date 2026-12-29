@@ -21,15 +21,51 @@ switch ($order) {
     default:
         $orderBy = 'Brand, Model, Year';
 }
-$stmt = $db->prepare("SELECT * FROM `Data` JOIN `BRANDS` ON `DATA`.`BRAND` = `BRANDS`.`BRAND` WHERE `DATA`.`BRAND` LIKE ? AND `MODEL` LIKE ? AND `YEAR` LIKE ? AND `CLASS` LIKE ? AND `COUNTRY` LIKE ? AND `Vehicle Type` LIKE ? ORDER BY $orderBy");
-$brand = (string) $_GET['brand'];
-$model = (string) $_GET['model'];
-$year = (string) $_GET['year'];
-$class = (string) $_GET['class'];
-$country = (string) $_GET['country'];
-$vtype = (string) $_GET['v-type'];
-$search = http_build_query(['brand' => $brand, 'model' => $model, 'year' => $year, 'class' => $class, 'country' => $country, 'v-type' => $vtype]);
-$stmt->execute(["%$brand%", "%$model%", "%$year%", "%$class%", "%$country%", "%$vtype%"]);
+$brand = (string) ($_GET['brand'] ?? '');
+$model = (string) ($_GET['model'] ?? '');
+$year = (string) ($_GET['year'] ?? '');
+$decade = (string) ($_GET['decade'] ?? '');
+$class = (string) ($_GET['class'] ?? '');
+$country = (string) ($_GET['country'] ?? '');
+$vtype = (string) ($_GET['v-type'] ?? '');
+$min = trim((string) ($_GET['min'] ?? ''));
+$max = trim((string) ($_GET['max'] ?? ''));
+$game = (string) ($_GET['game'] ?? '');
+if (!empty($year) && !empty($decade)) {
+    header('Location: advanced_search.php?error=1');
+    exit;
+}
+$search = http_build_query(['brand' => $brand, 'model' => $model, 'year' => $year, 'decade' => $decade, 'class' => $class, 'country' => $country, 'v-type' => $vtype, 'min' => $min, 'max' => $max]);
+$sql = "SELECT *, CAST(CAST(`Year` AS INTEGER) / 10 AS INTEGER) AS `Decade`, SUBSTR(`Id`, 1, 3) AS `Game` FROM `Data` JOIN `BRANDS` ON `DATA`.`BRAND` = `BRANDS`.`BRAND` WHERE `DATA`.`BRAND` LIKE ? AND `MODEL` LIKE ?";
+$params = ["%$brand%", "%$model%"];
+if ($year !== '') {
+    $sql .= " AND `YEAR` = ?";
+    $params[] = $year;
+} elseif ($decade !== '') {
+    $sql .= " AND `Decade` = ?";
+    $params[] = $decade;
+}
+$sql .= " AND `COUNTRY` LIKE ? AND `Vehicle Type` LIKE ?";
+$params = array_merge($params, ["%$country%", "%$vtype%"]);
+if ($min !== '') {
+    $sql .= " AND `VALUE` >= ?";
+    $params[] = $min;
+}
+if ($max !== '') {
+    $sql .= " AND `VALUE` <= ?";
+    $params[] = $max;
+}
+if ($class !== '') {
+    $sql .= " AND `CLASS` = ?";
+    $params[] = $class;
+}
+if ($game !== '') {
+    $sql .= " AND `Game` = ?";
+    $params[] = $class;
+}
+$sql .= " ORDER BY $orderBy";
+$stmt = $db->prepare($sql);
+$stmt->execute($params);
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $cars = [];
@@ -125,7 +161,7 @@ foreach ($data as $car) {
         <div class="row">    
             <div class="col-md-9">
                 <div>
-                    <h2 class="active">Search results for:</h2>
+                    <h2 class="active">Products matching filters:</h2>
                     <hr>
                 </div>
                 <!-- /.div -->
@@ -150,6 +186,9 @@ foreach ($data as $car) {
                     </div>
                 </div>
                 <!-- /.row -->
+                <?php if (count($cars) === 0): ?>
+                    <h3>No results found.</h3>
+                <?php endif; ?>
                 <?php $counter = 0; ?>
                 <?php foreach ($cars as $car): ?>
                     <?php if ($counter % 3 === 0): ?>

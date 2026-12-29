@@ -3,71 +3,11 @@ session_start();
 require_once 'db.php';
 require_once 'functions.php';
 
-$search = $_GET['search'] ?? '';
-$order = $_GET['order'] ?? '';
-if ($search === '' and $order === '') {
-    $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY Brand, Model, Year");
-    $header = "Featured Models";
-} else if ($search === '' and $order !== '') {
-    $orderBy = '';
-    switch ($order) {
-        case 'price_low':
-            $orderBy = 'Value ASC';
-            break;
-        case 'price_high':
-            $orderBy = 'Value DESC';
-            break;
-        case 'name':
-            $orderBy = 'Brand, Model, Year';
-            break;
-        case 'date':
-            $orderBy = 'Year DESC';
-            break;
-        default:
-            $orderBy = 'Brand, Model, Year';
-    }
-    $stmt = $db->query("SELECT * FROM `Data` WHERE `VALUE` > 3000000 ORDER BY $orderBy");
-    $header = "Featured Models";
-} else {
-    $orderBy = '';
-    switch ($order) {
-        case 'price_low':
-            $orderBy = 'Value ASC';
-            break;
-        case 'price_high':
-            $orderBy = 'Value DESC';
-            break;
-        case 'name':
-            $orderBy = 'Brand, Model, Year';
-            break;
-        case 'date':
-            $orderBy = 'Year DESC';
-            break;
-        default:
-            $orderBy = 'Brand, Model, Year';
-    }
-    $stmt = $db->prepare("SELECT * FROM `Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ? ORDER BY $orderBy");
-    $keyword = "%$search%";
-    $stmt->execute([$keyword, $keyword]);
-    $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
-}
-$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$stmt = $db->query("SELECT DISTINCT CAST(CAST(`Year` AS INTEGER) / 10 AS INTEGER) AS `DECADE` FROM `DATA` ORDER BY `DECADE`;");
+$decades = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$cars = [];
-$carIndexes = [];
-foreach ($data as $car) {
-    $car['carName'] = $car['Year'] . ' ' . $car['Brand'] . ' ' . $car['Model'];
-    if (isset($carIndexes[$car['carName']])) {
-        $carIndex = $carIndexes[$car['carName']];
-        $cars[$carIndex]['Value'][] = $car['Value'];
-        $cars[$carIndex]['Id'][] = $car['Id'];
-        continue;
-    }
-    $car['Value'] = [$car['Value']];
-    $car['Id'] = [$car['Id']];
-    $carIndexes[$car['carName']] = count($cars);
-    $cars[] = $car;
-}
+$stmt = $db->query("SELECT DISTINCT `COUNTRY` FROM `BRANDS` ORDER BY `COUNTRY`");
+$countries = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -258,85 +198,125 @@ foreach ($data as $car) {
             <h2 class="active">Advanced Search Options:</h2>
             <hr>
         </div>
+        <?php if (isset($_GET['error'])) : ?>
+            <p class="text-danger" role="alert">Cannot have values for both decade and value.</p>
+        <?php endif; ?>
         <!-- /.div -->
         <form id="advanced-search" action="results.php" method="GET">
         <!-- Tracking Information Section -->
             <div class="checkout-row">
                 <div class="checkout-field">
                     <label for="brand">Brand:</label>
-                    <input id="brand" type="text" name="brand" style="width: 75%;">
+                    <input id="brand" type="text" name="brand">
                 </div>
                 <div class="checkout-field">
                     <label for="model">Model:</label>
-                    <input id="model" type="text" name="model" style="width: 50%;">
+                    <input id="model" type="text" name="model">
                 </div>
-            </div>
-            <div class="checkout-row">
                 <div class="checkout-field">
                     <label for="year">Year:</label>
-                    <input id="year" type="text" name="year" style="width: 50%;">
+                    <input id="year" type="text" name="year">
                 </div>
-                <!-- <div class="checkout-field">
-                    <label for="phone">Decade:</label>
-                    <input id="phone" type="phone" name="phone" style="width: 50%;">
-                </div> -->
             </div>
             <div class="checkout-row">
+                <div class="checkout-field">
+                    <label for="decade">Decade:</label>
+                    <select id="decade" name="decade">
+                        <option value="" selected>Choose...</option>
+                        <?php foreach ($decades as $decade): ?>
+                            <option value="<?= htmlspecialchars((string) $decade['DECADE'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $decade['DECADE'], ENT_QUOTES, 'UTF-8') ?>0's
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
                 <div class="checkout-field">
                     <label for="class">Class:</label>
-                    <input id="class" type="text" name="class" style="width: 50%;">
-                </div>
-                <div class="checkout-field">
-                    <label for="country">Country:</label>
-                    <input id="country" type="text" name="country" style="width: 50%;">
-                </div>
-            </div>
-            <div class="checkout-row">
-                <div class="checkout-field">
-                    <label for="v-type">Vehicle Type:</label>
-                    <input id="v-type" type="text" name="v-type" style="width: 100%" value="<?php echo htmlspecialchars($billing['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                </div>
-                <!-- <div class="checkout-field">
-                    <label for="address2">Address 2 (Optional):</label>
-                    <input id="address2" type="text" name="address2" style="width: 75%" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                </div> -->
-            </div>
-            <!-- <div class="checkout-row">
-                <div class="checkout-field">
-                    <label for="city">City/Suburb:</label>
-                    <input id="city" type="text" name="city" value="<?php echo htmlspecialchars($billing['city'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                    <select id="class" name="class">
+                        <option value="" selected>Choose...</option>
+                        <option value="F">F</option> 
+                        <option value="E">E</option>
+                        <option value="D4">D4</option>
+                        <option value="D3">D3</option>
+                        <option value="D2">D2</option>
+                        <option value="D1">D1</option>
+                        <option value="D">D</option>
+                        <option value="C4">C4</option>
+                        <option value="C3">C3</option>
+                        <option value="C2">C2</option>
+                        <option value="C1">C1</option>
+                        <option value="C">C</option>
+                        <option value="B4">B4</option>
+                        <option value="B3">B3</option>
+                        <option value="B2">B2</option>
+                        <option value="B1">B1</option>
+                        <option value="B">B</option>
+                        <option value="A4">A4</option>
+                        <option value="A3">A3</option>
+                        <option value="A2">A2</option>
+                        <option value="A1">A1</option>
+                        <option value="A">A</option>
+                        <option value="S4">S4</option>
+                        <option value="S3">S3</option>
+                        <option value="S2">S2</option>
+                        <option value="S1">S1</option>
+                        <option value="S">S</option>
+                        <option value="R3">R3</option>
+                        <option value="R2">R2</option>
+                        <option value="R1">R1</option>
+                        <option value="R">R</option>
+                        <option value="GTS">GTS</option>
+                        <option value="GT">GT</option>
+                        <option value="P1">P1</option>
+                        <option value="N.A.">N.A.</option>
+                    </select>
                 </div>
                 <div class="checkout-field">
                     <label for="country">Country:</label>
                     <select id="country" name="country">
-                        <option value="" disabled <?php echo empty($billing['country']) ? 'selected' : ''; ?>>Choose...</option>
-                        <option value="AU" <?php echo ($billing['country'] ?? '') === 'AU' ? 'selected' : ''; ?>>Australia</option>
+                        <option value="" selected>Choose...</option>
+                        <?php foreach ($countries as $country): ?>
+                            <option value="<?= htmlspecialchars((string) $country['Country'], ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $country['Country'], ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="checkout-field">
-                    <label for="state">State:</label>
-                    <select id="state" name="state">
-                        <option value="" disabled <?php echo empty($billing['state']) ? 'selected' : ''; ?>>Choose...</option>
-                        <option value="ACT" <?php echo ($billing['state'] ?? '') === 'ACT' ? 'selected' : ''; ?>>ACT</option>
-                        <option value="NSW" <?php echo ($billing['state'] ?? '') === 'NSW' ? 'selected' : ''; ?>>NSW</option>
-                        <option value="NT" <?php echo ($billing['state'] ?? '') === 'NT' ? 'selected' : ''; ?>>NT</option>
-                        <option value="QLD" <?php echo ($billing['state'] ?? '') === 'QLD' ? 'selected' : ''; ?>>QLD</option>
-                        <option value="SA" <?php echo ($billing['state'] ?? '') === 'SA' ? 'selected' : ''; ?>>SA</option>
-                        <option value="TAS" <?php echo ($billing['state'] ?? '') === 'TAS' ? 'selected' : ''; ?>>TAS</option>
-                        <option value="WA" <?php echo ($billing['state'] ?? '') === 'WA' ? 'selected' : ''; ?>>WA</option>
-                        <option value="VIC" <?php echo ($billing['state'] ?? '') === 'VIC' ? 'selected' : ''; ?>>VIC</option>
+                    <label for="v-type">Vehicle Type:</label>
+                    <select id="v-type" name="v-type">
+                        <option value="" selected>Choose...</option>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
                     </select>
                 </div>
                 <div class="checkout-field">
-                    <label for="zip">Zip:</label>
-                    <input id="zip" type="text" name="zip" value="<?php echo htmlspecialchars($billing['zip'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                    <label for="game">Game:</label>
+                    <select id="game" name="game">
+                        <option value="" selected>Choose...</option>
+                        <option value="FM1">Forza Motorsport (2005)</option>
+                        <option value="FM4">Forza Motorsport 4</option>
+                        <option value="FH3">Forza Horizon 3</option>
+                        <option value="FH5">Forza Horizon 5</option>
+                        <option value="FH6">Forza Horizon 6</option>
+                        <option value="AS8">Asphalt 8: Airborne</option>
+                        <option value="TST">Test</option>
+                    </select>
                 </div>
-            </div> -->
+            </div>
+            <div class="checkout-row">
+                <div class="checkout-field">
+                    <label for="min">Min Price:</label>
+                    $<input id="min" type="text" name="min" style="width: 50%" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                </div>
+                <div class="checkout-field">
+                    <label for="max">Max Price:</label>
+                    $<input id="max" type="text" name="max" style="width: 50%" value="<?php echo htmlspecialchars($billing['address2'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                </div>
+            </div>
             <button type="submit" class="btn btn-primary">Search</button>
         </form>
     </div>
     <!-- /.container -->
-     
     <!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">

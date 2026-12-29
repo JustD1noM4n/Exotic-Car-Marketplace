@@ -49,7 +49,7 @@ if ($search === '' and $order === '') {
     $stmt = $db->prepare("SELECT * FROM `Data` WHERE `BRAND` LIKE ? OR `MODEL` LIKE ? ORDER BY $orderBy");
     $keyword = "%$search%";
     $stmt->execute([$keyword, $keyword]);
-    $header = "Search Results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
+    $header = "Search results for: " . htmlspecialchars($search, ENT_QUOTES, 'UTF-8');
 }
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
