@@ -35,7 +35,7 @@ if (!empty($year) && !empty($decade)) {
     header('Location: advanced_search.php?error=1');
     exit;
 }
-$search = http_build_query(['brand' => $brand, 'model' => $model, 'year' => $year, 'decade' => $decade, 'class' => $class, 'country' => $country, 'v-type' => $vtype, 'min' => $min, 'max' => $max]);
+$search = http_build_query(['brand' => $brand, 'model' => $model, 'year' => $year, 'decade' => $decade, 'class' => $class, 'country' => $country, 'v-type' => $vtype, 'min' => $min, 'max' => $max, 'game' => $game]);
 $sql = "SELECT *, CAST(CAST(`Year` AS INTEGER) / 10 AS INTEGER) AS `Decade`, SUBSTR(`Id`, 1, 3) AS `Game` FROM `Data` JOIN `BRANDS` ON `DATA`.`BRAND` = `BRANDS`.`BRAND` WHERE `DATA`.`BRAND` LIKE ? AND `MODEL` LIKE ?";
 $params = ["%$brand%", "%$model%"];
 if ($year !== '') {
@@ -61,7 +61,7 @@ if ($class !== '') {
 }
 if ($game !== '') {
     $sql .= " AND `Game` = ?";
-    $params[] = $class;
+    $params[] = $game;
 }
 $sql .= " ORDER BY $orderBy";
 $stmt = $db->prepare($sql);
