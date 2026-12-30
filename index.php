@@ -2,6 +2,12 @@
 session_start();
 require_once 'db.php';
 require_once 'functions.php';
+if (isset($_SESSION['id'])) {
+    $stmt = $db->prepare("SELECT * FROM `Users` WHERE `Id` = ?");
+    $stmt->execute([$_SESSION['id']]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $uname = $user['Username'];
+}
 
 $search = $_GET['search'] ?? '';
 $order = $_GET['order'] ?? '';
@@ -143,10 +149,16 @@ foreach ($data as $car) {
         <!-- /.container-fluid -->
     </nav>
     <div class="container">
+        <?php if (isset($uname) && ($search === "")): ?>
+        <div class="cart-container" style="font-family: sans-serif;">
+            <h2><strong>Hi <?php echo htmlspecialchars($uname)?>!</strong></h2>
+            <hr>
+        </div>
+        <?php endif; ?>
         <div class="row">    
             <div class="col-md-9">
                 <div>
-                    <h2 class="active"><?php echo htmlspecialchars($header); ?></h2>
+                    <h3 class="active"><?php echo htmlspecialchars($header); ?></h3>
                     <hr>
                 </div>
                 <!-- /.div -->
@@ -210,7 +222,6 @@ foreach ($data as $car) {
         <!-- /.row -->
     </div>
     <!-- /.container -->
-     
     <!--Footer -->
     <div class="col-md-12 footer-box">
         <div class="row">

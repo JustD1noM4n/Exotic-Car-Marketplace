@@ -10,7 +10,6 @@ if (!$user) {
 $uname = $user['Username'];
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +26,6 @@ $uname = $user['Username'];
     <link href="assets/ItemSlider/css/main-style.css" rel="stylesheet" />
     <!-- custom CSS here -->
     <link href="assets/css/style.css" rel="stylesheet" />
-    
     <style>
         .cart-container {
             width: calc(100% - 40px);
@@ -153,7 +151,6 @@ $uname = $user['Username'];
                 </button>
                 <a class="navbar-brand" href="index.php"><strong>ExoticAuto</strong></a>
             </div>
-
             <!-- Collect the nav links, forms, and other content for toggling -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
@@ -194,11 +191,15 @@ $uname = $user['Username'];
         <!-- /.container-fluid -->
     </nav>
 <div class="cart-container" style="font-family: sans-serif;">
+    <?php if (isset($_GET['value'])): ?>
+            <p class="text" role="alert">Account details changed successfully.</p>
+    <?php endif; ?>
     <h2><strong>My account</strong></h2>
-    <?php echo "<h3><strong>Hi " . htmlspecialchars($uname) . "!</strong></h3>"?>
+    <a href="edit_details.php" class="btn btn-primary">Edit Details</a>
+    <br>
     <a href="logout.php" class="btn btn-primary">Log Out</a>
+    <br>
     <a href="account_deletion.php" class="btn btn-primary">Delete Account</a>
-
 </div>
     <!--Footer -->
     <div class="col-md-12 footer-box">
